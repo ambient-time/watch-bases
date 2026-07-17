@@ -1,0 +1,5232 @@
+<!doctype html>
+<!--
+  Face Base — instrument material specimen lab for the Bases board.
+  Captures desk atmosphere, turned-metal bezels, face plates, grain, grooves,
+  raised plaques, and harvested finish palettes as a reusable reference for
+  future faces. Not a timepiece; construction demo only.
+  A page from: https://datapoems.io/clocks/bases/faces.html
+  MIT License. Reuse freely, keep this credit.
+  Libraries loaded from a CDN (if any) keep their own licenses.
+  Author: Luke Steuber — https://lukesteuber.com
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Face Base — Instrument Materials</title>
+<meta name="description" content="Instrument material specimen sheet: finishes harvested from dials, gears, verniers, vinyl, enamel, and wall clocks — turned bezels, face plates, grain, and copyable CSS tokens.">
+<link rel="canonical" href="https://datapoems.io/clocks/bases/faces.html">
+<meta property="og:title" content="Face Base — Instrument Materials">
+<meta property="og:description" content="Instrument material specimen sheet: finishes, constructions, and copyable CSS tokens.">
+<meta property="og:image" content="https://datapoems.io/clocks/dial/social-card.png">
+<meta property="og:url" content="https://datapoems.io/clocks/bases/faces.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Face Base — Instrument Materials">
+<meta name="twitter:description" content="Instrument material specimen sheet: finishes, constructions, and copyable CSS tokens.">
+<meta name="twitter:image" content="https://datapoems.io/clocks/dial/social-card.png">
+<meta name="theme-color" content="#12100c">
+<link rel="icon" href="data:,">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  @media (min-width: 1900px) { html { font-size: 20px; } }
+  @media (max-width: 900px), (max-height: 800px) { html { font-size: 14px; } }
+  @media (max-width: 560px), (max-height: 560px) { html { font-size: 12px; } }
+
+  :root {
+    /* Desk field */
+    --bg: #2a241c;
+    --bg-mid: #1e1914;
+    --bg-edge: #12100c;
+    --mist: rgba(255, 200, 120, 0.04);
+    --bloom: rgba(0, 0, 0, 0.35);
+    /* Typography / ink */
+    --dim: rgba(210, 190, 160, 0.34);
+    --on: #d4a06a;
+    --badge: #2a2218;
+    --badge-edge: color-mix(in srgb, var(--on) 55%, #1a140e);
+    --badge-face: color-mix(in srgb, var(--badge) 88%, var(--on) 12%);
+    /* Instrument rings */
+    --face: #1c1814;
+    --face-mid: #262018;
+    --face-hi: #342c22;
+    --bezel-hi: #c4a070;
+    --bezel-mid: #7a5a38;
+    --bezel-lo: #3a2818;
+    --groove: rgba(0, 0, 0, 0.45);
+    --rim-light: rgba(255, 230, 190, 0.14);
+    --ring: color-mix(in srgb, var(--on) 28%, transparent);
+    --ring-inset: color-mix(in srgb, #000 55%, transparent);
+    --paper-line: color-mix(in srgb, var(--on) 10%, transparent);
+    --route-shadow: color-mix(in srgb, #000 70%, var(--on));
+    --route-body: var(--on);
+    --route-shine: color-mix(in srgb, var(--on) 40%, #fff 60%);
+    --duration: 480ms;
+    --easing: cubic-bezier(0.3, 0.7, 0.4, 1);
+    --panel-w: min(22rem, 34vw);
+    --disc-inset: 18%;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-weight: 600;
+    color: var(--dim);
+    overflow: hidden;
+    background: var(--bg-edge);
+    transition: color 500ms ease, background 600ms ease;
+  }
+
+  /* ===== Desk atmosphere (from dial-*) ===== */
+  .atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 90% 70% at 48% 42%, var(--bg) 0%, var(--bg-mid) 52%, var(--bg-edge) 100%);
+    transition: background 700ms ease;
+  }
+  .atmosphere::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.45;
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: radial-gradient(ellipse 72% 64% at 54% 48%, black 8%, transparent 72%);
+  }
+  .atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 40% at 30% 18%, var(--mist) 0%, transparent 70%),
+      radial-gradient(ellipse 70% 55% at 70% 90%, var(--bloom) 0%, transparent 65%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    height: 100dvh;
+    max-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--panel-w);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  header.mast {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem 1.2rem;
+    padding: 0.9rem 1.2rem 0.55rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--on) 14%, transparent);
+    background: color-mix(in srgb, var(--bg-edge) 72%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  header.mast .back {
+    flex: 0 0 100%;
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--on) 62%, var(--dim));
+    text-decoration: none;
+    font-weight: 600;
+  }
+  header.mast .back:hover,
+  header.mast .back:focus-visible {
+    color: var(--on);
+  }
+  header.mast h1 {
+    font-family: "Cormorant Garamond", "Times New Roman", serif;
+    font-size: clamp(1.55rem, 2.4vw, 2rem);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--on);
+  }
+  header.mast p {
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: clamp(0.62rem, 1vw, 0.72rem);
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--on) 55%, var(--dim));
+    max-width: 62ch;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  .stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.75rem 1.25rem;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    /* Specimen stays in view while the panel scrolls */
+    align-self: stretch;
+  }
+
+  /* ===== Instrument shell ===== */
+  .dial {
+    position: relative;
+    --dial-size: min(72vmin, calc(100vw - var(--panel-w) - 3rem), 560px);
+    width: var(--dial-size);
+    height: var(--dial-size);
+    min-width: 180px;
+    min-height: 180px;
+    flex: 0 0 auto;
+    user-select: none;
+    filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.45))
+            drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+  }
+
+  .dial-shadow {
+    position: absolute;
+    /* Keep the contact pool inside the bezel footprint — negative inset peeked */
+    inset: 10% 12% 4% 12%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse 70% 40% at 50% 78%, rgba(0, 0, 0, 0.5), transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Outer bezel — turned metal rim (conic highlights) */
+  .dial-bezel {
+    position: absolute;
+    inset: 2.5%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      conic-gradient(
+        from 210deg,
+        var(--bezel-lo),
+        var(--bezel-hi) 18%,
+        var(--bezel-mid) 36%,
+        var(--bezel-lo) 52%,
+        var(--bezel-hi) 68%,
+        var(--bezel-mid) 84%,
+        var(--bezel-lo)
+      );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.5),
+      inset 0 0 0 1px color-mix(in srgb, var(--bezel-lo) 55%, transparent);
+  }
+  .dial-bezel::after {
+    content: "";
+    position: absolute;
+    inset: 5.8%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 28%, var(--face-hi) 0%, var(--face-mid) 42%, var(--face) 78%);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 18%, transparent),
+      inset 0 18px 36px var(--groove),
+      inset 0 -10px 22px var(--rim-light),
+      inset 0 0 60px color-mix(in srgb, #000 35%, transparent);
+  }
+
+  /* Construction: sector (plaques) — thinner bezel band */
+  .dial.construction-sector .dial-bezel { inset: 4%; }
+  .dial.construction-sector .dial-bezel::after { inset: 5%; }
+
+  /* Construction: stacked — deeper face well + inner disc plate */
+  .dial.construction-stacked .dial-bezel { inset: 2.5%; }
+  .dial.construction-stacked .dial-bezel::after {
+    inset: 5.8%;
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--on) 22%, transparent),
+      inset 0 22px 44px var(--groove),
+      inset 0 -12px 26px var(--rim-light),
+      inset 0 0 72px color-mix(in srgb, #000 42%, transparent);
+  }
+  .dial.construction-stacked .dial-groove { display: none; }
+  .dial.construction-stacked .dial-grain {
+    inset: var(--disc-inset);
+    opacity: 0.14;
+  }
+
+  .dial-disc {
+    display: none;
+    position: absolute;
+    inset: var(--disc-inset);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 12%, transparent),
+      inset 0 14px 28px rgba(0, 0, 0, 0.42);
+  }
+  .dial.construction-stacked .dial-disc { display: block; }
+  .dial-plate {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--face-hi) 55%, #000 45%) 0%, var(--face) 62%);
+    box-shadow:
+      inset 0 10px 24px rgba(0, 0, 0, 0.55),
+      inset 0 -6px 14px var(--rim-light);
+  }
+
+  /* Skagen signature: striped back plate (from skagen/index.html) */
+  body.theme-graphite {
+    --plate-odd: #2e2e2e;
+    --plate-even: #3a3a3a;
+    --plate-inset: 5px;
+    --plate-shadow: rgb(29, 29, 29);
+  }
+  body.theme-frost {
+    --plate-odd: #eef1f5;
+    --plate-even: #e2e6ec;
+    --plate-inset: 8px;
+    --plate-shadow: rgba(40, 48, 64, 0.18);
+  }
+  body.theme-graphite .dial.construction-classic .dial-bezel::after,
+  body.theme-frost .dial.construction-classic .dial-bezel::after,
+  body.theme-graphite .dial.construction-sector .dial-bezel::after,
+  body.theme-frost .dial.construction-sector .dial-bezel::after {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--plate-odd) 0 11px,
+        var(--plate-even) 11px 22px
+      ),
+      radial-gradient(circle at 32% 28%, var(--face-hi) 0%, var(--face-mid) 42%, var(--face) 78%);
+    background-blend-mode: soft-light, normal;
+  }
+  body.theme-graphite .dial.construction-stacked .dial-plate,
+  body.theme-frost .dial.construction-stacked .dial-plate {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--plate-odd) 0 11px,
+        var(--plate-even) 11px 22px
+      ),
+      radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--face-hi) 55%, #000 45%) 0%, var(--face) 62%);
+    background-blend-mode: soft-light, normal;
+  }
+  .strip.scrubbing { cursor: ew-resize; }
+  .strip.scrubbing .mini { pointer-events: none; }
+  .family-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .family-list button {
+    appearance: none;
+    cursor: pointer;
+    border: 1px solid color-mix(in srgb, var(--on) 18%, transparent);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--badge) 70%, transparent);
+    color: color-mix(in srgb, var(--on) 70%, var(--dim));
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    padding: 0.32rem 0.48rem;
+    min-height: 32px;
+  }
+  .family-list button.active {
+    color: var(--on);
+    border-color: color-mix(in srgb, var(--on) 50%, transparent);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--badge-face) 75%, #fff 12%) 0%, var(--badge) 100%);
+  }
+  .family-list button:focus-visible {
+    outline: 2px solid var(--on);
+    outline-offset: 2px;
+  }
+  .finish-list .family-head {
+    flex: 0 0 100%;
+    margin: 0.35rem 0 0.15rem;
+    padding: 0.2rem 0.15rem;
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--on) 48%, var(--dim));
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .dial-groove {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    border: 1px solid var(--ring);
+    box-shadow:
+      inset 0 1px 0 var(--rim-light),
+      0 1px 0 var(--ring-inset);
+  }
+  .dial-groove.outer {
+    inset: 12.8%;
+    border-width: 2px;
+  }
+  .dial-groove.inner {
+    inset: 30%;
+    opacity: 0.72;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--ring) 65%, transparent);
+  }
+  .dial.construction-sector .dial-groove.outer { inset: 10.75%; border-width: 1px; }
+  .dial.construction-sector .dial-groove.inner { inset: 23%; opacity: 0.4; border-style: solid; }
+
+  /* Fine face grain — SVG fractal noise, soft-light */
+  .dial-grain {
+    position: absolute;
+    inset: 9%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.18;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  /* Radial bay marks (navigational face) */
+  .dial-bays {
+    position: absolute;
+    inset: 7.5%;
+    z-index: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    background: repeating-conic-gradient(from -90deg, var(--paper-line) 0deg .35deg, transparent .35deg 30deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 27%, #000 27.4% 82%, transparent 82.4%);
+            mask: radial-gradient(circle, transparent 0 27%, #000 27.4% 82%, transparent 82.4%);
+  }
+  .dial.construction-stacked .dial-bays { display: none; }
+
+  /* Sector spoke guides */
+  .dial-sector-field {
+    display: none;
+    position: absolute;
+    inset: 11%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .dial.construction-sector .dial-sector-field { display: block; }
+  .dial-sector-field line {
+    stroke: color-mix(in srgb, var(--on) 8%, transparent);
+    stroke-width: 0.4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Center badge — raised metal disc */
+  .specimen-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(5.2rem, 14vmin, 7.2rem);
+    height: clamp(5.2rem, 14vmin, 7.2rem);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    z-index: 10;
+    background:
+      radial-gradient(circle at 35% 30%,
+        color-mix(in srgb, var(--badge-face) 70%, #fff 30%) 0%,
+        var(--badge-face) 45%,
+        color-mix(in srgb, var(--badge) 85%, #000 15%) 100%);
+    border: 1.5px solid var(--badge-edge);
+    color: var(--on);
+    text-shadow: 0 1px 0 color-mix(in srgb, #000 40%, transparent);
+    box-shadow:
+      0 10px 22px rgba(0, 0, 0, 0.35),
+      0 2px 0 color-mix(in srgb, var(--on) 25%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -8px 16px rgba(0, 0, 0, 0.35),
+      inset 0 0 0 5px color-mix(in srgb, var(--face) 55%, transparent);
+  }
+  .specimen-badge .name {
+    font-size: clamp(0.72rem, 1.6vmin, 0.95rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.15;
+    max-width: 90%;
+  }
+
+  /* Sample raised plaque */
+  .specimen-plaque {
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    transform: translateX(-50%);
+    z-index: 5;
+    padding: 0.32rem 0.7rem;
+    border-radius: 0.18rem;
+    font-size: clamp(0.7rem, 1.5vmin, 0.9rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--on);
+    background:
+      linear-gradient(165deg,
+        color-mix(in srgb, var(--badge-face) 80%, #fff 20%) 0%,
+        var(--badge-face) 48%,
+        color-mix(in srgb, var(--badge) 90%, #000 10%) 100%);
+    border: 1px solid var(--badge-edge);
+    text-shadow: 0 1px 0 color-mix(in srgb, #000 35%, transparent);
+    box-shadow:
+      0 4px 10px rgba(0, 0, 0, 0.32),
+      0 1px 0 color-mix(in srgb, var(--on) 30%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.28);
+  }
+  .dial.construction-stacked .specimen-plaque { display: none; }
+
+
+  /* ===== Side panel ===== */
+  .panel {
+    border-left: 1px solid color-mix(in srgb, var(--on) 14%, transparent);
+    background: color-mix(in srgb, var(--bg-edge) 88%, transparent);
+    backdrop-filter: blur(10px);
+    padding: 0.85rem 0.9rem 1rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 0;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .panel h2 {
+    font-family: "Cormorant Garamond", "Times New Roman", serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--on);
+    margin-bottom: 0.4rem;
+  }
+  .panel section {
+    border-top: 1px solid color-mix(in srgb, var(--on) 10%, transparent);
+    padding-top: 0.65rem;
+  }
+  .panel section:first-child { border-top: 0; padding-top: 0; }
+
+  .finish-list, .construction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+  .finish-list button,
+  .construction-list button {
+    appearance: none;
+    cursor: pointer;
+    text-align: left;
+    border: 1px solid color-mix(in srgb, var(--on) 18%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--badge) 70%, transparent);
+    color: color-mix(in srgb, var(--on) 70%, var(--dim));
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    padding: 0.38rem 0.5rem;
+    transition: border-color 200ms ease, color 200ms ease, background 200ms ease;
+    min-height: 36px;
+  }
+  .finish-list button.active,
+  .construction-list button.active {
+    color: var(--on);
+    border-color: color-mix(in srgb, var(--on) 50%, transparent);
+    background:
+      linear-gradient(165deg,
+        color-mix(in srgb, var(--badge-face) 75%, #fff 12%) 0%,
+        var(--badge) 100%);
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .finish-list button:hover,
+  .construction-list button:hover { color: var(--on); }
+  .finish-list button:focus-visible,
+  .construction-list button:focus-visible {
+    outline: 2px solid var(--on);
+    outline-offset: 2px;
+  }
+  .finish-list button .swatch {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    margin-right: 0.45rem;
+    vertical-align: -0.1rem;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.25),
+      0 0 0 1px rgba(0,0,0,0.35);
+  }
+
+  .recipe {
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.62rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--on) 58%, var(--dim));
+    font-weight: 500;
+  }
+  .recipe strong {
+    color: var(--on);
+    font-weight: 600;
+  }
+
+  .tokens {
+    font-family: "Source Sans 3", ui-sans-serif, sans-serif;
+    font-size: 0.58rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--on) 65%, var(--dim));
+    white-space: pre-wrap;
+    word-break: break-all;
+    background: color-mix(in srgb, #000 28%, transparent);
+    border: 1px solid color-mix(in srgb, var(--on) 12%, transparent);
+    border-radius: 4px;
+    padding: 0.55rem 0.6rem;
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  /* ===== Finish strip ===== */
+  .strip {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.65rem 0.85rem 0.9rem;
+    border-top: 1px solid color-mix(in srgb, var(--on) 12%, transparent);
+    background: color-mix(in srgb, var(--bg-edge) 80%, transparent);
+    scrollbar-width: thin;
+    min-height: calc(clamp(2.4rem, 5.5vw, 3.2rem) + 1.55rem);
+  }
+  .mini {
+    appearance: none;
+    cursor: pointer;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    border: 1px solid color-mix(in srgb, var(--on) 20%, transparent);
+    border-radius: 50%;
+    width: clamp(2.4rem, 5.5vw, 3.2rem);
+    height: clamp(2.4rem, 5.5vw, 3.2rem);
+    min-width: clamp(2.4rem, 5.5vw, 3.2rem);
+    min-height: clamp(2.4rem, 5.5vw, 3.2rem);
+    aspect-ratio: 1;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    transition: border-color 200ms ease, transform 200ms ease;
+  }
+  .mini.active {
+    border-color: var(--on);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--on) 35%, transparent);
+  }
+  .mini:hover { transform: translateY(-2px); }
+  .mini:focus-visible {
+    outline: 2px solid var(--on);
+    outline-offset: 3px;
+  }
+  .mini .m-bezel {
+    position: absolute;
+    inset: 6%;
+    border-radius: 50%;
+  }
+  .mini .m-face {
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+  }
+
+  /* ===== Assembly stations (Case · Plate · Dress) ===== */
+  .station-row {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .station-row button {
+    appearance: none;
+    cursor: pointer;
+    flex: 1 1 auto;
+    min-width: 4.5rem;
+    border: 1px solid color-mix(in srgb, var(--on) 22%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--badge) 75%, transparent);
+    color: color-mix(in srgb, var(--on) 72%, var(--dim));
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0.5rem 0.65rem;
+    min-height: 38px;
+  }
+  .station-row button.active {
+    color: var(--bg-edge);
+    background: var(--on);
+    border-color: var(--on);
+    font-weight: 700;
+  }
+  .station-row button:focus-visible {
+    outline: 2px solid var(--on);
+    outline-offset: 2px;
+  }
+  .station-note {
+    margin-top: 0.35rem;
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.58rem;
+    line-height: 1.45;
+    color: color-mix(in srgb, var(--on) 48%, var(--dim));
+  }
+  .type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+  .type-list button {
+    appearance: none;
+    cursor: pointer;
+    text-align: left;
+    border: 1px solid color-mix(in srgb, var(--on) 18%, transparent);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--badge) 70%, transparent);
+    color: color-mix(in srgb, var(--on) 70%, var(--dim));
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    padding: 0.38rem 0.5rem;
+    min-height: 36px;
+  }
+  .type-list button.active {
+    color: var(--on);
+    border-color: color-mix(in srgb, var(--on) 50%, transparent);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--badge-face) 75%, #fff 12%) 0%, var(--badge) 100%);
+  }
+  .type-list button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .type-list button:focus-visible {
+    outline: 2px solid var(--on);
+    outline-offset: 2px;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 280ms ease;
+  }
+  .layer-case {
+    z-index: 2;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .layer-plate { z-index: 4; }
+  .layer-dress { z-index: 12; }
+  .dial[data-armed="case"] .layer-plate,
+  .dial[data-armed="case"] .layer-dress { opacity: 0.32; }
+  .dial[data-armed="plate"] .layer-case { opacity: 0.78; }
+  .dial[data-armed="plate"] .layer-dress { opacity: 0.3; }
+  .dial[data-armed="dress"] .layer-case { opacity: 0.72; }
+  .dial[data-armed="dress"] .layer-plate { opacity: 0.5; }
+
+  /* Case types — harvested from dial / dial-gutters / dial-plaques / dial-stacked / skagen / watch */
+  .watch-hardware { display: none; }
+
+  /* Conic instrument — thick turned rim, steep cone into a shallower face shelf */
+  .dial.case-conic .dial-bezel {
+    inset: 1.2%;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -4px 10px rgba(0, 0, 0, 0.62),
+      inset 0 0 0 1px color-mix(in srgb, var(--bezel-lo) 60%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--bezel-hi) 28%, transparent);
+  }
+  .dial.case-conic .dial-bezel::before {
+    content: "";
+    position: absolute;
+    inset: 3.6%;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      conic-gradient(
+        from 210deg,
+        color-mix(in srgb, var(--bezel-lo) 88%, #000) 0%,
+        color-mix(in srgb, var(--bezel-hi) 70%, var(--bezel-mid)) 16%,
+        var(--bezel-mid) 34%,
+        color-mix(in srgb, var(--bezel-lo) 92%, #000) 50%,
+        var(--bezel-hi) 66%,
+        var(--bezel-mid) 82%,
+        color-mix(in srgb, var(--bezel-lo) 88%, #000) 100%
+      );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--bezel-hi) 35%, transparent),
+      inset 0 6px 14px rgba(0, 0, 0, 0.35),
+      0 0 0 1px color-mix(in srgb, #000 45%, transparent);
+  }
+  .dial.case-conic .dial-bezel::after {
+    inset: 9.2%;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 16%, transparent),
+      inset 0 10px 22px var(--groove),
+      inset 0 -6px 14px var(--rim-light),
+      inset 0 0 40px color-mix(in srgb, #000 28%, transparent);
+  }
+
+  /* Annular gutters — concentric trough rings between outer rim and face */
+  .dial.case-gutters .dial-bezel {
+    inset: 2.2%;
+    background:
+      radial-gradient(circle at 50% 50%,
+        transparent 62%,
+        color-mix(in srgb, var(--bezel-lo) 55%, transparent) 63.5%,
+        transparent 65%),
+      conic-gradient(
+        from 210deg,
+        var(--bezel-lo),
+        var(--bezel-hi) 18%,
+        var(--bezel-mid) 36%,
+        var(--bezel-lo) 52%,
+        var(--bezel-hi) 68%,
+        var(--bezel-mid) 84%,
+        var(--bezel-lo)
+      );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.48),
+      inset 0 0 0 1px color-mix(in srgb, var(--bezel-lo) 55%, transparent);
+  }
+  .dial.case-gutters .dial-bezel::before {
+    content: "";
+    position: absolute;
+    inset: 4.4%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: transparent;
+    box-shadow:
+      inset 0 0 0 2.5px color-mix(in srgb, var(--bezel-lo) 90%, #000),
+      inset 0 0 0 4px color-mix(in srgb, var(--bezel-hi) 55%, transparent),
+      inset 0 0 0 7px color-mix(in srgb, #000 55%, transparent),
+      inset 0 0 0 9px color-mix(in srgb, var(--bezel-mid) 70%, var(--bezel-lo)),
+      inset 0 0 0 12px color-mix(in srgb, var(--bezel-hi) 40%, transparent),
+      inset 0 0 0 14.5px color-mix(in srgb, #000 62%, transparent),
+      inset 0 0 0 17px color-mix(in srgb, var(--bezel-lo) 85%, #000);
+  }
+  .dial.case-gutters .dial-bezel::after {
+    inset: 7.4%;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 20%, transparent),
+      inset 0 8px 18px var(--groove),
+      inset 0 -5px 12px var(--rim-light),
+      inset 0 0 36px color-mix(in srgb, #000 30%, transparent);
+  }
+
+  .dial.case-sector-rim .dial-bezel,
+  .dial.case-sector-rim .dial-bezel::after {
+    border-radius: 0;
+    clip-path: polygon(50% 0%,75% 6.7%,93.3% 25%,100% 50%,93.3% 75%,75% 93.3%,50% 100%,25% 93.3%,6.7% 75%,0% 50%,6.7% 25%,25% 6.7%);
+  }
+  .dial.case-sector-rim .dial-bezel { inset: 4%; }
+  .dial.case-sector-rim .dial-bezel::before { display: none; }
+  .dial.case-sector-rim .dial-bezel::after { inset: 5%; }
+
+  /* Stacked deep well — outer ledge → mid terrace → deep nested face */
+  .dial.case-stacked-rim .dial-bezel {
+    inset: 0.8%;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -5px 12px rgba(0, 0, 0, 0.55),
+      inset 0 0 0 1px color-mix(in srgb, var(--bezel-lo) 50%, transparent);
+  }
+  .dial.case-stacked-rim .dial-bezel::before {
+    content: "";
+    position: absolute;
+    inset: 5.5%;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 34% 30%,
+        color-mix(in srgb, var(--bezel-mid) 55%, var(--face-hi)) 0%,
+        color-mix(in srgb, var(--bezel-lo) 70%, var(--face)) 72%);
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--on) 18%, transparent),
+      inset 0 14px 28px rgba(0, 0, 0, 0.45),
+      inset 0 -8px 16px var(--rim-light),
+      0 0 0 1px color-mix(in srgb, #000 50%, transparent);
+  }
+  .dial.case-stacked-rim .dial-bezel::after {
+    inset: 13.5%;
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--on) 26%, transparent),
+      inset 0 28px 52px var(--groove),
+      inset 0 -14px 30px var(--rim-light),
+      inset 0 0 90px color-mix(in srgb, #000 52%, transparent);
+  }
+
+  .dial.case-skagen-rim .dial-bezel {
+    background: var(--face-mid);
+    border-radius: 50%;
+    clip-path: none;
+    box-shadow:
+      0 0 1px 3px var(--sk-ring, var(--bezel-lo)),
+      0 0 0 5px var(--sk-ring-mid, var(--bezel-hi)),
+      0 0 1px 8px var(--sk-ring-outer, var(--bezel-mid)),
+      var(--sk-face-shadow, 0 0 #0000);
+  }
+  .dial.case-skagen-rim .dial-bezel::before { display: none; }
+  .dial.case-skagen-rim .dial-bezel::after {
+    inset: 7.5%;
+    border-radius: 50%;
+    clip-path: none;
+  }
+
+
+  /* Slim wire — Braun / minimalist thin metal ring, wide face */
+  .dial.case-slim-wire .dial-bezel {
+    inset: 4.5%;
+    background:
+      conic-gradient(
+        from 210deg,
+        color-mix(in srgb, var(--bezel-lo) 80%, #000),
+        var(--bezel-hi) 22%,
+        var(--bezel-mid) 48%,
+        color-mix(in srgb, var(--bezel-lo) 85%, #000) 72%,
+        var(--bezel-hi)
+      );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--bezel-hi) 50%, transparent),
+      inset 0 0 0 2.5px color-mix(in srgb, #000 70%, transparent),
+      inset 0 1px 0 rgba(255,255,255,0.2),
+      0 0 0 1px color-mix(in srgb, var(--bezel-lo) 40%, transparent);
+  }
+  .dial.case-slim-wire .dial-bezel::before { display: none; }
+  .dial.case-slim-wire .dial-bezel::after {
+    inset: 2.8%;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 14%, transparent),
+      inset 0 6px 14px var(--groove),
+      inset 0 -4px 10px var(--rim-light);
+  }
+
+  /* Glass lip — crystal rim with frost sheen (glass/) */
+  .dial.case-glass-lip .dial-bezel {
+    inset: 2%;
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--bezel-hi) 55%, #fff) 0%, transparent 42%),
+      radial-gradient(circle at 50% 50%,
+        color-mix(in srgb, var(--bezel-mid) 35%, transparent) 58%,
+        color-mix(in srgb, var(--bezel-lo) 55%, #fff) 72%,
+        color-mix(in srgb, var(--bezel-hi) 40%, transparent) 88%);
+    box-shadow:
+      0 20px 40px rgba(0,0,0,0.28),
+      inset 0 1px 1px rgba(255,255,255,0.4),
+      inset 0 -14px 28px rgba(0,0,0,0.16),
+      inset 0 0 0 1.5px color-mix(in srgb, #fff 28%, transparent);
+  }
+  .dial.case-glass-lip .dial-bezel::before {
+    content: "";
+    position: absolute;
+    inset: 3%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: linear-gradient(150deg, rgba(255,255,255,0.28), transparent 46%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 18%, transparent);
+  }
+  .dial.case-glass-lip .dial-bezel::after {
+    inset: 7%;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 12%, transparent),
+      inset 0 8px 18px var(--groove),
+      inset 0 -5px 12px var(--rim-light);
+  }
+
+  /* Fluted — classic reeded dress bezel */
+  .dial.case-fluted .dial-bezel {
+    inset: 1.5%;
+    background:
+      repeating-conic-gradient(
+        from 0deg,
+        color-mix(in srgb, var(--bezel-hi) 70%, #fff) 0deg 2.2deg,
+        color-mix(in srgb, var(--bezel-lo) 85%, #000) 2.2deg 4.4deg
+      );
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.18),
+      inset 0 -3px 8px rgba(0,0,0,0.55),
+      inset 0 0 0 1px color-mix(in srgb, var(--bezel-lo) 55%, transparent);
+  }
+  .dial.case-fluted .dial-bezel::before {
+    content: "";
+    position: absolute;
+    inset: 5.5%;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      conic-gradient(
+        from 210deg,
+        var(--bezel-lo),
+        var(--bezel-hi) 20%,
+        var(--bezel-mid) 45%,
+        var(--bezel-lo) 70%,
+        var(--bezel-hi)
+      );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--bezel-hi) 40%, transparent),
+      0 0 0 1px color-mix(in srgb, #000 50%, transparent);
+  }
+  .dial.case-fluted .dial-bezel::after {
+    inset: 9%;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 16%, transparent),
+      inset 0 10px 22px var(--groove),
+      inset 0 -6px 14px var(--rim-light);
+  }
+
+  /* Coin edge — milled tool-watch teeth */
+  .dial.case-coin-edge .dial-bezel {
+    inset: 0.6%;
+    background:
+      repeating-conic-gradient(
+        from 0.5deg,
+        color-mix(in srgb, var(--bezel-mid) 60%, #fff) 0deg 3.5deg,
+        color-mix(in srgb, var(--bezel-lo) 90%, #000) 3.5deg 7deg
+      );
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.14),
+      inset 0 -4px 10px rgba(0,0,0,0.6),
+      0 0 0 1px color-mix(in srgb, #000 55%, transparent);
+  }
+  .dial.case-coin-edge .dial-bezel::before {
+    content: "";
+    position: absolute;
+    inset: 6.5%;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      conic-gradient(
+        from 210deg,
+        var(--bezel-lo),
+        var(--bezel-hi) 18%,
+        var(--bezel-mid) 40%,
+        var(--bezel-lo) 60%,
+        var(--bezel-hi) 80%,
+        var(--bezel-lo)
+      );
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, #000 65%, transparent),
+      inset 0 0 0 3px color-mix(in srgb, var(--bezel-hi) 35%, transparent);
+  }
+  .dial.case-coin-edge .dial-bezel::after {
+    inset: 10%;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 18%, transparent),
+      inset 0 12px 24px var(--groove),
+      inset 0 -7px 16px var(--rim-light),
+      inset 0 0 48px color-mix(in srgb, #000 30%, transparent);
+  }
+
+  /*
+    Apple Watch chassis — one size, matching Face Concepts (/clocks/watch/)
+    aspect 198/244 + thin OLED rim + crown/side button. Meant as a host shell
+    for an existing face (e.g. watch/mandaza), not a size catalog. No straps.
+  */
+  .dial.case-watch-squircle {
+    --case-r: 31%;
+    --screen-r: 29%;
+    --watch-pad: 3.4%;
+    width: calc(var(--dial-size) * 198 / 244);
+    height: var(--dial-size);
+    min-width: 0;
+    margin-inline: 0.85rem; /* room for crown / side button outside the chassis */
+  }
+  .dial.case-watch-squircle .layer-case {
+    border-radius: var(--case-r);
+    overflow: visible;
+  }
+  .dial.case-watch-squircle .dial-shadow {
+    inset: 6% 8% 1% 8%;
+    border-radius: var(--case-r);
+  }
+  .dial.case-watch-squircle .dial-bezel {
+    inset: 0;
+    border-radius: var(--case-r);
+    clip-path: none;
+    background:
+      linear-gradient(
+        150deg,
+        color-mix(in srgb, var(--bezel-hi) 42%, var(--bezel-mid)) 0%,
+        var(--bezel-mid) 42%,
+        color-mix(in srgb, var(--bezel-lo) 70%, #000) 100%
+      );
+    box-shadow:
+      0 14px 30px rgba(0, 0, 0, 0.42),
+      0 2px 6px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 color-mix(in srgb, var(--bezel-hi) 45%, transparent),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.45),
+      inset 0 0 0 1px color-mix(in srgb, #000 55%, transparent);
+  }
+  .dial.case-watch-squircle .dial-bezel::before {
+    content: "";
+    position: absolute;
+    inset: 1.1%;
+    border-radius: calc(var(--case-r) - 1%);
+    pointer-events: none;
+    background: transparent;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, #000 75%, transparent),
+      inset 0 0 0 2px color-mix(in srgb, var(--bezel-lo) 80%, #000);
+  }
+  .dial.case-watch-squircle .dial-bezel::after {
+    inset: var(--watch-pad);
+    border-radius: var(--screen-r);
+    clip-path: none;
+    background:
+      radial-gradient(circle at 32% 28%, var(--face-hi) 0%, var(--face-mid) 42%, var(--face) 78%);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.88),
+      inset 0 10px 22px var(--groove),
+      inset 0 -6px 14px var(--rim-light),
+      inset 0 0 48px color-mix(in srgb, #000 32%, transparent);
+  }
+  .dial.case-watch-squircle .watch-hardware {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .dial.case-watch-squircle .watch-crown,
+  .dial.case-watch-squircle .watch-sidebtn {
+    position: absolute;
+    right: -3.2%;
+    background: repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bezel-hi) 55%, #fff) 0 1.2px,
+      color-mix(in srgb, var(--bezel-lo) 70%, #000) 1.2px 2.4px
+    );
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.55),
+      0 1px 2px rgba(0, 0, 0, 0.55);
+  }
+  .dial.case-watch-squircle .watch-crown {
+    top: 31%;
+    width: 3.4%;
+    height: 13%;
+    border-radius: 2px 3px 3px 2px;
+  }
+  .dial.case-watch-squircle .watch-sidebtn {
+    top: 47%;
+    right: -2.2%;
+    width: 2.2%;
+    height: 11%;
+    border-radius: 2px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bezel-hi) 40%, var(--bezel-mid)),
+      color-mix(in srgb, var(--bezel-lo) 75%, #000)
+    );
+  }
+
+  /* Plate + dress clip to the OLED well so circular harvest layers don't spill past the chassis */
+  .dial.case-watch-squircle .layer-plate,
+  .dial.case-watch-squircle .layer-dress {
+    inset: var(--watch-pad);
+    border-radius: var(--screen-r);
+    overflow: hidden;
+  }
+  .dial.case-watch-squircle .dial-grain,
+  .dial.case-watch-squircle .dial-groove,
+  .dial.case-watch-squircle .dial-bays,
+  .dial.case-watch-squircle .dial-disc,
+  .dial.case-watch-squircle .dial-plate,
+  .dial.case-watch-squircle .dress-ticks,
+  .dial.case-watch-squircle .dress-hands,
+  .dial.case-watch-squircle .dial-sector-field {
+    border-radius: var(--screen-r);
+  }
+  .dial.case-watch-squircle.construction-stacked .dial-disc {
+    inset: 12%;
+    border-radius: calc(var(--screen-r) - 2%);
+  }
+
+  /* Dress complications / filigrees — transforms use --dial-size (not % of tick box) */
+  .layer-dress {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 12;
+  }
+  .dress-ticks, .dress-hands, .dress-brand, .dress-reflect { display: none; }
+  .dial.dress-ticks .dress-ticks,
+  .dial.dress-hands .dress-ticks,
+  .dial.dress-skagen .dress-ticks { display: block; }
+  .dial.dress-hands .dress-hands,
+  .dial.dress-skagen .dress-hands { display: block; }
+  .dial.dress-skagen .dress-brand { display: block; }
+  body.theme-frost .dial.dress-skagen .dress-reflect { display: block; }
+
+  /* Skagen geometry: inset:0 + margin:auto centers the mark; rotate then lift in dial units */
+  .dress-ticks {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .dress-tick {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: var(--tick-w, 2px);
+    height: calc(var(--dial-size) * 0.075);
+    margin: auto;
+    background: var(--tick, var(--on));
+    border-radius: 1px;
+    opacity: var(--tick-opacity, 0.92);
+    transform-origin: center center;
+    box-shadow: 0 0 1px color-mix(in srgb, #000 55%, transparent);
+  }
+  .dress-tick.cardinal {
+    width: var(--tick-cardinal-w, 2.5px);
+    height: calc(var(--dial-size) * 0.095);
+  }
+  .dress-hands { position: absolute; inset: 0; border-radius: 50%; }
+  .dress-hand {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    margin: auto;
+    background: var(--hand, var(--on));
+    border-radius: 1px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.4);
+    transform-origin: center center;
+  }
+  .dress-hand.hour {
+    width: 3px;
+    height: calc(var(--dial-size) * 0.22);
+    transform: rotate(120deg) translate3d(0, calc(var(--dial-size) * -0.11), 0);
+  }
+  .dress-hand.minute {
+    width: 2px;
+    height: calc(var(--dial-size) * 0.3);
+    transform: rotate(30deg) translate3d(0, calc(var(--dial-size) * -0.15), 0);
+  }
+  .dress-hand.second {
+    width: 1.5px;
+    height: calc(var(--dial-size) * 0.34);
+    background: var(--hand-second, var(--route-shine, var(--on)));
+    transform: rotate(210deg) translate3d(0, calc(var(--dial-size) * -0.17), 0);
+  }
+  .dress-hub {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 10px;
+    height: 10px;
+    margin: auto;
+    border-radius: 50%;
+    background: var(--hand, var(--on));
+    box-shadow: 0 0 0 2px color-mix(in srgb, #fff 40%, transparent), 0 1px 3px rgba(0,0,0,0.3);
+    z-index: 5;
+  }
+  .dress-hub::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--hub-dot, transparent);
+    display: var(--hub-dot-display, none);
+  }
+  body.theme-frost .dress-hub::after {
+    --hub-dot: #c43a2e;
+    display: block;
+  }
+  .dress-brand {
+    position: absolute;
+    top: 27%;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: Verdana, Helvetica, system-ui, sans-serif;
+    font-size: clamp(8px, 1.6vmin, 11px);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand, color-mix(in srgb, var(--on) 80%, transparent));
+    z-index: 6;
+  }
+  .dress-reflect {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: -18%;
+    height: 42%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--face-hi) 55%, transparent), transparent 70%);
+    opacity: var(--reflect-opacity, 0.07);
+    filter: blur(var(--reflect-blur, 2.5px));
+    transform: scaleY(0.45);
+    z-index: 0;
+  }
+  body.theme-graphite .dress-reflect { display: none !important; }
+
+  .hint {
+    position: fixed;
+    right: calc(var(--panel-w) + 0.75rem);
+    /* Sit above the finish strip so shortcuts don't collide with the minis. */
+    bottom: calc(clamp(2.4rem, 5.5vw, 3.2rem) + 1.85rem);
+    z-index: 5;
+    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--on) 45%, transparent);
+    pointer-events: none;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  @media (max-width: 860px) {
+    :root { --panel-w: 100%; }
+    #app {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(38vh, 46vh) minmax(0, 1fr) auto;
+      overflow: hidden;
+      height: 100dvh;
+      max-height: 100dvh;
+    }
+    body { overflow: hidden; }
+    .stage {
+      border-bottom: 1px solid color-mix(in srgb, var(--on) 12%, transparent);
+      background: color-mix(in srgb, var(--bg-edge) 35%, transparent);
+    }
+    .panel {
+      border-left: 0;
+      border-top: 0;
+      min-height: 0;
+    }
+    .dial { --dial-size: min(42vh, 78vw, 380px); }
+    .hint { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; }
+    .atmosphere::before { opacity: 0.3; }
+    .atmosphere::after { opacity: 0.2; }
+    .mini:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true"></div>
+
+<div id="app">
+  <header class="mast">
+    <a class="back" href="/clocks/bases/">&larr; Bases</a>
+    <h1>Face Base</h1>
+    <p>
+      Desk · Case · Plate · Dress — scene, bezel metal/wood, face material, then complications.
+      Metals and woods swap in their own libraries. Strip applies full recipes.
+    </p>
+  </header>
+
+  <main class="stage" id="stage" role="img" aria-label="Instrument face material specimen.">
+    <div class="dial construction-classic" id="dial" data-armed="plate">
+      <div class="layer layer-case" data-layer="case">
+        <div class="dial-shadow" aria-hidden="true"></div>
+        <div class="dial-bezel" aria-hidden="true"></div>
+        <div class="watch-hardware" aria-hidden="true">
+          <span class="watch-crown"></span>
+          <span class="watch-sidebtn"></span>
+        </div>
+      </div>
+      <div class="layer layer-plate" data-layer="plate">
+        <div class="dial-grain" aria-hidden="true"></div>
+        <div class="dial-bays" aria-hidden="true"></div>
+        <div class="dial-groove outer" aria-hidden="true"></div>
+        <div class="dial-groove inner" aria-hidden="true"></div>
+        <svg class="dial-sector-field" viewBox="0 0 100 100" aria-hidden="true" id="sectorField"></svg>
+        <div class="dial-disc" aria-hidden="true"><div class="dial-plate"></div></div>
+        <div class="specimen-plaque" aria-hidden="true"></div>
+        <div class="specimen-badge" aria-hidden="true">
+          <span class="name" id="badgeName">Brass</span>
+        </div>
+      </div>
+      <div class="layer layer-dress" data-layer="dress" aria-hidden="true">
+        <div class="dress-reflect" id="dressReflect"></div>
+        <div class="dress-ticks" id="dressTicks"></div>
+        <div class="dress-hands" id="dressHands">
+          <div class="dress-hand hour" id="dressHour"></div>
+          <div class="dress-hand minute" id="dressMinute"></div>
+          <div class="dress-hand second" id="dressSecond"></div>
+          <div class="dress-hub" id="dressHub"></div>
+        </div>
+        <p class="dress-brand" id="dressBrand">Graphite</p>
+      </div>
+    </div>
+  </main>
+
+  <aside class="panel" aria-label="Assembly stations and tokens">
+    <section>
+      <h2>Station</h2>
+      <div class="station-row" id="stationRow" role="tablist" aria-label="Assembly station">
+        <button type="button" role="tab" data-station="desk" aria-selected="false">1 Desk</button>
+        <button type="button" role="tab" data-station="case" aria-selected="false">2 Case</button>
+        <button type="button" role="tab" data-station="plate" class="active" aria-selected="true">3 Plate</button>
+        <button type="button" role="tab" data-station="dress" aria-selected="false">4 Dress</button>
+      </div>
+      <p class="station-note" id="stationNote">Plate: well type, then face material (metals and woods swap separately).</p>
+    </section>
+    <section>
+      <h2 id="typeHeading">Plate type</h2>
+      <div class="type-list" id="typeList" role="listbox" aria-label="Station type"></div>
+    </section>
+    <section>
+      <h2 id="finishHeading">Plate finish</h2>
+      <p class="station-note" id="finishNote">Axis finish — metals and woods are separate swap libraries.</p>
+      <div class="family-list" id="familyList" role="listbox" aria-label="Material kind"></div>
+      <div class="finish-list" id="finishList" role="listbox" aria-label="Axis finish" style="margin-top:0.45rem"></div>
+    </section>
+    <section>
+      <h2>Layer recipe</h2>
+      <p class="recipe" id="recipeText"></p>
+    </section>
+    <section>
+      <h2>CSS tokens</h2>
+      <pre class="tokens" id="tokenDump" tabindex="0"></pre>
+    </section>
+  </aside>
+
+  <div class="strip" id="strip" aria-label="All finishes at a glance"></div>
+</div>
+
+<p class="hint" id="hint">1–4 station · T type · Space/P kind finish · [ ] kind · strip = recipe</p>
+<div id="sr-live" class="sr-only" aria-live="polite">Loading face base materials.</div>
+
+<script>
+"use strict";
+
+/*
+  Finish palettes harvested across the collection — each sets desk, face metal,
+  bezel turn, and ink. Grouped by source clock; constructions from dial variants.
+*/
+const PALETTES = [
+  {
+    name: "Brass Instrument",
+    short: "Brass",
+    source: "dial.html",
+    archetype: "warm-metal",
+    material: "Word Dial instrument finish.",
+    body: "theme-brass",
+    bg: "#2a241c",
+    bgMid: "#1e1914",
+    bgEdge: "#12100c",
+    mist: "rgba(255, 200, 120, 0.05)",
+    bloom: "rgba(0, 0, 0, 0.4)",
+    dim: "rgba(210, 190, 160, 0.34)",
+    on: "#d4a06a",
+    badge: "#2a2218",
+    badgeFace: "#3a2e22",
+    badgeEdge: "#a87848",
+    face: "#1c1814",
+    faceMid: "#262018",
+    faceHi: "#342c22",
+    bezelHi: "#e0c090",
+    bezelMid: "#8a6438",
+    bezelLo: "#3a2814",
+    groove: "rgba(0,0,0,0.48)",
+    rimLight: "rgba(255,230,190,0.14)",
+    routeShadow: "rgba(20,10,0,0.75)",
+    routeShine: "#f5e0b8",
+  },
+  {
+    name: "Ivory Atlas",
+    short: "Ivory",
+    source: "dial.html",
+    archetype: "porcelain",
+    material: "Word Dial instrument finish.",
+    body: "theme-ivory",
+    bg: "#e8e2d4",
+    bgMid: "#d4cdc0",
+    bgEdge: "#b8b0a0",
+    mist: "rgba(255, 255, 250, 0.35)",
+    bloom: "rgba(80, 60, 40, 0.08)",
+    dim: "rgba(60, 50, 40, 0.38)",
+    on: "#6a3c22",
+    badge: "#f4efe4",
+    badgeFace: "#faf6ee",
+    badgeEdge: "#8a5a38",
+    face: "#f0ebe0",
+    faceMid: "#e8e2d4",
+    faceHi: "#faf6ee",
+    bezelHi: "#c8b898",
+    bezelMid: "#8a7a58",
+    bezelLo: "#4a4030",
+    groove: "rgba(80,60,40,0.18)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(60,40,20,0.35)",
+    routeShine: "#c09060",
+  },
+  {
+    name: "Porcelain Ink",
+    short: "Porcelain",
+    source: "dial.html",
+    archetype: "porcelain",
+    material: "Word Dial instrument finish.",
+    body: "theme-porcelain",
+    bg: "#d8dce4",
+    bgMid: "#c0c6d0",
+    bgEdge: "#9aa2b0",
+    mist: "rgba(255, 255, 255, 0.4)",
+    bloom: "rgba(40, 50, 80, 0.1)",
+    dim: "rgba(40, 48, 64, 0.36)",
+    on: "#2a4068",
+    badge: "#eef1f6",
+    badgeFace: "#f7f8fb",
+    badgeEdge: "#4a6088",
+    face: "#e8ecf2",
+    faceMid: "#dce2ea",
+    faceHi: "#f4f6fa",
+    bezelHi: "#c8d0dc",
+    bezelMid: "#788090",
+    bezelLo: "#3a4250",
+    groove: "rgba(40,50,70,0.16)",
+    rimLight: "rgba(255,255,255,0.7)",
+    routeShadow: "rgba(30,40,60,0.3)",
+    routeShine: "#6a8ab8",
+  },
+  {
+    name: "Slate Observatory",
+    short: "Slate",
+    source: "dial.html",
+    archetype: "graphite",
+    material: "Word Dial instrument finish.",
+    body: "theme-slate",
+    bg: "#1a1e24",
+    bgMid: "#12161c",
+    bgEdge: "#0a0c10",
+    mist: "rgba(160, 190, 220, 0.05)",
+    bloom: "rgba(0, 0, 0, 0.5)",
+    dim: "rgba(170, 185, 200, 0.32)",
+    on: "#e8c878",
+    badge: "#1c222c",
+    badgeFace: "#262e3a",
+    badgeEdge: "#c4a050",
+    face: "#161a22",
+    faceMid: "#1e2430",
+    faceHi: "#2a3240",
+    bezelHi: "#d0b878",
+    bezelMid: "#7a6840",
+    bezelLo: "#2a2418",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(200,220,255,0.1)",
+    routeShadow: "rgba(0,0,0,0.8)",
+    routeShine: "#fff0c0",
+  },
+  {
+    name: "Verdigris Desk",
+    short: "Verdigris",
+    source: "dial.html",
+    archetype: "patina",
+    material: "Word Dial instrument finish.",
+    body: "theme-verdigris",
+    bg: "#1e2a28",
+    bgMid: "#141e1c",
+    bgEdge: "#0c1210",
+    mist: "rgba(120, 200, 170, 0.06)",
+    bloom: "rgba(0, 0, 0, 0.42)",
+    dim: "rgba(160, 190, 175, 0.34)",
+    on: "#7ec8a8",
+    badge: "#1a2624",
+    badgeFace: "#243430",
+    badgeEdge: "#5a9880",
+    face: "#16201e",
+    faceMid: "#1e2c28",
+    faceHi: "#2a3c36",
+    bezelHi: "#90c8b0",
+    bezelMid: "#4a7868",
+    bezelLo: "#1a3028",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(180,255,220,0.1)",
+    routeShadow: "rgba(0,20,15,0.75)",
+    routeShine: "#c0f0d8",
+  },
+  {
+    name: "Ivory and walnut",
+    short: "Ivory",
+    source: "labyrinth.html",
+    archetype: "porcelain",
+    material: "Cast metal / cabinet labyrinth materials.",
+    body: "theme-ivory-and-walnut",
+    bg: "#27170f",
+    bgMid: "#1d110b",
+    bgEdge: "#150c08",
+    mist: "rgba(244,234,212,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(246,238,220,0.34)",
+    on: "#f2e5ca",
+    badge: "#95815f",
+    badgeFace: "#a89676",
+    badgeEdge: "#d8ccaa",
+    face: "#9d8864",
+    faceMid: "#a49170",
+    faceHi: "#ae9d7f",
+    bezelHi: "#fff0c9",
+    bezelMid: "#a59c82",
+    bezelLo: "#595446",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(255,246,222,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#f5ebd7",
+  },
+  {
+    name: "Patinated bronze",
+    short: "Patinated",
+    source: "labyrinth.html",
+    archetype: "walnut",
+    material: "Cast metal / cabinet labyrinth materials.",
+    body: "theme-patinated-bronze",
+    bg: "#17201c",
+    bgMid: "#111815",
+    bgEdge: "#0c110f",
+    mist: "rgba(238,229,212,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(241,234,220,0.34)",
+    on: "#eadfca",
+    badge: "#4a3f2b",
+    badgeFace: "#635947",
+    badgeEdge: "#988258",
+    face: "#4e432e",
+    faceMid: "#5c523e",
+    faceHi: "#6d6453",
+    bezelHi: "#b39a68",
+    bezelMid: "#746443",
+    bezelLo: "#3e3524",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(209,194,164,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#efe7d7",
+  },
+  {
+    name: "Blued steel",
+    short: "Blued",
+    source: "gearwall.html",
+    archetype: "cool-metal",
+    material: "Machined gear train wall finish.",
+    body: "theme-blued-steel",
+    bg: "#9fb0bd",
+    bgMid: "#92a1ad",
+    bgEdge: "#7c8993",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(74,86,97,0.38)",
+    on: "#5d6c7a",
+    badge: "#c7d5de",
+    badgeFace: "#ccd8e1",
+    badgeEdge: "#4f5b67",
+    face: "#c3d2dc",
+    faceMid: "#b7c5ce",
+    faceHi: "#cad7e0",
+    bezelHi: "#5d6c7a",
+    bezelMid: "#3c464f",
+    bezelLo: "#20252a",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(46,54,61,0.35)",
+    routeShine: "#959fa8",
+  },
+  {
+    name: "Blueprint shop",
+    short: "Blueprint",
+    source: "gearwall.html",
+    archetype: "cool-metal",
+    material: "Machined gear train wall finish.",
+    body: "theme-blueprint-shop",
+    bg: "#c8d3dc",
+    bgMid: "#b8c2ca",
+    bgEdge: "#9ca4ab",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(106,119,130,0.38)",
+    on: "#8595a3",
+    badge: "#e8eef3",
+    badgeFace: "#e9eff3",
+    badgeEdge: "#717e8a",
+    face: "#e6edf2",
+    faceMid: "#d8dee3",
+    faceHi: "#e9eff3",
+    bezelHi: "#8595a3",
+    bezelMid: "#566069",
+    bezelLo: "#2e3439",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(66,74,81,0.35)",
+    routeShine: "#afbac3",
+  },
+  {
+    name: "Brass on walnut",
+    short: "Brass",
+    source: "gearwall.html",
+    archetype: "warm-metal",
+    material: "Machined gear train wall finish.",
+    body: "theme-brass-on-walnut",
+    bg: "#c9a55a",
+    bgMid: "#b89752",
+    bgEdge: "#9c8046",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(117,92,46,0.38)",
+    on: "#93743a",
+    badge: "#e2c280",
+    badgeFace: "#e4c68a",
+    badgeEdge: "#7c6231",
+    face: "#e0bd76",
+    faceMid: "#d2b16e",
+    faceHi: "#e3c486",
+    bezelHi: "#93743a",
+    bezelMid: "#5f4b25",
+    bezelLo: "#332814",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(73,58,29,0.35)",
+    routeShine: "#b8a47e",
+  },
+  {
+    name: "Copper verdigris",
+    short: "Copper",
+    source: "gearwall.html",
+    archetype: "patina",
+    material: "Machined gear train wall finish.",
+    body: "theme-copper-verdigris",
+    bg: "#c97e4f",
+    bgMid: "#965e3b",
+    bgEdge: "#6e452b",
+    mist: "rgba(163,116,89,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(180,142,120,0.34)",
+    on: "#8d5230",
+    badge: "#d4986b",
+    badgeFace: "#e3ab82",
+    badgeEdge: "#774528",
+    face: "#e0a071",
+    faceMid: "#e2a77c",
+    faceHi: "#e5b18a",
+    bezelHi: "#8d5230",
+    bezelMid: "#5b351f",
+    bezelLo: "#311c10",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(186,151,130,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#a97d63",
+  },
+  {
+    name: "Noir deco",
+    short: "Noir",
+    source: "gearwall.html",
+    archetype: "warm-metal",
+    material: "Machined gear train wall finish.",
+    body: "theme-noir-deco",
+    bg: "#d4af37",
+    bgMid: "#c3a132",
+    bgEdge: "#a5882a",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(110,88,28,0.38)",
+    on: "#8a6f24",
+    badge: "#f1d57c",
+    badgeFace: "#f2d886",
+    badgeEdge: "#755e1e",
+    face: "#f0d271",
+    faceMid: "#e1c56a",
+    faceHi: "#f1d782",
+    bezelHi: "#8a6f24",
+    bezelMid: "#594817",
+    bezelLo: "#30260c",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(69,55,18,0.35)",
+    routeShine: "#b2a170",
+  },
+  {
+    name: "Frost",
+    short: "Frost",
+    source: "skagen.html",
+    archetype: "porcelain",
+    material: "Skagen ice dial — pale striped plate, charcoal hands, red seconds, soft floor reflection.",
+    body: "theme-frost",
+    bg: "#f4f5f7",
+    bgMid: "#e8eaee",
+    bgEdge: "#d8dce4",
+    mist: "rgba(255,255,255,0.55)",
+    bloom: "rgba(40,50,70,0.1)",
+    dim: "rgba(30,34,42,0.42)",
+    on: "#1a1c22",
+    badge: "#eef1f5",
+    badgeFace: "#fafbfc",
+    badgeEdge: "#c43a2e",
+    face: "#dfe3ea",
+    faceMid: "#eef0f4",
+    faceHi: "#ffffff",
+    bezelHi: "#fafbfc",
+    bezelMid: "#c8ccd4",
+    bezelLo: "#a8aeb8",
+    groove: "rgba(40,48,64,0.16)",
+    rimLight: "rgba(255,255,255,0.7)",
+    routeShadow: "rgba(40,50,70,0.28)",
+    routeShine: "#c43a2e",
+    extras: [
+      "/* Harvested from skagen/index.html — Frost */",
+      "--face-bg: radial-gradient(circle at 38% 32%, #ffffff 0%, #eef0f4 55%, #dfe3ea 100%);",
+      "--ring: #c8ccd4; --ring-mid: #fafbfc; --ring-outer: #a8aeb8;",
+      "--hand: #1a1c22; --hand-second: #c43a2e; --tick: #2a2e36;",
+      "--plate-odd: linear-gradient(180deg, #eef1f5, #e4e7ec);",
+      "--plate-even: linear-gradient(180deg, #e2e6ec, #d4d8e0);",
+      "--plate-inset: 8px; --reflect-opacity: 0.07; --reflect-blur: 2.5px;",
+      "--face-shadow: 0 20px 44px rgba(40, 50, 70, 0.18);",
+    ],
+  },
+  {
+    name: "Graphite",
+    short: "Graphite",
+    source: "skagen.html",
+    archetype: "graphite",
+    material: "Skagen dark monochrome — striped graphite plate, slim white hands, no floor reflection.",
+    body: "theme-graphite",
+    bg: "#1a1a1a",
+    bgMid: "#121212",
+    bgEdge: "#0a0a0a",
+    mist: "rgba(255,255,255,0.04)",
+    bloom: "rgba(0,0,0,0.45)",
+    dim: "rgba(255,255,255,0.38)",
+    on: "#ffffff",
+    badge: "#222222",
+    badgeFace: "#2e2e2e",
+    badgeEdge: "#eaeaea",
+    face: "#383838",
+    faceMid: "#2e2e2e",
+    faceHi: "#3a3a3a",
+    bezelHi: "#eaeaea",
+    bezelMid: "#c0c0c0",
+    bezelLo: "#b2b2b2",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(255,255,255,0.18)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#ffffff",
+    extras: [
+      "/* Harvested from skagen/index.html — Graphite */",
+      "--face-bg: #383838;",
+      "--ring: #b2b2b2; --ring-mid: #eaeaea; --ring-outer: #c0c0c0;",
+      "--hand: #ffffff; --hand-second: #ffffff; --tick: #ffffff;",
+      "--plate-odd: linear-gradient(180deg, #2e2e2e, #222);",
+      "--plate-even: linear-gradient(180deg, #3a3a3a, #2a2a2a);",
+      "--plate-inset: 5px; --plate-shadow: rgb(29, 29, 29);",
+      "/* Graphite: no ground drop shadow / reflection. */",
+    ],
+  },
+  {
+    name: "Carnival Depth",
+    short: "Carnival",
+    source: "magnifier.html",
+    archetype: "signal",
+    material: "Number-well loupe face materials.",
+    body: "theme-carnival-depth",
+    bg: "#12041c",
+    bgMid: "#0d0315",
+    bgEdge: "#09020f",
+    mist: "rgba(255,247,255,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(255,248,255,0.34)",
+    on: "#fff5ff",
+    badge: "#0f0217",
+    badgeFace: "#2c2134",
+    badgeEdge: "#00d0b4",
+    face: "#100319",
+    faceMid: "#23172b",
+    faceHi: "#3b3042",
+    bezelHi: "#00f5d4",
+    bezelMid: "#009f89",
+    bezelLo: "#00554a",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(102,249,229,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#fff7ff",
+  },
+  {
+    name: "Graphite Pit",
+    short: "Graphite",
+    source: "magnifier.html",
+    archetype: "graphite",
+    material: "Number-well loupe face materials.",
+    body: "theme-graphite-pit",
+    bg: "#0c0c0e",
+    bgMid: "#09090a",
+    bgEdge: "#060607",
+    mist: "rgba(246,246,247,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(247,247,248,0.34)",
+    on: "#f4f4f5",
+    badge: "#0a0a0b",
+    badgeFace: "#282829",
+    badgeEdge: "#888890",
+    face: "#0b0b0c",
+    faceMid: "#1e1e1f",
+    faceHi: "#363637",
+    bezelHi: "#a1a1aa",
+    bezelMid: "#68686e",
+    bezelLo: "#38383b",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(198,198,204,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#f6f6f7",
+  },
+  {
+    name: "Moss Archive",
+    short: "Moss",
+    source: "magnifier.html",
+    archetype: "patina",
+    material: "Number-well loupe face materials.",
+    body: "theme-moss-archive",
+    bg: "#0a1410",
+    bgMid: "#070f0c",
+    bgEdge: "#050b08",
+    mist: "rgba(236,249,241,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(240,250,243,0.34)",
+    on: "#e8f8ee",
+    badge: "#08110d",
+    badgeFace: "#262e2a",
+    badgeEdge: "#6aaf88",
+    face: "#09120e",
+    faceMid: "#1c2421",
+    faceHi: "#353c39",
+    bezelHi: "#7dcea0",
+    bezelMid: "#518568",
+    bezelLo: "#2b4838",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(177,225,198,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#edf9f2",
+  },
+  {
+    name: "Pop Terrace",
+    short: "Pop",
+    source: "magnifier.html",
+    archetype: "porcelain",
+    material: "Number-well loupe face materials.",
+    body: "theme-pop-terrace",
+    bg: "#fff0e8",
+    bgMid: "#eadcd5",
+    bgEdge: "#c6bbb4",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(20,8,19,0.38)",
+    on: "#1a0a18",
+    badge: "#fff1ea",
+    badgeFace: "#fff2ec",
+    badgeEdge: "#160814",
+    face: "#fff0e9",
+    faceMid: "#efe1db",
+    faceHi: "#fff1eb",
+    bezelHi: "#ff2d6a",
+    bezelMid: "#a51d44",
+    bezelLo: "#590f25",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(13,5,12,0.35)",
+    routeShine: "#6a5f68",
+  },
+  {
+    name: "Porcelain Stack",
+    short: "Porcelain",
+    source: "magnifier.html",
+    archetype: "cool-metal",
+    material: "Number-well loupe face materials.",
+    body: "theme-porcelain-stack",
+    bg: "#eef2f6",
+    bgMid: "#dadee2",
+    bgEdge: "#b9bcbf",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(12,18,33,0.38)",
+    on: "#0f172a",
+    badge: "#eff3f6",
+    badgeFace: "#f0f3f7",
+    badgeEdge: "#0c1323",
+    face: "#eef2f6",
+    faceMid: "#dfe3e7",
+    faceHi: "#f0f3f7",
+    bezelHi: "#64748b",
+    bezelMid: "#414b5a",
+    bezelLo: "#232830",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(7,11,21,0.35)",
+    routeShine: "#636874",
+  },
+  {
+    name: "Brass Safe",
+    short: "Brass",
+    source: "vernier-almanac.html",
+    archetype: "warm-metal",
+    material: "Machined vernier safe dial.",
+    body: "theme-brass-safe",
+    bg: "#0a0805",
+    bgMid: "#171006",
+    bgEdge: "#0a0805",
+    mist: "rgba(255,255,255,0.05)",
+    bloom: "rgba(0,0,0,0.45)",
+    dim: "rgba(255,255,255,0.4)",
+    on: "#ff5a2e",
+    badge: "#171006",
+    badgeFace: "#171006",
+    badgeEdge: "#ff5a2e",
+    face: "#171006",
+    faceMid: "#171006",
+    faceHi: "#171006",
+    bezelHi: "#ff5a2e",
+    bezelMid: "#ff5a2e",
+    bezelLo: "#0a0805",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(255,255,255,0.12)",
+    routeShadow: "rgba(0,0,0,0.8)",
+    routeShine: "#ff5a2e",
+  },
+  {
+    name: "Moss Dial",
+    short: "Moss",
+    source: "vernier-almanac.html",
+    archetype: "patina",
+    material: "Machined vernier safe dial.",
+    body: "theme-moss-dial",
+    bg: "#03120c",
+    bgMid: "#07231a",
+    bgEdge: "#03120c",
+    mist: "rgba(255,255,255,0.05)",
+    bloom: "rgba(0,0,0,0.45)",
+    dim: "rgba(255,255,255,0.4)",
+    on: "#54f0a8",
+    badge: "#07231a",
+    badgeFace: "#07231a",
+    badgeEdge: "#54f0a8",
+    face: "#07231a",
+    faceMid: "#07231a",
+    faceHi: "#07231a",
+    bezelHi: "#54f0a8",
+    bezelMid: "#54f0a8",
+    bezelLo: "#03120c",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(255,255,255,0.12)",
+    routeShadow: "rgba(0,0,0,0.8)",
+    routeShine: "#54f0a8",
+  },
+  {
+    name: "Night Ink",
+    short: "Night",
+    source: "vernier-almanac.html",
+    archetype: "signal",
+    material: "Machined vernier safe dial.",
+    body: "theme-night-ink",
+    bg: "#000",
+    bgMid: "#0a0a0a",
+    bgEdge: "#000",
+    mist: "rgba(255,255,255,0.05)",
+    bloom: "rgba(0,0,0,0.45)",
+    dim: "rgba(255,255,255,0.4)",
+    on: "#5cd9ff",
+    badge: "#0a0a0a",
+    badgeFace: "#0a0a0a",
+    badgeEdge: "#5cd9ff",
+    face: "#0a0a0a",
+    faceMid: "#0a0a0a",
+    faceHi: "#0a0a0a",
+    bezelHi: "#5cd9ff",
+    bezelMid: "#5cd9ff",
+    bezelLo: "#000",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(255,255,255,0.12)",
+    routeShadow: "rgba(0,0,0,0.8)",
+    routeShine: "#5cd9ff",
+  },
+  {
+    name: "Pastel Prism",
+    short: "Pastel",
+    source: "vernier-almanac.html",
+    archetype: "porcelain",
+    material: "Machined vernier safe dial.",
+    body: "theme-pastel-prism",
+    bg: "#c9f2d4",
+    bgMid: "#ddd0ff",
+    bgEdge: "#c9f2d4",
+    mist: "rgba(255,255,255,0.05)",
+    bloom: "rgba(0,0,0,0.45)",
+    dim: "rgba(255,255,255,0.4)",
+    on: "#ed328d",
+    badge: "#ddd0ff",
+    badgeFace: "#ddd0ff",
+    badgeEdge: "#ed328d",
+    face: "#ddd0ff",
+    faceMid: "#ddd0ff",
+    faceHi: "#ddd0ff",
+    bezelHi: "#ed328d",
+    bezelMid: "#ed328d",
+    bezelLo: "#c9f2d4",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(255,255,255,0.12)",
+    routeShadow: "rgba(0,0,0,0.8)",
+    routeShine: "#ed328d",
+  },
+  {
+    name: "Violet Vault",
+    short: "Violet",
+    source: "vernier-almanac.html",
+    archetype: "signal",
+    material: "Machined vernier safe dial.",
+    body: "theme-violet-vault",
+    bg: "#0d0518",
+    bgMid: "#190b2e",
+    bgEdge: "#0d0518",
+    mist: "rgba(255,255,255,0.05)",
+    bloom: "rgba(0,0,0,0.45)",
+    dim: "rgba(255,255,255,0.4)",
+    on: "#ff66cc",
+    badge: "#190b2e",
+    badgeFace: "#190b2e",
+    badgeEdge: "#ff66cc",
+    face: "#190b2e",
+    faceMid: "#190b2e",
+    faceHi: "#190b2e",
+    bezelHi: "#ff66cc",
+    bezelMid: "#ff66cc",
+    bezelLo: "#0d0518",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(255,255,255,0.12)",
+    routeShadow: "rgba(0,0,0,0.8)",
+    routeShine: "#ff66cc",
+  },
+  {
+    name: "Blood & Iron",
+    short: "Blood",
+    source: "maze-triptych.html",
+    archetype: "warm-metal",
+    material: "Gear metal train (blood-iron).",
+    body: "theme-blood-iron",
+    bg: "#1c1212",
+    bgMid: "#150d0d",
+    bgEdge: "#0f0909",
+    mist: "rgba(204,166,115,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(214,182,141,0.34)",
+    on: "#c09050",
+    badge: "#0b0707",
+    badgeFace: "#292525",
+    badgeEdge: "#883636",
+    face: "#0c0808",
+    faceMid: "#1f1b1b",
+    faceHi: "#373434",
+    bezelHi: "#a04040",
+    bezelMid: "#682929",
+    bezelLo: "#381616",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(198,140,140,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#cfab7b",
+  },
+  {
+    name: "Emerald Engine",
+    short: "Emerald",
+    source: "maze-triptych.html",
+    archetype: "patina",
+    material: "Gear metal train (emerald-engine).",
+    body: "theme-emerald-engine",
+    bg: "#0e201c",
+    bgMid: "#0a1815",
+    bgEdge: "#07110f",
+    mist: "rgba(220,191,127,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(227,203,151,0.34)",
+    on: "#d4b060",
+    badge: "#05110f",
+    badgeFace: "#232e2c",
+    badgeEdge: "#be6c51",
+    face: "#061210",
+    faceMid: "#192423",
+    faceHi: "#323c3b",
+    bezelHi: "#e08060",
+    bezelMid: "#91533e",
+    bezelLo: "#4e2c21",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(236,178,159,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#dec387",
+  },
+  {
+    name: "Gilded Vault",
+    short: "Gilded",
+    source: "maze-triptych.html",
+    archetype: "warm-metal",
+    material: "Gear metal train (gilded-vault).",
+    body: "theme-gilded-vault",
+    bg: "#1c140c",
+    bgMid: "#150f09",
+    bgEdge: "#0f0b06",
+    mist: "rgba(236,204,115,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(240,214,141,0.34)",
+    on: "#e8c050",
+    badge: "#090703",
+    badgeFace: "#272522",
+    badgeEdge: "#b48836",
+    face: "#0a0804",
+    faceMid: "#1d1b18",
+    faceHi: "#363431",
+    bezelHi: "#d4a040",
+    bezelMid: "#896829",
+    bezelLo: "#4a3816",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(229,198,140,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#edcf7b",
+  },
+  {
+    name: "Night Watch",
+    short: "Night",
+    source: "maze-triptych.html",
+    archetype: "graphite",
+    material: "Gear metal train (night-watch).",
+    body: "theme-night-watch",
+    bg: "#0c1424",
+    bgMid: "#090f1b",
+    bgEdge: "#060b13",
+    mist: "rgba(185,220,255,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(198,227,255,0.34)",
+    on: "#a8d4ff",
+    badge: "#04070f",
+    badgeFace: "#23252c",
+    badgeEdge: "#a388d8",
+    face: "#050810",
+    faceMid: "#191b23",
+    faceHi: "#32343b",
+    bezelHi: "#c0a0ff",
+    bezelMid: "#7c68a5",
+    bezelLo: "#433859",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(217,198,255,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#bddeff",
+  },
+  {
+    name: "Porcelain",
+    short: "Porcelain",
+    source: "maze-triptych.html",
+    archetype: "porcelain",
+    material: "Gear metal train (porcelain).",
+    body: "theme-porcelain",
+    bg: "#d0ccc4",
+    bgMid: "#bfbbb4",
+    bgEdge: "#a29f98",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(110,38,38,0.38)",
+    on: "#8a3030",
+    badge: "#bdbab2",
+    badgeFace: "#c2bfb8",
+    badgeEdge: "#752828",
+    face: "#b8b4ac",
+    faceMid: "#aca9a1",
+    faceHi: "#c0bdb5",
+    bezelHi: "#2a6048",
+    bezelMid: "#1b3e2e",
+    bezelLo: "#0e2119",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(69,24,24,0.35)",
+    routeShine: "#b27878",
+  },
+  {
+    name: "Workshop",
+    short: "Workshop",
+    source: "maze-triptych.html",
+    archetype: "warm-metal",
+    material: "Gear metal train (workshop).",
+    body: "theme-workshop",
+    bg: "#292a24",
+    bgMid: "#1e1f1b",
+    bgEdge: "#161713",
+    mist: "rgba(206,176,121,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(215,191,146,0.34)",
+    on: "#c29d58",
+    badge: "#10110e",
+    badgeFace: "#2d2e2b",
+    badgeEdge: "#94655b",
+    face: "#11120f",
+    faceMid: "#242422",
+    faceHi: "#3b3c3a",
+    bezelHi: "#af776c",
+    bezelMid: "#714d46",
+    bezelLo: "#3d2925",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(207,173,166,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#d1b581",
+  },
+  {
+    name: "Autumn Copper",
+    short: "Autumn",
+    source: "ginkgo-garland.html",
+    archetype: "warm-metal",
+    material: "Wreath dial material recipe.",
+    body: "theme-autumn-copper",
+    bg: "#c4a48a",
+    bgMid: "#b4967e",
+    bgEdge: "#987f6b",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(192,153,115,0.38)",
+    on: "#f0c090",
+    badge: "#f8e2c5",
+    badgeFace: "#f9e4c9",
+    badgeEdge: "#cca37a",
+    face: "#f8e0c0",
+    faceMid: "#e9d2b4",
+    faceHi: "#f8e3c7",
+    bezelHi: "#f0b888",
+    bezelMid: "#9c7758",
+    bezelLo: "#54402f",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(120,96,72,0.35)",
+    routeShine: "#f5d6b6",
+  },
+  {
+    name: "Gallery Gold",
+    short: "Gallery",
+    source: "ginkgo-garland.html",
+    archetype: "warm-metal",
+    material: "Wreath dial material recipe.",
+    body: "theme-gallery-gold",
+    bg: "#a39c93",
+    bgMid: "#958f87",
+    bgEdge: "#7f7972",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(194,184,162,0.38)",
+    on: "#f3e7cb",
+    badge: "#f7e9c1",
+    badgeFace: "#f8ebc6",
+    badgeEdge: "#cec4ac",
+    face: "#f7e8bc",
+    faceMid: "#e8dab0",
+    faceHi: "#f7eac4",
+    bezelHi: "#f0d48a",
+    bezelMid: "#9c8959",
+    bezelLo: "#544a30",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(121,115,101,0.35)",
+    routeShine: "#f7efdd",
+  },
+  {
+    name: "Midnight Brass",
+    short: "Midnight",
+    source: "ginkgo-garland.html",
+    archetype: "warm-metal",
+    material: "Wreath dial material recipe.",
+    body: "theme-midnight-brass",
+    bg: "#1c2434",
+    bgMid: "#151b27",
+    bgEdge: "#0f131c",
+    mist: "rgba(236,211,135,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(240,219,158,0.34)",
+    on: "#e8c86a",
+    badge: "#273044",
+    badgeFace: "#434b5d",
+    badgeEdge: "#ccb475",
+    face: "#2a3348",
+    faceMid: "#3b4356",
+    faceHi: "#505768",
+    bezelHi: "#f0d48a",
+    bezelMid: "#9c8959",
+    bezelLo: "#544a30",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(246,229,184,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#edd58f",
+  },
+  {
+    name: "Spring Jade",
+    short: "Spring",
+    source: "ginkgo-garland.html",
+    archetype: "porcelain",
+    material: "Wreath dial material recipe.",
+    body: "theme-spring-jade",
+    bg: "#c8ddd0",
+    bgMid: "#b8cbbf",
+    bgEdge: "#9caca2",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(185,195,187,0.38)",
+    on: "#e8f4ea",
+    badge: "#f4faf3",
+    badgeFace: "#f5faf3",
+    badgeEdge: "#c5cfc6",
+    face: "#f4faf2",
+    faceMid: "#e5ebe3",
+    faceHi: "#f5faf3",
+    bezelHi: "#c8e0b8",
+    bezelMid: "#829177",
+    bezelLo: "#464e40",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(116,122,117,0.35)",
+    routeShine: "#f0f7f1",
+  },
+  {
+    name: "Blueprint",
+    short: "Blueprint",
+    source: "office-wall.html",
+    archetype: "porcelain",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-blueprint",
+    bg: "#cdd9ec",
+    bgMid: "#bcc7d9",
+    bgEdge: "#9fa9b8",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(204,204,204,0.38)",
+    on: "#ffffff",
+    badge: "#f4f8fd",
+    badgeFace: "#f5f9fd",
+    badgeEdge: "#d8d8d8",
+    face: "#f4f8fd",
+    faceMid: "#e5e9ed",
+    faceHi: "#f5f8fd",
+    bezelHi: "#ffffff",
+    bezelMid: "#a5a5a5",
+    bezelLo: "#595959",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(127,127,127,0.35)",
+    routeShine: "#ffffff",
+  },
+  {
+    name: "Dune",
+    short: "Dune",
+    source: "office-wall.html",
+    archetype: "porcelain",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-dune",
+    bg: "#d8cab0",
+    bgMid: "#c6b9a1",
+    bgEdge: "#a89d89",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(201,197,188,0.38)",
+    on: "#fcf7ec",
+    badge: "#f8f3e6",
+    badgeFace: "#f9f3e8",
+    badgeEdge: "#d6d1c8",
+    face: "#f8f2e4",
+    faceMid: "#e9e3d6",
+    faceHi: "#f8f3e7",
+    bezelHi: "#fcf7ec",
+    bezelMid: "#a3a099",
+    bezelLo: "#585652",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(126,123,118,0.35)",
+    routeShine: "#fdf9f2",
+  },
+  {
+    name: "Glow",
+    short: "Glow",
+    source: "office-wall.html",
+    archetype: "signal",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-glow",
+    bg: "#07101b",
+    bgMid: "#050c14",
+    bgEdge: "#03080e",
+    mist: "rgba(150,236,255,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(169,240,255,0.34)",
+    on: "#7ce8ff",
+    badge: "#132437",
+    badgeFace: "#304051",
+    badgeEdge: "#69c5d8",
+    face: "#14263a",
+    faceMid: "#263749",
+    faceHi: "#3e4d5d",
+    bezelHi: "#7ce8ff",
+    bezelMid: "#5096a5",
+    bezelLo: "#2b5159",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(176,241,255,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#9cedff",
+  },
+  {
+    name: "Light relief",
+    short: "Light",
+    source: "office-wall.html",
+    archetype: "porcelain",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-light-relief",
+    bg: "#d0d0d0",
+    bgMid: "#bfbfbf",
+    bgEdge: "#a2a2a2",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(204,204,204,0.38)",
+    on: "#ffffff",
+    badge: "#f4f4f4",
+    badgeFace: "#f5f5f5",
+    badgeEdge: "#d8d8d8",
+    face: "#f4f4f4",
+    faceMid: "#e5e5e5",
+    faceHi: "#f5f5f5",
+    bezelHi: "#ffffff",
+    bezelMid: "#a5a5a5",
+    bezelLo: "#595959",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(127,127,127,0.35)",
+    routeShine: "#ffffff",
+  },
+  {
+    name: "Mint",
+    short: "Mint",
+    source: "office-wall.html",
+    archetype: "porcelain",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-mint",
+    bg: "#cbddd0",
+    bgMid: "#bacbbf",
+    bgEdge: "#9eaca2",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(200,204,201,0.38)",
+    on: "#fbfffc",
+    badge: "#f2faf4",
+    badgeFace: "#f3faf5",
+    badgeEdge: "#d5d8d6",
+    face: "#f1faf4",
+    faceMid: "#e2ebe5",
+    faceHi: "#f2faf5",
+    bezelHi: "#fbfffc",
+    bezelMid: "#a3a5a3",
+    bezelLo: "#575958",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(125,127,126,0.35)",
+    routeShine: "#fcfffd",
+  },
+  {
+    name: "Office",
+    short: "Office",
+    source: "office-wall.html",
+    archetype: "porcelain",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-office",
+    bg: "#e4e4dc",
+    bgMid: "#d1d1ca",
+    bgEdge: "#b1b1ab",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(204,204,204,0.38)",
+    on: "#ffffff",
+    badge: "#fbfbf7",
+    badgeFace: "#fbfbf8",
+    badgeEdge: "#d8d8d8",
+    face: "#fbfbf7",
+    faceMid: "#ebebe8",
+    faceHi: "#fbfbf7",
+    bezelHi: "#ffffff",
+    bezelMid: "#a5a5a5",
+    bezelLo: "#595959",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(127,127,127,0.35)",
+    routeShine: "#ffffff",
+  },
+  {
+    name: "Parchment",
+    short: "Parchment",
+    source: "office-wall.html",
+    archetype: "porcelain",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-parchment",
+    bg: "#ddd1ba",
+    bgMid: "#cbc0ab",
+    bgEdge: "#aca391",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(204,200,192,0.38)",
+    on: "#fffaf0",
+    badge: "#faf4e9",
+    badgeFace: "#faf5eb",
+    badgeEdge: "#d8d4cc",
+    face: "#faf4e8",
+    faceMid: "#ebe5da",
+    faceHi: "#faf5ea",
+    bezelHi: "#fffaf0",
+    bezelMid: "#a5a29c",
+    bezelLo: "#595754",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(127,125,120,0.35)",
+    routeShine: "#fffbf5",
+  },
+  {
+    name: "Rose",
+    short: "Rose",
+    source: "office-wall.html",
+    archetype: "porcelain",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-rose",
+    bg: "#e2cdd6",
+    bgMid: "#cfbcc4",
+    bgEdge: "#b09fa6",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(204,200,201,0.38)",
+    on: "#fffafc",
+    badge: "#fcf3f6",
+    badgeFace: "#fcf4f7",
+    badgeEdge: "#d8d4d6",
+    face: "#fcf3f6",
+    faceMid: "#ece4e7",
+    faceHi: "#fcf4f7",
+    bezelHi: "#fffafc",
+    bezelMid: "#a5a2a3",
+    bezelLo: "#595758",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(127,125,126,0.35)",
+    routeShine: "#fffbfd",
+  },
+  {
+    name: "Slate relief",
+    short: "Slate",
+    source: "office-wall.html",
+    archetype: "graphite",
+    material: "Wall-clock instrument material (office salon).",
+    body: "theme-slate-relief",
+    bg: "#202020",
+    bgMid: "#181818",
+    bgEdge: "#111111",
+    mist: "rgba(123,123,123,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(147,147,147,0.34)",
+    on: "#5a5a5a",
+    badge: "#363636",
+    badgeFace: "#505050",
+    badgeEdge: "#4c4c4c",
+    face: "#393939",
+    faceMid: "#484848",
+    faceHi: "#5c5c5c",
+    bezelHi: "#5a5a5a",
+    bezelMid: "#3a3a3a",
+    bezelLo: "#1f1f1f",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(156,156,156,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#838383",
+  },
+  {
+    name: "Cyan Steel",
+    short: "Cyan",
+    source: "etch.html",
+    archetype: "cool-metal",
+    material: "Etched enamel plate finish.",
+    body: "theme-cyan-steel",
+    bg: "#03070b",
+    bgMid: "#020508",
+    bgEdge: "#010306",
+    mist: "rgba(56,63,67,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(93,99,102,0.34)",
+    on: "#071015",
+    badge: "#0f181e",
+    badgeFace: "#2c353a",
+    badgeEdge: "#0d161b",
+    face: "#101a20",
+    faceMid: "#232c31",
+    faceHi: "#3b4348",
+    bezelHi: "#101a20",
+    bezelMid: "#0a1014",
+    bezelLo: "#05090b",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(111,117,121,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#454b4f",
+  },
+  {
+    name: "Ember Brass",
+    short: "Ember",
+    source: "etch.html",
+    archetype: "warm-metal",
+    material: "Etched enamel plate finish.",
+    body: "theme-ember-brass",
+    bg: "#0c0504",
+    bgMid: "#090303",
+    bgEdge: "#060202",
+    mist: "rgba(68,57,55,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(103,94,93,0.34)",
+    on: "#160806",
+    badge: "#24100b",
+    badgeFace: "#402d29",
+    badgeEdge: "#200e0a",
+    face: "#26110c",
+    faceMid: "#37241f",
+    faceHi: "#4d3b37",
+    bezelHi: "#26110c",
+    bezelMid: "#180b07",
+    bezelLo: "#0d0504",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(124,112,109,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#504544",
+  },
+  {
+    name: "Oxidized Copper",
+    short: "Oxidized",
+    source: "etch.html",
+    archetype: "warm-metal",
+    material: "Etched enamel plate finish.",
+    body: "theme-oxidized-copper",
+    bg: "#090604",
+    bgMid: "#060403",
+    bgEdge: "#040302",
+    mist: "rgba(65,59,57,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(100,96,94,0.34)",
+    on: "#120b08",
+    badge: "#22130d",
+    badgeFace: "#3e312a",
+    badgeEdge: "#1e110b",
+    face: "#24150e",
+    faceMid: "#352721",
+    faceHi: "#4b3f39",
+    bezelHi: "#24150e",
+    bezelMid: "#170d09",
+    bezelLo: "#0c0704",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(123,114,110,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#4d4845",
+  },
+  {
+    name: "Phosphor Glass",
+    short: "Phosphor",
+    source: "etch.html",
+    archetype: "patina",
+    material: "Etched enamel plate finish.",
+    body: "theme-phosphor-glass",
+    bg: "#020907",
+    bgMid: "#010605",
+    bgEdge: "#010403",
+    mist: "rgba(54,64,61,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(91,100,97,0.34)",
+    on: "#04110d",
+    badge: "#061b14",
+    badgeFace: "#243831",
+    badgeEdge: "#051812",
+    face: "#071d16",
+    faceMid: "#1a2f28",
+    faceHi: "#33453f",
+    bezelHi: "#071d16",
+    bezelMid: "#04120e",
+    bezelLo: "#020a07",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(106,119,115,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#424c49",
+  },
+  {
+    name: "Violet Titanium",
+    short: "Violet",
+    source: "etch.html",
+    archetype: "cool-metal",
+    material: "Etched enamel plate finish.",
+    body: "theme-violet-titanium",
+    bg: "#080510",
+    bgMid: "#06030c",
+    bgEdge: "#040208",
+    mist: "rgba(60,57,66,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(97,94,101,0.34)",
+    on: "#0c0813",
+    badge: "#191126",
+    badgeFace: "#362e42",
+    badgeEdge: "#160f22",
+    face: "#1b1229",
+    faceMid: "#2d243a",
+    faceHi: "#443c4f",
+    bezelHi: "#1b1229",
+    bezelMid: "#110b1a",
+    bezelLo: "#09060e",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(118,112,126,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#48454e",
+  },
+  {
+    name: "Crimson",
+    short: "Crimson",
+    source: "inkwell.html",
+    archetype: "pigment",
+    material: "Ink and paper ledger finish.",
+    body: "theme-crimson",
+    bg: "#7c2230",
+    bgMid: "#5d1924",
+    bgEdge: "#44121a",
+    mist: "rgba(175,123,127,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(190,147,151,0.34)",
+    on: "#9c5a60",
+    badge: "#631a26",
+    badgeFace: "#7b3741",
+    badgeEdge: "#844c51",
+    face: "#691c28",
+    faceMid: "#752e39",
+    faceHi: "#84444e",
+    bezelHi: "#9c5a60",
+    bezelMid: "#653a3e",
+    bezelLo: "#361f21",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(195,156,159,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#b48387",
+  },
+  {
+    name: "Iron gall",
+    short: "Iron",
+    source: "inkwell.html",
+    archetype: "cool-metal",
+    material: "Ink and paper ledger finish.",
+    body: "theme-iron-gall",
+    bg: "#2b3a55",
+    bgMid: "#202b3f",
+    bgEdge: "#171f2e",
+    mist: "rgba(123,131,147,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(147,154,167,0.34)",
+    on: "#5a6478",
+    badge: "#222e44",
+    badgeFace: "#3e495d",
+    badgeEdge: "#4c5566",
+    face: "#243148",
+    faceMid: "#354156",
+    faceHi: "#4b5668",
+    bezelHi: "#5a6478",
+    bezelMid: "#3a414e",
+    bezelLo: "#1f232a",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(156,162,174,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#838a99",
+  },
+  {
+    name: "Midnight",
+    short: "Midnight",
+    source: "inkwell.html",
+    archetype: "porcelain",
+    material: "Ink and paper ledger finish.",
+    body: "theme-midnight",
+    bg: "#dfe6f2",
+    bgMid: "#cdd3de",
+    bgEdge: "#adb3bc",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(113,120,134,0.38)",
+    on: "#8e97a8",
+    badge: "#c2c7d1",
+    badgeFace: "#c6ccd4",
+    badgeEdge: "#78808e",
+    face: "#bdc3cd",
+    faceMid: "#b1b7c0",
+    faceHi: "#c4cad3",
+    bezelHi: "#8e97a8",
+    bezelMid: "#5c626d",
+    bezelLo: "#31343a",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(71,75,84,0.35)",
+    routeShine: "#b5bbc6",
+  },
+  {
+    name: "Sepia",
+    short: "Sepia",
+    source: "inkwell.html",
+    archetype: "walnut",
+    material: "Ink and paper ledger finish.",
+    body: "theme-sepia",
+    bg: "#5a3c22",
+    bgMid: "#432d19",
+    bgEdge: "#312112",
+    mist: "rgba(161,139,116,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(178,161,142,0.34)",
+    on: "#8a6f52",
+    badge: "#48301a",
+    badgeFace: "#614b37",
+    badgeEdge: "#755e45",
+    face: "#4c331c",
+    faceMid: "#5a432e",
+    faceHi: "#6c5744",
+    bezelHi: "#8a6f52",
+    bezelMid: "#594835",
+    bezelLo: "#30261c",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(184,168,151,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#a7937d",
+  },
+  {
+    name: "Dawn Enamel",
+    short: "Dawn",
+    source: "mandala.html",
+    archetype: "pigment",
+    material: "Cloisonn\u00e9 enamel finish.",
+    body: "theme-dawn-enamel",
+    bg: "#533d79",
+    bgMid: "#3e2d5a",
+    bgEdge: "#2d2142",
+    mist: "rgba(85,90,126,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(117,121,150,0.34)",
+    on: "#2b315e",
+    badge: "#423060",
+    badgeFace: "#5c4b78",
+    badgeEdge: "#24294f",
+    face: "#463366",
+    faceMid: "#544372",
+    faceHi: "#675781",
+    bezelHi: "#2b315e",
+    bezelMid: "#1b1f3d",
+    bezelLo: "#0f1120",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(127,131,158,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#606486",
+  },
+  {
+    name: "Ember Bloom",
+    short: "Ember",
+    source: "mandala.html",
+    archetype: "pigment",
+    material: "Cloisonn\u00e9 enamel finish.",
+    body: "theme-ember-bloom",
+    bg: "#3b0e28",
+    bgMid: "#2c0a1e",
+    bgEdge: "#200716",
+    mist: "rgba(75,56,69,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(109,93,104,0.34)",
+    on: "#1f0717",
+    badge: "#2f0a20",
+    badgeFace: "#4a283c",
+    badgeEdge: "#1a0513",
+    face: "#320b22",
+    faceMid: "#421e33",
+    faceHi: "#563649",
+    bezelHi: "#1f0717",
+    bezelMid: "#14040e",
+    bezelLo: "#0a0208",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(120,106,115,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#574551",
+  },
+  {
+    name: "Jewel Night",
+    short: "Jewel",
+    source: "mandala.html",
+    archetype: "pigment",
+    material: "Cloisonn\u00e9 enamel finish.",
+    body: "theme-jewel-night",
+    bg: "#17123e",
+    bgMid: "#110d2e",
+    bgEdge: "#0c0922",
+    mist: "rgba(58,59,79,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(95,96,112,0.34)",
+    on: "#090b24",
+    badge: "#120e31",
+    badgeFace: "#2f2b4c",
+    badgeEdge: "#07091e",
+    face: "#130f34",
+    faceMid: "#252244",
+    faceHi: "#3d3a58",
+    bezelHi: "#090b24",
+    bezelMid: "#050717",
+    bezelLo: "#03030c",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(107,108,123,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#46485a",
+  },
+  {
+    name: "Tropical Glass",
+    short: "Tropical",
+    source: "mandala.html",
+    archetype: "patina",
+    material: "Cloisonn\u00e9 enamel finish.",
+    body: "theme-tropical-glass",
+    bg: "#063e43",
+    bgMid: "#042e32",
+    bgEdge: "#032224",
+    mist: "rgba(55,81,88,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(93,113,119,0.34)",
+    on: "#06262f",
+    badge: "#043135",
+    badgeFace: "#234c4f",
+    badgeEdge: "#052027",
+    face: "#053438",
+    faceMid: "#194447",
+    faceHi: "#32585b",
+    bezelHi: "#06262f",
+    bezelMid: "#03181e",
+    bezelLo: "#020d10",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(105,124,130,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#445c63",
+  },
+  {
+    name: "Blue moon",
+    short: "Blue",
+    source: "spotlight.html",
+    archetype: "signal",
+    material: "Pixel prison searchlight palette.",
+    body: "theme-blue-moon",
+    bg: "#060c1c",
+    bgMid: "#040915",
+    bgEdge: "#03060f",
+    mist: "rgba(151,211,255,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(171,219,255,0.34)",
+    on: "#7ec8ff",
+    badge: "#040915",
+    badgeFace: "#232732",
+    badgeEdge: "#6baad8",
+    face: "#050a17",
+    faceMid: "#191d29",
+    faceHi: "#323640",
+    bezelHi: "#7ec8ff",
+    bezelMid: "#5182a5",
+    bezelLo: "#2c4659",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(177,222,255,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#9ed5ff",
+  },
+  {
+    name: "Fog yard",
+    short: "Fog",
+    source: "spotlight.html",
+    archetype: "cool-metal",
+    material: "Pixel prison searchlight palette.",
+    body: "theme-fog-yard",
+    bg: "#1c2024",
+    bgMid: "#15181b",
+    bgEdge: "#0f1113",
+    mist: "rgba(217,220,223,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(224,227,229,0.34)",
+    on: "#d0d4d8",
+    badge: "#15191c",
+    badgeFace: "#323639",
+    badgeEdge: "#b0b4b7",
+    face: "#171b1e",
+    faceMid: "#292d30",
+    faceHi: "#404446",
+    bezelHi: "#d0d4d8",
+    bezelMid: "#87898c",
+    bezelLo: "#484a4b",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(226,229,231,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#dbdee1",
+  },
+  {
+    name: "Lights out",
+    short: "Lights",
+    source: "spotlight.html",
+    archetype: "signal",
+    material: "Pixel prison searchlight palette.",
+    body: "theme-lights-out",
+    bg: "#080a10",
+    bgMid: "#06070c",
+    bgEdge: "#040508",
+    mist: "rgba(243,204,102,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(245,214,130,0.34)",
+    on: "#f0c040",
+    badge: "#05070c",
+    badgeFace: "#23252a",
+    badgeEdge: "#cca336",
+    face: "#06080d",
+    faceMid: "#191b20",
+    faceHi: "#323438",
+    bezelHi: "#f0c040",
+    bezelMid: "#9c7c29",
+    bezelLo: "#544316",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(246,217,140,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#f3cf6f",
+  },
+  {
+    name: "Matinee",
+    short: "Matinee",
+    source: "spotlight.html",
+    archetype: "warm-metal",
+    material: "Pixel prison searchlight palette.",
+    body: "theme-matinee",
+    bg: "#d2c8b4",
+    bgMid: "#c1b8a5",
+    bgEdge: "#a39c8c",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(144,67,35,0.38)",
+    on: "#b4542c",
+    badge: "#b8b0a1",
+    badgeFace: "#bdb6a8",
+    badgeEdge: "#994725",
+    face: "#b2aa99",
+    faceMid: "#a79f8f",
+    faceHi: "#bbb4a5",
+    bezelHi: "#b4542c",
+    bezelMid: "#75361c",
+    bezelLo: "#3e1d0f",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(90,42,22,0.35)",
+    routeShine: "#ce8f75",
+  },
+  {
+    name: "Riot red",
+    short: "Riot",
+    source: "spotlight.html",
+    archetype: "signal",
+    material: "Pixel prison searchlight palette.",
+    body: "theme-riot-red",
+    bg: "#12060a",
+    bgMid: "#0d0407",
+    bgEdge: "#090305",
+    mist: "rgba(255,127,165,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(255,151,182,0.34)",
+    on: "#ff5f8f",
+    badge: "#0e0407",
+    badgeFace: "#2b2325",
+    badgeEdge: "#d85079",
+    face: "#0f0508",
+    faceMid: "#22191b",
+    faceHi: "#3a3234",
+    bezelHi: "#ff5f8f",
+    bezelMid: "#a53d5c",
+    bezelLo: "#592132",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(255,159,187,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#ff87ab",
+  },
+  {
+    name: "Archive Cream",
+    short: "Archive",
+    source: "vinyl-catalog.html",
+    archetype: "porcelain",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-archive-cream",
+    bg: "#12100e",
+    bgMid: "#0d0c0a",
+    bgEdge: "#090807",
+    mist: "rgba(220,207,161,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(227,216,178,0.34)",
+    on: "#d4c48a",
+    badge: "#27221a",
+    badgeFace: "#433e37",
+    badgeEdge: "#b4a675",
+    face: "#2a241c",
+    faceMid: "#3b352e",
+    faceHi: "#504b44",
+    bezelHi: "#d4c48a",
+    bezelMid: "#897f59",
+    bezelLo: "#4a4430",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(229,219,184,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#ded2a7",
+  },
+  {
+    name: "Brass Case",
+    short: "Brass",
+    source: "vinyl-catalog.html",
+    archetype: "warm-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-brass-case",
+    bg: "#14100a",
+    bgMid: "#0f0c07",
+    bgEdge: "#0b0805",
+    mist: "rgba(236,204,127,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(240,214,151,0.34)",
+    on: "#e8c060",
+    badge: "#836a35",
+    badgeFace: "#98814f",
+    badgeEdge: "#c5a351",
+    face: "#8a7038",
+    faceMid: "#937b47",
+    faceHi: "#9f895b",
+    bezelHi: "#e8c060",
+    bezelMid: "#967c3e",
+    bezelLo: "#514321",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(241,217,159,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#edcf87",
+  },
+  {
+    name: "File Rose",
+    short: "File",
+    source: "vinyl-catalog.html",
+    archetype: "walnut",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-file-rose",
+    bg: "#140e0c",
+    bgMid: "#0f0a09",
+    bgEdge: "#0b0706",
+    mist: "rgba(230,185,172,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(234,198,188,0.34)",
+    on: "#e0a898",
+    badge: "#2d1e16",
+    badgeFace: "#483a33",
+    badgeEdge: "#be8e81",
+    face: "#302018",
+    faceMid: "#40312a",
+    faceHi: "#554841",
+    bezelHi: "#e0a898",
+    bezelMid: "#916d62",
+    bezelLo: "#4e3a35",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(236,202,193,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#e7bdb1",
+  },
+  {
+    name: "Library Blue",
+    short: "Library",
+    source: "vinyl-catalog.html",
+    archetype: "cool-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-library-blue",
+    bg: "#0a1014",
+    bgMid: "#070c0f",
+    bgEdge: "#05080b",
+    mist: "rgba(164,204,230,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(181,214,234,0.34)",
+    on: "#8ec0e0",
+    badge: "#16262d",
+    badgeFace: "#334148",
+    badgeEdge: "#78a3be",
+    face: "#182830",
+    faceMid: "#2a3940",
+    faceHi: "#414e55",
+    bezelHi: "#8ec0e0",
+    bezelMid: "#5c7c91",
+    bezelLo: "#31434e",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(187,217,236,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#aacfe7",
+  },
+  {
+    name: "Stack Sage",
+    short: "Stack",
+    source: "vinyl-catalog.html",
+    archetype: "patina",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-stack-sage",
+    bg: "#0c100c",
+    bgMid: "#090c09",
+    bgEdge: "#060806",
+    mist: "rgba(185,211,172,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(198,219,188,0.34)",
+    on: "#a8c898",
+    badge: "#1a261a",
+    badgeFace: "#374137",
+    badgeEdge: "#8eaa81",
+    face: "#1c281c",
+    faceMid: "#2e392e",
+    faceHi: "#444e44",
+    bezelHi: "#a8c898",
+    bezelMid: "#6d8262",
+    bezelLo: "#3a4635",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(202,222,193,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#bdd5b1",
+  },
+  {
+    name: "Brass Deck",
+    short: "Brass",
+    source: "vinyl-eras.html",
+    archetype: "warm-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-brass-deck",
+    bg: "#14100a",
+    bgMid: "#0f0c07",
+    bgEdge: "#0b0805",
+    mist: "rgba(236,204,127,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(240,214,151,0.34)",
+    on: "#e8c060",
+    badge: "#836a35",
+    badgeFace: "#98814f",
+    badgeEdge: "#c5a351",
+    face: "#8a7038",
+    faceMid: "#937b47",
+    faceHi: "#9f895b",
+    bezelHi: "#e8c060",
+    bezelMid: "#967c3e",
+    bezelLo: "#514321",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(241,217,159,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#edcf87",
+  },
+  {
+    name: "Chrome Studio",
+    short: "Chrome",
+    source: "vinyl-eras.html",
+    archetype: "cool-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-chrome-studio",
+    bg: "#12161a",
+    bgMid: "#0d1013",
+    bgEdge: "#090c0e",
+    mist: "rgba(204,217,230,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(214,224,234,0.34)",
+    on: "#c0d0e0",
+    badge: "#929ba7",
+    badgeFace: "#a6aeb9",
+    badgeEdge: "#a3b0be",
+    face: "#9aa4b0",
+    faceMid: "#a2abb6",
+    faceHi: "#acb4be",
+    bezelHi: "#c0d0e0",
+    bezelMid: "#7c8791",
+    bezelLo: "#43484e",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(217,226,236,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#cfdbe7",
+  },
+  {
+    name: "Ebony Lacquer",
+    short: "Ebony",
+    source: "vinyl-eras.html",
+    archetype: "graphite",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-ebony-lacquer",
+    bg: "#0c0c0e",
+    bgMid: "#09090a",
+    bgEdge: "#060607",
+    mist: "rgba(211,211,217,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(219,219,224,0.34)",
+    on: "#c8c8d0",
+    badge: "#1c1c20",
+    badgeFace: "#39393c",
+    badgeEdge: "#aaaab0",
+    face: "#1e1e22",
+    faceMid: "#303033",
+    faceHi: "#464649",
+    bezelHi: "#c8c8d0",
+    bezelMid: "#828287",
+    bezelLo: "#464648",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(222,222,226,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#d5d5db",
+  },
+  {
+    name: "Neon Arcade",
+    short: "Neon",
+    source: "vinyl-eras.html",
+    archetype: "signal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-neon-arcade",
+    bg: "#0a0618",
+    bgMid: "#070412",
+    bgEdge: "#05030d",
+    mist: "rgba(102,243,255,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(130,245,255,0.34)",
+    on: "#40f0ff",
+    badge: "#18092d",
+    badgeFace: "#352748",
+    badgeEdge: "#36ccd8",
+    face: "#1a0a30",
+    faceMid: "#2c1d40",
+    faceHi: "#433655",
+    bezelHi: "#40f0ff",
+    bezelMid: "#299ca5",
+    bezelLo: "#165459",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(140,246,255,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#6ff3ff",
+  },
+  {
+    name: "Purple Lounge",
+    short: "Purple",
+    source: "vinyl-eras.html",
+    archetype: "patina",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-purple-lounge",
+    bg: "#171222",
+    bgMid: "#110d19",
+    bgEdge: "#0c0912",
+    mist: "rgba(152,218,207,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(171,225,216,0.34)",
+    on: "#7fd1c4",
+    badge: "#2b223c",
+    badgeFace: "#473e56",
+    badgeEdge: "#6bb1a6",
+    face: "#2e2440",
+    faceMid: "#3e354f",
+    faceHi: "#534b62",
+    bezelHi: "#7fd1c4",
+    bezelMid: "#52877f",
+    bezelLo: "#2c4944",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(178,227,219,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#9fdcd2",
+  },
+  {
+    name: "Rosewood",
+    short: "Rosewood",
+    source: "vinyl-eras.html",
+    archetype: "walnut",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-rosewood",
+    bg: "#180c12",
+    bgMid: "#12090d",
+    bgEdge: "#0d0609",
+    mist: "rgba(230,166,185,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(234,182,198,0.34)",
+    on: "#e090a8",
+    badge: "#642d3c",
+    badgeFace: "#7b4856",
+    badgeEdge: "#be7a8e",
+    face: "#6a3040",
+    faceMid: "#75404f",
+    faceHi: "#845562",
+    bezelHi: "#e090a8",
+    bezelMid: "#915d6d",
+    bezelLo: "#4e323a",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(236,188,202,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#e7abbd",
+  },
+  {
+    name: "Teak Console",
+    short: "Teak",
+    source: "vinyl-eras.html",
+    archetype: "warm-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-teak-console",
+    bg: "#241810",
+    bgMid: "#1b120c",
+    bgEdge: "#130d08",
+    mist: "rgba(230,191,140,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(234,203,162,0.34)",
+    on: "#e0b070",
+    badge: "#734f35",
+    badgeFace: "#89684f",
+    badgeEdge: "#be955f",
+    face: "#7a5438",
+    faceMid: "#846147",
+    faceHi: "#91725b",
+    bezelHi: "#e0b070",
+    bezelMid: "#917248",
+    bezelLo: "#4e3d27",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(236,207,169,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#e7c393",
+  },
+  {
+    name: "Brass",
+    short: "Brass",
+    source: "vinyl-single.html",
+    archetype: "warm-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-brass",
+    bg: "#140e08",
+    bgMid: "#0f0a06",
+    bgEdge: "#0b0704",
+    mist: "rgba(236,204,127,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(240,214,151,0.34)",
+    on: "#e8c060",
+    badge: "#836a35",
+    badgeFace: "#98814f",
+    badgeEdge: "#c5a351",
+    face: "#8a7038",
+    faceMid: "#937b47",
+    faceHi: "#9f895b",
+    bezelHi: "#e8c060",
+    bezelMid: "#967c3e",
+    bezelLo: "#514321",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(241,217,159,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#edcf87",
+  },
+  {
+    name: "Chartreuse",
+    short: "Chartreuse",
+    source: "vinyl-single.html",
+    archetype: "signal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-chartreuse",
+    bg: "#0c1008",
+    bgMid: "#090c06",
+    bgEdge: "#060804",
+    mist: "rgba(211,235,110,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(219,238,137,0.34)",
+    on: "#c8e64a",
+    badge: "#1c260f",
+    badgeFace: "#39412c",
+    badgeEdge: "#aac33e",
+    face: "#1e2810",
+    faceMid: "#303923",
+    faceHi: "#464e3b",
+    bezelHi: "#c8e64a",
+    bezelMid: "#829530",
+    bezelLo: "#465019",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(222,240,146,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#d5ec77",
+  },
+  {
+    name: "Chrome",
+    short: "Chrome",
+    source: "vinyl-single.html",
+    archetype: "cool-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-chrome",
+    bg: "#12161a",
+    bgMid: "#0d1013",
+    bgEdge: "#090c0e",
+    mist: "rgba(204,217,230,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(214,224,234,0.34)",
+    on: "#c0d0e0",
+    badge: "#929ba7",
+    badgeFace: "#a6aeb9",
+    badgeEdge: "#a3b0be",
+    face: "#9aa4b0",
+    faceMid: "#a2abb6",
+    faceHi: "#acb4be",
+    bezelHi: "#c0d0e0",
+    bezelMid: "#7c8791",
+    bezelLo: "#43484e",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(217,226,236,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#cfdbe7",
+  },
+  {
+    name: "Club Pink",
+    short: "Club",
+    source: "vinyl-single.html",
+    archetype: "signal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-club-pink",
+    bg: "#0e0a12",
+    bgMid: "#0a070d",
+    bgEdge: "#070509",
+    mist: "rgba(255,139,210,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(255,160,218,0.34)",
+    on: "#ff6ec7",
+    badge: "#271635",
+    badgeFace: "#43334f",
+    badgeEdge: "#d85da9",
+    face: "#2a1838",
+    faceMid: "#3b2a47",
+    faceHi: "#50415b",
+    bezelHi: "#ff6ec7",
+    bezelMid: "#a54781",
+    bezelLo: "#592645",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(255,168,221,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#ff92d5",
+  },
+  {
+    name: "Ebony",
+    short: "Ebony",
+    source: "vinyl-single.html",
+    archetype: "graphite",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-ebony",
+    bg: "#0c0c0e",
+    bgMid: "#09090a",
+    bgEdge: "#060607",
+    mist: "rgba(211,211,217,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(219,219,224,0.34)",
+    on: "#c8c8d0",
+    badge: "#1c1c20",
+    badgeFace: "#39393c",
+    badgeEdge: "#aaaab0",
+    face: "#1e1e22",
+    faceMid: "#303033",
+    faceHi: "#464649",
+    bezelHi: "#c8c8d0",
+    bezelMid: "#828287",
+    bezelLo: "#464648",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(222,222,226,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#d5d5db",
+  },
+  {
+    name: "Ice Blue",
+    short: "Ice",
+    source: "vinyl-single.html",
+    archetype: "cool-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-ice-blue",
+    bg: "#060e14",
+    bgMid: "#040a0f",
+    bgEdge: "#03070b",
+    mist: "rgba(139,216,255,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(160,223,255,0.34)",
+    on: "#6ecfff",
+    badge: "#0f1e2d",
+    badgeFace: "#2c3a48",
+    badgeEdge: "#5dafd8",
+    face: "#102030",
+    faceMid: "#233140",
+    faceHi: "#3b4855",
+    bezelHi: "#6ecfff",
+    bezelMid: "#4786a5",
+    bezelLo: "#264859",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(168,226,255,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#92dbff",
+  },
+  {
+    name: "Walnut",
+    short: "Walnut",
+    source: "vinyl-single.html",
+    archetype: "warm-metal",
+    material: "Turntable plinth / wood / metal finish.",
+    body: "theme-walnut",
+    bg: "#1a120e",
+    bgMid: "#130d0a",
+    bgEdge: "#0e0907",
+    mist: "rgba(220,185,135,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(227,198,158,0.34)",
+    on: "#d4a86a",
+    badge: "#64442d",
+    badgeFace: "#7b5d48",
+    badgeEdge: "#b48e5a",
+    face: "#6a4830",
+    faceMid: "#755640",
+    faceHi: "#846855",
+    bezelHi: "#d4a86a",
+    bezelMid: "#896d44",
+    bezelLo: "#4a3a25",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(229,202,165,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#debd8f",
+  },
+  {
+    name: "Bioluminescent",
+    short: "Bioluminescent",
+    source: "wordclock.html",
+    archetype: "signal",
+    material: "Word matrix graphic finish.",
+    body: "theme-bioluminescent",
+    bg: "#040912",
+    bgMid: "#03060d",
+    bgEdge: "#020409",
+    mist: "rgba(124,224,255,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(149,230,255,0.34)",
+    on: "#5cd9ff",
+    badge: "#02060e",
+    badgeFace: "#21242b",
+    badgeEdge: "#4eb8d8",
+    face: "#03070f",
+    faceMid: "#171a22",
+    faceHi: "#30333a",
+    bezelHi: "#5cd9ff",
+    bezelMid: "#3b8da5",
+    bezelLo: "#204b59",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(157,232,255,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#84e2ff",
+  },
+  {
+    name: "Carnival",
+    short: "Carnival",
+    source: "wordclock.html",
+    archetype: "porcelain",
+    material: "Word matrix graphic finish.",
+    body: "theme-carnival",
+    bg: "#ddd0ff",
+    bgMid: "#cbbfea",
+    bgEdge: "#aca2c6",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(204,167,182,0.38)",
+    on: "#ffd1e4",
+    badge: "#c0b6db",
+    badgeFace: "#c5bbdd",
+    badgeEdge: "#d8b1c1",
+    face: "#bbb0d8",
+    faceMid: "#afa5cb",
+    faceHi: "#c3b9dc",
+    bezelHi: "#ffd1e4",
+    bezelMid: "#a58794",
+    bezelLo: "#59494f",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(127,104,114,0.35)",
+    routeShine: "#ffe1ed",
+  },
+  {
+    name: "Ember",
+    short: "Ember",
+    source: "wordclock.html",
+    archetype: "warm-metal",
+    material: "Word matrix graphic finish.",
+    body: "theme-ember",
+    bg: "#1a0805",
+    bgMid: "#130603",
+    bgEdge: "#0e0402",
+    mist: "rgba(255,148,97,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(255,168,126,0.34)",
+    on: "#ff7a3a",
+    badge: "#140503",
+    badgeFace: "#312322",
+    badgeEdge: "#d86731",
+    face: "#160604",
+    faceMid: "#281918",
+    faceHi: "#3f3231",
+    bezelHi: "#ff7a3a",
+    bezelMid: "#a54f25",
+    bezelLo: "#592a14",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(255,175,136,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#ff9b6b",
+  },
+  {
+    name: "Inverse",
+    short: "Inverse",
+    source: "wordclock.html",
+    archetype: "porcelain",
+    material: "Word matrix graphic finish.",
+    body: "theme-inverse",
+    bg: "#ffffff",
+    bgMid: "#eaeaea",
+    bgEdge: "#c6c6c6",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(0,0,0,0.38)",
+    on: "#000000",
+    badge: "#dbdbdb",
+    badgeFace: "#dddddd",
+    badgeEdge: "#000000",
+    face: "#d8d8d8",
+    faceMid: "#cbcbcb",
+    faceHi: "#dcdcdc",
+    bezelHi: "#000000",
+    bezelMid: "#000000",
+    bezelLo: "#000000",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(0,0,0,0.35)",
+    routeShine: "#595959",
+  },
+  {
+    name: "Monochrome",
+    short: "Monochrome",
+    source: "wordclock.html",
+    archetype: "graphite",
+    material: "Word matrix graphic finish.",
+    body: "theme-monochrome",
+    bg: "#000000",
+    bgMid: "#000000",
+    bgEdge: "#000000",
+    mist: "rgba(255,255,255,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(255,255,255,0.34)",
+    on: "#ffffff",
+    badge: "#000000",
+    badgeFace: "#1e1e1e",
+    badgeEdge: "#d8d8d8",
+    face: "#000000",
+    faceMid: "#141414",
+    faceHi: "#2d2d2d",
+    bezelHi: "#ffffff",
+    bezelMid: "#a5a5a5",
+    bezelLo: "#595959",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(255,255,255,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#ffffff",
+  },
+  {
+    name: "Neon",
+    short: "Neon",
+    source: "wordclock.html",
+    archetype: "signal",
+    material: "Word matrix graphic finish.",
+    body: "theme-neon",
+    bg: "#0d0518",
+    bgMid: "#090312",
+    bgEdge: "#07020d",
+    mist: "rgba(255,132,214,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(255,155,221,0.34)",
+    on: "#ff66cc",
+    badge: "#0a0313",
+    badgeFace: "#282230",
+    badgeEdge: "#d856ad",
+    face: "#0b0414",
+    faceMid: "#1e1826",
+    faceHi: "#36313e",
+    bezelHi: "#ff66cc",
+    bezelMid: "#a54284",
+    bezelLo: "#592347",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(255,163,224,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#ff8cd8",
+  },
+  {
+    name: "Riso",
+    short: "Riso",
+    source: "wordclock.html",
+    archetype: "porcelain",
+    material: "Word matrix graphic finish.",
+    body: "theme-riso",
+    bg: "#fff3df",
+    bgMid: "#eadfcd",
+    bgEdge: "#c6bdad",
+    mist: "rgba(255,255,255,0.35)",
+    bloom: "rgba(0,0,0,0.08)",
+    dim: "rgba(204,59,54,0.38)",
+    on: "#ff4a44",
+    badge: "#dbd1c2",
+    badgeFace: "#ddd5c6",
+    badgeEdge: "#d83e39",
+    face: "#d8cebd",
+    faceMid: "#cbc1b1",
+    faceHi: "#dcd3c4",
+    bezelHi: "#ff4a44",
+    bezelMid: "#a5302c",
+    bezelLo: "#591917",
+    groove: "rgba(0,0,0,0.16)",
+    rimLight: "rgba(255,255,255,0.55)",
+    routeShadow: "rgba(127,37,34,0.35)",
+    routeShine: "#ff8985",
+  },
+  {
+    name: "Sodium",
+    short: "Sodium",
+    source: "wordclock.html",
+    archetype: "warm-metal",
+    material: "Word matrix graphic finish.",
+    body: "theme-sodium",
+    bg: "#0a0805",
+    bgMid: "#070603",
+    bgEdge: "#050402",
+    mist: "rgba(247,195,103,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(248,206,131,0.34)",
+    on: "#f5b441",
+    badge: "#070503",
+    badgeFace: "#252322",
+    badgeEdge: "#d09937",
+    face: "#080604",
+    faceMid: "#1b1918",
+    faceHi: "#343231",
+    bezelHi: "#f5b441",
+    bezelMid: "#9f752a",
+    bezelLo: "#553e16",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(249,210,141,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#f7c670",
+  },
+  {
+    name: "Ink Machine",
+    short: "Ink",
+    source: "orbits-arrival.html",
+    archetype: "void",
+    material: "Arrival ink-field spectrum.",
+    body: "theme-ink-machine",
+    bg: "#121008",
+    bgMid: "#0d0c06",
+    bgEdge: "#090804",
+    mist: "rgba(56,55,54,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(93,93,91,0.34)",
+    on: "#070604",
+    badge: "#0e0d06",
+    badgeFace: "#2b2a24",
+    badgeEdge: "#050503",
+    face: "#0f0e07",
+    faceMid: "#22211a",
+    faceHi: "#3a3933",
+    bezelHi: "#070604",
+    bezelMid: "#040302",
+    bezelLo: "#020201",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(106,105,104,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#454442",
+  },
+  {
+    name: "Heptapod Veil",
+    short: "Heptapod",
+    source: "orbits-arrival.html",
+    archetype: "void",
+    material: "Arrival ink-field spectrum.",
+    body: "theme-heptapod-veil",
+    bg: "#0c1418",
+    bgMid: "#090f12",
+    bgEdge: "#060b0d",
+    mist: "rgba(55,58,60,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(92,95,97,0.34)",
+    on: "#05090c",
+    badge: "#091013",
+    badgeFace: "#272d31",
+    badgeEdge: "#04070a",
+    face: "#0a1115",
+    faceMid: "#1d2427",
+    faceHi: "#363b3f",
+    bezelHi: "#05090c",
+    bezelMid: "#030507",
+    bezelLo: "#010304",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(105,107,109,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#434648",
+  },
+  {
+    name: "Blackboard Trace",
+    short: "Blackboard",
+    source: "orbits-arrival.html",
+    archetype: "graphite",
+    material: "Arrival ink-field spectrum.",
+    body: "theme-blackboard-trace",
+    bg: "#141210",
+    bgMid: "#0f0d0c",
+    bgEdge: "#0b0908",
+    mist: "rgba(57,56,55,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(94,93,93,0.34)",
+    on: "#080706",
+    badge: "#100e0d",
+    badgeFace: "#2d2b2a",
+    badgeEdge: "#060505",
+    face: "#110f0e",
+    faceMid: "#242221",
+    faceHi: "#3b3a39",
+    bezelHi: "#080706",
+    bezelMid: "#050403",
+    bezelLo: "#020202",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(106,106,105,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#454544",
+  },
+  {
+    name: "Abyssal Script",
+    short: "Abyssal",
+    source: "orbits-arrival.html",
+    archetype: "void",
+    material: "Arrival ink-field spectrum.",
+    body: "theme-abyssal-script",
+    bg: "#0a1018",
+    bgMid: "#070c12",
+    bgEdge: "#05080d",
+    mist: "rgba(54,56,62,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(91,93,98,0.34)",
+    on: "#04070e",
+    badge: "#070d13",
+    badgeFace: "#252a31",
+    badgeEdge: "#03050b",
+    face: "#080e15",
+    faceMid: "#1b2127",
+    faceHi: "#34393f",
+    bezelHi: "#04070e",
+    bezelMid: "#020409",
+    bezelLo: "#010204",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(104,106,110,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#42454a",
+  },
+  {
+    name: "Sepia Logogram",
+    short: "Sepia",
+    source: "orbits-arrival.html",
+    archetype: "walnut",
+    material: "Arrival ink-field spectrum.",
+    body: "theme-sepia-logogram",
+    bg: "#1a120c",
+    bgMid: "#130d09",
+    bgEdge: "#0e0906",
+    mist: "rgba(60,57,55,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(97,94,92,0.34)",
+    on: "#0c0805",
+    badge: "#140e09",
+    badgeFace: "#312b27",
+    badgeEdge: "#0a0604",
+    face: "#160f0a",
+    faceMid: "#28221d",
+    faceHi: "#3f3a36",
+    bezelHi: "#0c0805",
+    bezelMid: "#070503",
+    bezelLo: "#040201",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(109,106,105,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#484543",
+  },
+  {
+    name: "Spectrum Veil",
+    short: "Spectrum",
+    source: "orbits-arrival.html",
+    archetype: "void",
+    material: "Arrival ink-field spectrum.",
+    body: "theme-spectrum-veil",
+    bg: "#100818",
+    bgMid: "#0c0612",
+    bgEdge: "#08040d",
+    mist: "rgba(56,54,62,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(93,91,98,0.34)",
+    on: "#07040e",
+    badge: "#0d0613",
+    badgeFace: "#2a2431",
+    badgeEdge: "#05030b",
+    face: "#0e0715",
+    faceMid: "#211a27",
+    faceHi: "#39333f",
+    bezelHi: "#07040e",
+    bezelMid: "#040209",
+    bezelLo: "#020104",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(106,104,110,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#45424a",
+  },
+  {
+    name: "Dust Bowl",
+    short: "Dust",
+    source: "high-noon.html",
+    archetype: "warm-metal",
+    material: "Western mesa poster dial atmosphere.",
+    body: "theme-dust-bowl",
+    bg: "#c46a2e",
+    bgMid: "#934f22",
+    bgEdge: "#6b3a19",
+    mist: "rgba(97,75,60,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(126,108,97,0.34)",
+    on: "#3a1e0c",
+    badge: "#e7daba",
+    badgeFace: "#f5e9cb",
+    badgeEdge: "#3e250f",
+    face: "#f4e6c4",
+    faceMid: "#f4e8c8",
+    faceHi: "#f5eace",
+    bezelHi: "#4a2c12",
+    bezelMid: "#301c0b",
+    bezelLo: "#190f06",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(146,128,112,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#6b5648",
+  },
+  {
+    name: "Midnight Saloon",
+    short: "Midnight",
+    source: "high-noon.html",
+    archetype: "warm-metal",
+    material: "Western mesa poster dial atmosphere.",
+    body: "theme-midnight-saloon",
+    bg: "#181018",
+    bgMid: "#120c12",
+    bgEdge: "#0d080d",
+    mist: "rgba(243,227,195,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(245,232,206,0.34)",
+    on: "#f0dcb4",
+    badge: "#37261e",
+    badgeFace: "#51413a",
+    badgeEdge: "#aa885f",
+    face: "#3a2820",
+    faceMid: "#493931",
+    faceHi: "#5d4e48",
+    bezelHi: "#c9a070",
+    bezelMid: "#826848",
+    bezelLo: "#463827",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(222,198,169,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#f3e4c6",
+  },
+  {
+    name: "Red Canyon",
+    short: "Red",
+    source: "high-noon.html",
+    archetype: "warm-metal",
+    material: "Western mesa poster dial atmosphere.",
+    body: "theme-red-canyon",
+    bg: "#c03828",
+    bgMid: "#902a1e",
+    bgEdge: "#691e16",
+    mist: "rgba(102,67,57,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(130,102,94,0.34)",
+    on: "#401408",
+    badge: "#ebd8be",
+    badgeFace: "#f8e7ce",
+    badgeEdge: "#5a1e11",
+    face: "#f8e4c8",
+    faceMid: "#f8e6cc",
+    faceHi: "#f9e8d1",
+    bezelHi: "#6a2414",
+    bezelMid: "#44170d",
+    bezelLo: "#250c07",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(165,123,114,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#6f4e45",
+  },
+  {
+    name: "Blue Mesa",
+    short: "Blue",
+    source: "high-noon.html",
+    archetype: "cool-metal",
+    material: "Western mesa poster dial atmosphere.",
+    body: "theme-blue-mesa",
+    bg: "#386880",
+    bgMid: "#2a4e60",
+    bgEdge: "#1e3946",
+    mist: "rgba(67,83,95,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(102,115,125,0.34)",
+    on: "#142838",
+    badge: "#e4e8eb",
+    badgeFace: "#f1f6f8",
+    badgeEdge: "#223d4a",
+    face: "#f0f5f8",
+    faceMid: "#f1f5f8",
+    faceHi: "#f2f6f9",
+    bezelHi: "#284858",
+    bezelMid: "#1a2e39",
+    bezelLo: "#0e191e",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(126,145,154,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#4e5d69",
+  },
+  {
+    name: "Sepia Print",
+    short: "Sepia",
+    source: "high-noon.html",
+    archetype: "warm-metal",
+    material: "Western mesa poster dial atmosphere.",
+    body: "theme-sepia-print",
+    bg: "#a08860",
+    bgMid: "#786648",
+    bgEdge: "#584a34",
+    mist: "rgba(91,83,70,0.05)",
+    bloom: "rgba(0,0,0,0.42)",
+    dim: "rgba(121,115,104,0.34)",
+    on: "#322818",
+    badge: "#dcd1ae",
+    badgeFace: "#eae0c0",
+    badgeEdge: "#3e3322",
+    face: "#e8dcb8",
+    faceMid: "#e9debd",
+    faceHi: "#ece2c4",
+    bezelHi: "#4a3c28",
+    bezelMid: "#30271a",
+    bezelLo: "#19150e",
+    groove: "rgba(0,0,0,0.5)",
+    rimLight: "rgba(146,138,126,0.14)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#655d51",
+  },
+];
+
+const CONSTRUCTIONS = [
+  {
+    id: 'classic',
+    name: 'Classic well',
+    source: 'dial.html / dial-gutters',
+    recipe:
+      '1. Soft contact shadow under the instrument.\n' +
+      '2. Conic-gradient bezel (lo→hi→mid cycle from 210°) with rim specular.\n' +
+      '3. Face plate as radial gradient at 32% 28% (key light) inside bezel::after.\n' +
+      '4. Inset groove rings (outer solid, inner dashed).\n' +
+      '5. Soft-light SVG fractal grain over the face.\n' +
+      '6. Raised center badge + linear-gradient plaques for active labels.',
+  },
+  {
+    id: 'sector',
+    name: 'Sector plaques',
+    source: 'dial-plaques.html',
+    recipe:
+      'Same material stack, thinner bezel band (inset 4% / face 5%).\n' +
+      'Hairline radial spokes in a sector field SVG.\n' +
+      'Grooves sit closer to the rim; labels ride plaque plates, not ring strokes.',
+  },
+  {
+    id: 'stacked',
+    name: 'Stacked depths',
+    source: 'dial-stacked.html',
+    recipe:
+      'Deeper face well (heavier inset shadows on bezel::after).\n' +
+      'Hide groove rings; add a padded inner disc plate with its own radial fill.\n' +
+      'Grain clipped to the disc. Words live as a raised constellation on the plate.',
+  },
+];
+
+const STORAGE = {
+  recipe: 'face-base.v2.recipe',
+  desk: 'face-base.v2.desk',
+  bezel: 'face-base.v2.bezel',
+  face: 'face-base.v2.face',
+  plate: 'face-base.construction',
+  station: 'face-base.station',
+  caseType: 'face-base.case-type',
+  dressType: 'face-base.dress-type',
+  /* legacy */
+  palette: 'face-base.palette',
+};
+
+const STATIONS = ['desk', 'case', 'plate', 'dress'];
+
+const CASE_TYPES = [
+  {
+    id: 'conic',
+    name: 'Conic instrument',
+    note: 'Thick turned cone: outer rim + mid lip + shallower face shelf — dial.html.',
+    source: 'dial.html',
+  },
+  {
+    id: 'gutters',
+    name: 'Annular gutters',
+    note: 'Concentric trough rings between rim and face — dial-gutters.html.',
+    source: 'dial-gutters.html',
+  },
+  {
+    id: 'sector-rim',
+    name: 'Sector dodecagon',
+    note: 'Twelve-sided register bezel — dial-plaques.html clip-path.',
+    source: 'dial-plaques.html',
+  },
+  {
+    id: 'stacked-rim',
+    name: 'Stacked deep well',
+    note: 'Three nested terraces: ledge → mid shelf → deep inner well — dial-stacked.html.',
+    source: 'dial-stacked.html',
+  },
+  {
+    id: 'skagen-rim',
+    name: 'Flat rim stack',
+    note: 'Three-ring box-shadow rim — cool metal packs suit it.',
+    source: 'skagen.html',
+  },
+  {
+    id: 'slim-wire',
+    name: 'Slim wire',
+    note: 'Thin metal ring, wide face — Braun / minimalist.',
+    source: 'braun/ + minimalist/',
+  },
+  {
+    id: 'glass-lip',
+    name: 'Glass lip',
+    note: 'Crystal rim with frost sheen — glass/.',
+    source: 'glass/',
+  },
+  {
+    id: 'fluted',
+    name: 'Fluted',
+    note: 'Classic reeded dress-watch bezel teeth.',
+    source: 'classic instrument',
+  },
+  {
+    id: 'coin-edge',
+    name: 'Coin edge',
+    note: 'Milled tool-watch teeth on the outer rim.',
+    source: 'classic tool watch',
+  },
+  {
+    id: 'watch-squircle',
+    name: 'Apple Watch',
+    note: 'One Face Concepts chassis (198∶244): thin OLED rim, crown + side button. Host shell for an existing face — not a size picker.',
+    source: 'watch/',
+  },
+];
+
+const DRESS_TYPES = [
+  {
+    id: 'none',
+    name: 'None',
+    note: 'No complications — plate and case only.',
+  },
+  {
+    id: 'ticks',
+    name: 'Hour ticks',
+    note: 'Twelve hour marks (cardinals slightly heavier).',
+  },
+  {
+    id: 'hands',
+    name: 'Ticks + hands',
+    note: 'Static 10:08 specimen pose with hub.',
+  },
+  {
+    id: 'skagen',
+    name: 'Full dress',
+    note: 'Ticks, hands, hub, brand, and floor reflect on pale packs.',
+  },
+];
+
+const STATION_COPY = {
+  desk: {
+    typeHeading: 'Scene',
+    finishHeading: 'Desk / atmosphere',
+    finishNote: 'Background only — metals and woods swap in their own libraries. Does not touch bezel or plate.',
+    note: 'Desk: room light and atmosphere behind the instrument.',
+  },
+  case: {
+    typeHeading: 'Bezel type',
+    finishHeading: 'Bezel finish',
+    finishNote: 'Case metal or wood only. Metals and woods are separate swap-throughs.',
+    note: 'Case: bezel geometry, then bezel material (independent of desk and plate).',
+  },
+  plate: {
+    typeHeading: 'Plate type',
+    finishHeading: 'Plate material',
+    finishNote: 'Inner face metal or wood. Metals and woods swap separately from the bezel.',
+    note: 'Plate: well type, then face material (independent of desk and bezel).',
+  },
+  dress: {
+    typeHeading: 'Dress type',
+    finishHeading: 'Dress ink',
+    finishNote: 'Ink follows the plate material for now. Complications are type-only.',
+    note: 'Dress: complications — ink inherits the armed plate material.',
+  },
+};
+
+/* Kind lanes — woods and metals are dedicated swap libraries. */
+const KIND_META = [
+  { id: 'metal', label: 'Metals', note: 'Warm metal, cool metal, patina.' },
+  { id: 'wood', label: 'Woods', note: 'Walnut, teak, rosewood, and wood desks.' },
+  { id: 'ceramic', label: 'Porcelain', note: 'Ivory, ceramic, pale paper.' },
+  { id: 'noir', label: 'Graphite', note: 'Charcoal, void, near-black.' },
+  { id: 'signal', label: 'Signal', note: 'Phosphor and luminous accents.' },
+  { id: 'enamel', label: 'Pigment', note: 'Saturated enamel inks.' },
+];
+
+const ARCHETYPE_TO_KIND = {
+  'warm-metal': 'metal',
+  'cool-metal': 'metal',
+  'patina': 'metal',
+  'walnut': 'wood',
+  'porcelain': 'ceramic',
+  'graphite': 'noir',
+  'void': 'noir',
+  'signal': 'signal',
+  'pigment': 'enamel',
+};
+
+const WOOD_NAME_RE = /teak|walnut|rosewood|oak|mahogany|bamboo|\bwood\b|sepia logogram|file rose/i;
+
+/* Finish groups are material archetypes — not source clock filenames. */
+const ARCHETYPE_META = [
+  { id: 'warm-metal', label: 'Warm metal', note: 'Brass, copper, gold, teak.' },
+  { id: 'cool-metal', label: 'Cool metal', note: 'Steel, chrome, silver, blued iron.' },
+  { id: 'porcelain', label: 'Porcelain', note: 'Ivory, ceramic, pale paper faces.' },
+  { id: 'walnut', label: 'Walnut', note: 'Wood browns, sepia ink, aged desks.' },
+  { id: 'graphite', label: 'Graphite', note: 'Charcoal, noir, ebony plates.' },
+  { id: 'patina', label: 'Patina', note: 'Verdigris, moss, jade, oxidized green.' },
+  { id: 'signal', label: 'Signal', note: 'Phosphor, neon, and luminous accents.' },
+  { id: 'pigment', label: 'Pigment', note: 'Saturated enamel and jewel inks.' },
+  { id: 'void', label: 'Void', note: 'Deep etch, near-black script plates.' },
+];
+
+function familyKey(p) {
+  if (p && typeof p === 'object') return p.archetype || 'warm-metal';
+  return String(p || 'warm-metal');
+}
+
+function familyLabel(key) {
+  const hit = ARCHETYPE_META.find((a) => a.id === key);
+  return hit ? hit.label : key.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function kindLabel(key) {
+  const hit = KIND_META.find((k) => k.id === key);
+  return hit ? hit.label : key;
+}
+
+function inferKind(p) {
+  if (WOOD_NAME_RE.test(p.name) || WOOD_NAME_RE.test(p.short || '') || p.archetype === 'walnut') {
+    return 'wood';
+  }
+  return ARCHETYPE_TO_KIND[p.archetype] || 'metal';
+}
+
+const FAMILY_ORDER = ARCHETYPE_META.map((a) => a.id);
+const FAMILY_INDICES = Object.create(null);
+FAMILY_ORDER.forEach((key) => { FAMILY_INDICES[key] = []; });
+
+const KIND_ORDER = KIND_META.map((k) => k.id);
+const KIND_INDICES = Object.create(null);
+KIND_ORDER.forEach((key) => { KIND_INDICES[key] = []; });
+
+PALETTES.forEach((p, i) => {
+  const key = p.archetype || 'warm-metal';
+  p.family = key;
+  p.kind = inferKind(p);
+  if (!FAMILY_INDICES[key]) {
+    FAMILY_INDICES[key] = [];
+    FAMILY_ORDER.push(key);
+  }
+  FAMILY_INDICES[key].push(i);
+  if (!KIND_INDICES[p.kind]) {
+    KIND_INDICES[p.kind] = [];
+    KIND_ORDER.push(p.kind);
+  }
+  KIND_INDICES[p.kind].push(i);
+});
+for (let i = FAMILY_ORDER.length - 1; i >= 0; i--) {
+  if (!FAMILY_INDICES[FAMILY_ORDER[i]] || !FAMILY_INDICES[FAMILY_ORDER[i]].length) {
+    delete FAMILY_INDICES[FAMILY_ORDER[i]];
+    FAMILY_ORDER.splice(i, 1);
+  }
+}
+for (let i = KIND_ORDER.length - 1; i >= 0; i--) {
+  if (!KIND_INDICES[KIND_ORDER[i]] || !KIND_INDICES[KIND_ORDER[i]].length) {
+    delete KIND_INDICES[KIND_ORDER[i]];
+    KIND_ORDER.splice(i, 1);
+  }
+}
+
+function clampIndex(raw, max) {
+  const n = parseInt(raw || '0', 10);
+  if (Number.isNaN(n) || n < 0 || n >= max) return 0;
+  return n;
+}
+
+const legacyPalette = clampIndex(localStorage.getItem(STORAGE.palette), PALETTES.length);
+let recipeIndex = clampIndex(localStorage.getItem(STORAGE.recipe), PALETTES.length);
+if (localStorage.getItem(STORAGE.recipe) == null) recipeIndex = legacyPalette;
+let deskIndex = clampIndex(localStorage.getItem(STORAGE.desk), PALETTES.length);
+let bezelIndex = clampIndex(localStorage.getItem(STORAGE.bezel), PALETTES.length);
+let faceIndex = clampIndex(localStorage.getItem(STORAGE.face), PALETTES.length);
+if (localStorage.getItem(STORAGE.desk) == null) deskIndex = recipeIndex;
+if (localStorage.getItem(STORAGE.bezel) == null) bezelIndex = recipeIndex;
+if (localStorage.getItem(STORAGE.face) == null) faceIndex = recipeIndex;
+
+let plateIndex = clampIndex(localStorage.getItem(STORAGE.plate), CONSTRUCTIONS.length);
+let station = localStorage.getItem(STORAGE.station) || 'plate';
+if (!STATIONS.includes(station)) station = 'plate';
+let caseTypeIndex = clampIndex(localStorage.getItem(STORAGE.caseType), CASE_TYPES.length);
+let dressTypeIndex = clampIndex(localStorage.getItem(STORAGE.dressType), DRESS_TYPES.length);
+
+/* Kind filter for the armed axis finish list (Metals / Woods / …). */
+let kindFilter = {
+  desk: PALETTES[deskIndex].kind,
+  bezel: PALETTES[bezelIndex].kind === 'wood' ? 'wood' : 'metal',
+  face: PALETTES[faceIndex].kind,
+  dress: PALETTES[faceIndex].kind,
+};
+
+const dialEl = document.getElementById('dial');
+const badgeName = document.getElementById('badgeName');
+const stationRow = document.getElementById('stationRow');
+const stationNote = document.getElementById('stationNote');
+const typeHeading = document.getElementById('typeHeading');
+const finishHeading = document.getElementById('finishHeading');
+const finishNote = document.getElementById('finishNote');
+const typeList = document.getElementById('typeList');
+const familyList = document.getElementById('familyList');
+const finishList = document.getElementById('finishList');
+const recipeText = document.getElementById('recipeText');
+const tokenDump = document.getElementById('tokenDump');
+const strip = document.getElementById('strip');
+const srLive = document.getElementById('sr-live');
+const stage = document.getElementById('stage');
+const sectorField = document.getElementById('sectorField');
+const hintEl = document.getElementById('hint');
+const dressTicks = document.getElementById('dressTicks');
+const dressBrand = document.getElementById('dressBrand');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let scrubTimer = null;
+let spaceHoldTimer = null;
+let spaceHeld = false;
+let stripWheelLock = 0;
+
+function axisIndex(axis) {
+  if (axis === 'desk') return deskIndex;
+  if (axis === 'bezel') return bezelIndex;
+  if (axis === 'face' || axis === 'dress') return faceIndex;
+  return faceIndex;
+}
+
+function setAxisIndex(axis, i) {
+  i = ((i % PALETTES.length) + PALETTES.length) % PALETTES.length;
+  if (axis === 'desk') deskIndex = i;
+  else if (axis === 'bezel') bezelIndex = i;
+  else faceIndex = i;
+}
+
+function stationAxis() {
+  if (station === 'desk') return 'desk';
+  if (station === 'case') return 'bezel';
+  if (station === 'dress') return 'dress';
+  return 'face';
+}
+
+function currentKindKey() {
+  const axis = stationAxis();
+  return kindFilter[axis] || PALETTES[axisIndex(axis === 'dress' ? 'face' : axis)].kind;
+}
+
+function kindMetaForAxis() {
+  const key = currentKindKey();
+  const indices = KIND_INDICES[key] || [];
+  const axis = stationAxis() === 'dress' ? 'face' : stationAxis();
+  const cur = axisIndex(axis);
+  const pos = indices.indexOf(cur) + 1;
+  const kIdx = KIND_ORDER.indexOf(key) + 1;
+  return {
+    key,
+    label: kindLabel(key),
+    finishPos: pos > 0 ? pos : 1,
+    finishCount: indices.length,
+    kindPos: kIdx,
+    kindCount: KIND_ORDER.length,
+  };
+}
+
+function buildSectorSpokes() {
+  const ns = 'http://www.w3.org/2000/svg';
+  while (sectorField.firstChild) sectorField.removeChild(sectorField.firstChild);
+  for (let i = 0; i < 12; i++) {
+    const a = ((i / 12) * Math.PI * 2) - Math.PI / 2;
+    const line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', (50 + Math.cos(a) * 18).toFixed(2));
+    line.setAttribute('y1', (50 + Math.sin(a) * 18).toFixed(2));
+    line.setAttribute('x2', (50 + Math.cos(a) * 48).toFixed(2));
+    line.setAttribute('y2', (50 + Math.sin(a) * 48).toFixed(2));
+    sectorField.appendChild(line);
+  }
+}
+
+function buildDressTicks() {
+  dressTicks.innerHTML = '';
+  for (let i = 1; i <= 12; i++) {
+    const tick = document.createElement('div');
+    tick.className = 'dress-tick' + (i % 3 === 0 ? ' cardinal' : '');
+    tick.style.transform =
+      `rotateZ(${i * 30}deg) translate3d(0, calc(var(--dial-size) * -0.38), 0)`;
+    dressTicks.appendChild(tick);
+  }
+}
+
+function applySkagenVars(bezel, face) {
+  const root = document.documentElement.style;
+  const frost = face.body === 'theme-frost';
+  const graphite = face.body === 'theme-graphite';
+  if (frost) {
+    root.setProperty('--sk-ring', '#c8ccd4');
+    root.setProperty('--sk-ring-mid', '#fafbfc');
+    root.setProperty('--sk-ring-outer', '#a8aeb8');
+    root.setProperty('--sk-face-shadow', '0 20px 44px rgba(40, 50, 70, 0.18)');
+    root.setProperty('--hand', '#1a1c22');
+    root.setProperty('--hand-second', '#c43a2e');
+    root.setProperty('--tick', '#2a2e36');
+    root.setProperty('--brand', 'rgba(30, 34, 42, 0.72)');
+    root.setProperty('--reflect-opacity', '0.07');
+    root.setProperty('--reflect-blur', '2.5px');
+    root.setProperty('--hub-dot', '#c43a2e');
+    root.setProperty('--hub-dot-display', 'block');
+  } else if (graphite) {
+    root.setProperty('--sk-ring', '#b2b2b2');
+    root.setProperty('--sk-ring-mid', '#eaeaea');
+    root.setProperty('--sk-ring-outer', '#c0c0c0');
+    root.setProperty('--sk-face-shadow', '0 0 #0000');
+    root.setProperty('--hand', '#ffffff');
+    root.setProperty('--hand-second', '#ffffff');
+    root.setProperty('--tick', '#ffffff');
+    root.setProperty('--brand', 'rgba(255, 255, 255, 0.88)');
+    root.setProperty('--reflect-opacity', '0');
+    root.setProperty('--hub-dot-display', 'none');
+  } else {
+    root.setProperty('--sk-ring', bezel.bezelLo);
+    root.setProperty('--sk-ring-mid', bezel.bezelHi);
+    root.setProperty('--sk-ring-outer', bezel.bezelMid);
+    root.setProperty('--sk-face-shadow', '0 0 #0000');
+    root.setProperty('--hand', face.on);
+    root.setProperty('--hand-second', face.routeShine || face.on);
+    root.setProperty('--tick', face.on);
+    root.setProperty('--brand', face.on);
+    root.setProperty('--hub-dot-display', 'none');
+  }
+}
+
+function syncDialClasses() {
+  const plate = CONSTRUCTIONS[plateIndex];
+  const caseType = CASE_TYPES[caseTypeIndex];
+  const dressType = DRESS_TYPES[dressTypeIndex];
+  dialEl.className = [
+    'dial',
+    'construction-' + plate.id,
+    'case-' + caseType.id,
+    'dress-' + dressType.id,
+  ].join(' ');
+  dialEl.dataset.armed = station === 'desk' ? 'case' : station;
+}
+
+function persistAxes() {
+  localStorage.setItem(STORAGE.recipe, String(recipeIndex));
+  localStorage.setItem(STORAGE.desk, String(deskIndex));
+  localStorage.setItem(STORAGE.bezel, String(bezelIndex));
+  localStorage.setItem(STORAGE.face, String(faceIndex));
+  localStorage.setItem(STORAGE.palette, String(recipeIndex));
+}
+
+function applyMaterials() {
+  const desk = PALETTES[deskIndex];
+  const bezel = PALETTES[bezelIndex];
+  const face = PALETTES[faceIndex];
+  document.body.className = face.body;
+  const root = document.documentElement.style;
+
+  /* Desk / atmosphere */
+  root.setProperty('--bg', desk.bg);
+  root.setProperty('--bg-mid', desk.bgMid);
+  root.setProperty('--bg-edge', desk.bgEdge);
+  root.setProperty('--mist', desk.mist);
+  root.setProperty('--bloom', desk.bloom);
+  document.body.style.background = desk.bgEdge;
+
+  /* Bezel / case metal or wood */
+  root.setProperty('--bezel-hi', bezel.bezelHi);
+  root.setProperty('--bezel-mid', bezel.bezelMid);
+  root.setProperty('--bezel-lo', bezel.bezelLo);
+  root.setProperty('--rim-light', bezel.rimLight);
+
+  /* Plate / face + ink */
+  root.setProperty('--dim', face.dim);
+  root.setProperty('--on', face.on);
+  root.setProperty('--badge', face.badge);
+  root.setProperty('--badge-face', face.badgeFace || face.badge);
+  root.setProperty('--badge-edge', face.badgeEdge || face.on);
+  root.setProperty('--face', face.face);
+  root.setProperty('--face-mid', face.faceMid);
+  root.setProperty('--face-hi', face.faceHi);
+  root.setProperty('--groove', face.groove);
+  root.setProperty('--route-shadow', face.routeShadow);
+  root.setProperty('--route-body', face.on);
+  root.setProperty('--route-shine', face.routeShine);
+  root.setProperty('--ring', `color-mix(in srgb, ${face.on} 28%, transparent)`);
+  root.setProperty('--paper-line', `color-mix(in srgb, ${face.on} 10%, transparent)`);
+
+  applySkagenVars(bezel, face);
+  badgeName.textContent = face.short;
+  dressBrand.textContent = face.short;
+  persistAxes();
+  buildFinishList();
+  syncDialClasses();
+  updateChrome();
+  announce();
+}
+
+function applyPlate() {
+  localStorage.setItem(STORAGE.plate, String(plateIndex));
+  syncDialClasses();
+  updateChrome();
+  announce();
+}
+
+function applyCaseType() {
+  localStorage.setItem(STORAGE.caseType, String(caseTypeIndex));
+  syncDialClasses();
+  updateChrome();
+  announce();
+}
+
+function applyDressType() {
+  localStorage.setItem(STORAGE.dressType, String(dressTypeIndex));
+  syncDialClasses();
+  updateChrome();
+  announce();
+}
+
+function setStation(next) {
+  if (!STATIONS.includes(next)) return;
+  station = next;
+  localStorage.setItem(STORAGE.station, station);
+  const axis = stationAxis() === 'dress' ? 'face' : stationAxis();
+  kindFilter[stationAxis()] = PALETTES[axisIndex(axis)].kind;
+  syncDialClasses();
+  buildKindList();
+  buildTypeList();
+  buildFinishList();
+  updateChrome();
+  announce();
+}
+
+function tokenBlock() {
+  const desk = PALETTES[deskIndex];
+  const bezel = PALETTES[bezelIndex];
+  const face = PALETTES[faceIndex];
+  const recipe = PALETTES[recipeIndex];
+  const caseType = CASE_TYPES[caseTypeIndex];
+  const plate = CONSTRUCTIONS[plateIndex];
+  const dress = DRESS_TYPES[dressTypeIndex];
+  const customized =
+    deskIndex !== recipeIndex || bezelIndex !== recipeIndex || faceIndex !== recipeIndex;
+  const lines = [
+    `/* Face Base axes — recipe: ${recipe.name}${customized ? ' (customized)' : ''} */`,
+    '',
+    `/* desk — ${desk.name} (${kindLabel(desk.kind)}) */`,
+    `--bg: ${desk.bg};`,
+    `--bg-mid: ${desk.bgMid};`,
+    `--bg-edge: ${desk.bgEdge};`,
+    `--mist: ${desk.mist};`,
+    `--bloom: ${desk.bloom};`,
+    '',
+    `/* bezel — ${bezel.name} (${kindLabel(bezel.kind)}) */`,
+    `--bezel-hi: ${bezel.bezelHi};`,
+    `--bezel-mid: ${bezel.bezelMid};`,
+    `--bezel-lo: ${bezel.bezelLo};`,
+    `--rim-light: ${bezel.rimLight};`,
+    '',
+    `/* plate / ink — ${face.name} (${kindLabel(face.kind)}) */`,
+    `--dim: ${face.dim};`,
+    `--on: ${face.on};`,
+    `--badge: ${face.badge};`,
+    `--badge-face: ${face.badgeFace};`,
+    `--badge-edge: ${face.badgeEdge};`,
+    `--face: ${face.face};`,
+    `--face-mid: ${face.faceMid};`,
+    `--face-hi: ${face.faceHi};`,
+    `--groove: ${face.groove};`,
+    `--route-shadow: ${face.routeShadow};`,
+    `--route-shine: ${face.routeShine};`,
+    '',
+    `/* Assembly */`,
+    `/* station: ${station} */`,
+    `/* case type: ${caseType.id} — ${caseType.name} */`,
+    `/* plate type: ${plate.id} — ${plate.name} */`,
+    `/* dress type: ${dress.id} — ${dress.name} */`,
+  ];
+  return lines.join('\n');
+}
+
+function currentTypeMeta() {
+  if (station === 'desk') {
+    return { list: [{ id: 'scene', name: 'Atmosphere', note: 'No geometry — desk is scene only.' }], index: 0, label: 'Atmosphere' };
+  }
+  if (station === 'case') {
+    return { list: CASE_TYPES, index: caseTypeIndex, label: CASE_TYPES[caseTypeIndex].name };
+  }
+  if (station === 'dress') {
+    return { list: DRESS_TYPES, index: dressTypeIndex, label: DRESS_TYPES[dressTypeIndex].name };
+  }
+  return { list: CONSTRUCTIONS, index: plateIndex, label: CONSTRUCTIONS[plateIndex].name };
+}
+
+function buildTypeList() {
+  typeList.innerHTML = '';
+  const meta = currentTypeMeta();
+  meta.list.forEach((item, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('role', 'option');
+    btn.dataset.index = String(i);
+    btn.textContent = item.name;
+    btn.title = item.note || item.recipe || '';
+    if (station === 'desk') {
+      btn.disabled = true;
+      btn.setAttribute('aria-disabled', 'true');
+    }
+    btn.addEventListener('click', () => {
+      if (station === 'desk') return;
+      if (station === 'case') {
+        caseTypeIndex = i;
+        applyCaseType();
+      } else if (station === 'dress') {
+        dressTypeIndex = i;
+        applyDressType();
+      } else {
+        plateIndex = i;
+        applyPlate();
+      }
+    });
+    typeList.appendChild(btn);
+  });
+}
+
+function updateChrome() {
+  const desk = PALETTES[deskIndex];
+  const bezel = PALETTES[bezelIndex];
+  const face = PALETTES[faceIndex];
+  const recipe = PALETTES[recipeIndex];
+  const plate = CONSTRUCTIONS[plateIndex];
+  const caseType = CASE_TYPES[caseTypeIndex];
+  const dress = DRESS_TYPES[dressTypeIndex];
+  const km = kindMetaForAxis();
+  const copy = STATION_COPY[station];
+  const customized =
+    deskIndex !== recipeIndex || bezelIndex !== recipeIndex || faceIndex !== recipeIndex;
+
+  typeHeading.textContent = copy.typeHeading;
+  finishHeading.textContent = copy.finishHeading;
+  finishNote.textContent = copy.finishNote;
+  stationNote.textContent = copy.note;
+
+  recipeText.innerHTML =
+    `<strong>Station ${station}</strong><br>` +
+    `<strong>Desk</strong> ${desk.name} <span style="opacity:.7">← ${kindLabel(desk.kind)}</span><br>` +
+    `<strong>Bezel</strong> ${bezel.name} <span style="opacity:.7">← ${kindLabel(bezel.kind)} · ${caseType.name}</span><br>` +
+    `<strong>Plate</strong> ${face.name} <span style="opacity:.7">← ${kindLabel(face.kind)} · ${plate.name}</span><br>` +
+    plate.recipe.replace(/\n/g, '<br>') + '<br><br>' +
+    `<strong>Dress</strong> ${dress.name} <span style="opacity:.7">— ${dress.note}</span><br><br>` +
+    `<strong>Recipe</strong> ${recipe.name}` +
+    (customized ? ' <span style="opacity:.7">(axes customized)</span>' : '') +
+    `<span style="opacity:.55"><br>Harvested from ${recipe.source}</span>`;
+
+  tokenDump.textContent = tokenBlock();
+
+  stationRow.querySelectorAll('button').forEach((btn) => {
+    const on = btn.dataset.station === station;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+
+  typeList.querySelectorAll('button').forEach((btn) => {
+    const i = Number(btn.dataset.index);
+    const on = i === currentTypeMeta().index;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+
+  familyList.querySelectorAll('button').forEach((btn) => {
+    const on = btn.dataset.kind === km.key;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+
+  const axis = stationAxis() === 'dress' ? 'face' : stationAxis();
+  const activeFinish = axisIndex(axis);
+  finishList.querySelectorAll('button[data-index]').forEach((btn) => {
+    const i = Number(btn.dataset.index);
+    const on = i === activeFinish;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+
+  strip.querySelectorAll('.mini').forEach((btn, i) => {
+    btn.classList.toggle('active', i === recipeIndex);
+  });
+
+  if (hintEl) {
+    hintEl.textContent =
+      `1–4 ${station} · T type · Space/P ${km.label} ${km.finishPos}/${km.finishCount} · [ ] kind · strip = recipe`;
+  }
+
+  stage.setAttribute(
+    'aria-label',
+    `Face base. Station ${station}. Desk ${desk.name}. Bezel ${bezel.name}. Plate ${face.name}. Case ${caseType.name}.`
+  );
+
+  const activeMini = strip.querySelector('.mini.active');
+  if (activeMini) {
+    const stripRect = strip.getBoundingClientRect();
+    const miniRect = activeMini.getBoundingClientRect();
+    const delta =
+      miniRect.left + miniRect.width / 2 - (stripRect.left + stripRect.width / 2);
+    strip.scrollLeft += delta;
+  }
+}
+
+function announce() {
+  const desk = PALETTES[deskIndex];
+  const bezel = PALETTES[bezelIndex];
+  const face = PALETTES[faceIndex];
+  const km = kindMetaForAxis();
+  srLive.textContent =
+    `Station ${station}. Desk ${desk.name}. Bezel ${bezel.name}. Plate ${face.name}. ` +
+    `Kind ${km.label}, ${km.finishPos} of ${km.finishCount}.`;
+}
+
+function selectRecipe(i) {
+  recipeIndex = ((i % PALETTES.length) + PALETTES.length) % PALETTES.length;
+  deskIndex = recipeIndex;
+  bezelIndex = recipeIndex;
+  faceIndex = recipeIndex;
+  kindFilter.desk = PALETTES[deskIndex].kind;
+  kindFilter.bezel = PALETTES[bezelIndex].kind;
+  kindFilter.face = PALETTES[faceIndex].kind;
+  kindFilter.dress = PALETTES[faceIndex].kind;
+  applyMaterials();
+}
+
+function selectAxisFinish(i) {
+  const axis = stationAxis() === 'dress' ? 'face' : stationAxis();
+  setAxisIndex(axis, i);
+  kindFilter[stationAxis()] = PALETTES[axisIndex(axis)].kind;
+  /* Choosing an axis finish marks recipe as customized but keeps recipe id for strip highlight of last full apply */
+  applyMaterials();
+}
+
+function cycleFinishWithinKind(dir) {
+  if (station === 'dress') {
+    /* ink follows plate — cycle plate face within kind */
+  }
+  const key = currentKindKey();
+  const indices = KIND_INDICES[key] || [];
+  if (!indices.length) return;
+  const axis = stationAxis() === 'dress' ? 'face' : stationAxis();
+  const cur = axisIndex(axis);
+  let at = indices.indexOf(cur);
+  if (at < 0) at = 0;
+  const next = indices[(at + dir + indices.length) % indices.length];
+  selectAxisFinish(next);
+}
+
+function cycleKind(dir) {
+  const at = KIND_ORDER.indexOf(currentKindKey());
+  const nextKey = KIND_ORDER[(at + dir + KIND_ORDER.length) % KIND_ORDER.length];
+  kindFilter[stationAxis()] = nextKey;
+  const indices = KIND_INDICES[nextKey];
+  if (indices && indices.length) selectAxisFinish(indices[0]);
+  else {
+    buildKindList();
+    buildFinishList();
+    updateChrome();
+  }
+}
+
+function cycleStation(dir) {
+  const at = STATIONS.indexOf(station);
+  setStation(STATIONS[(at + dir + STATIONS.length) % STATIONS.length]);
+}
+
+function cycleType(dir) {
+  if (station === 'desk') return;
+  if (station === 'case') {
+    caseTypeIndex = (caseTypeIndex + dir + CASE_TYPES.length) % CASE_TYPES.length;
+    applyCaseType();
+  } else if (station === 'dress') {
+    dressTypeIndex = (dressTypeIndex + dir + DRESS_TYPES.length) % DRESS_TYPES.length;
+    applyDressType();
+  } else {
+    plateIndex = (plateIndex + dir + CONSTRUCTIONS.length) % CONSTRUCTIONS.length;
+    applyPlate();
+  }
+}
+
+function cyclePlateType(dir) {
+  plateIndex = (plateIndex + dir + CONSTRUCTIONS.length) % CONSTRUCTIONS.length;
+  applyPlate();
+}
+
+function buildKindList() {
+  familyList.innerHTML = '';
+  KIND_ORDER.forEach((key) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('role', 'option');
+    btn.dataset.kind = key;
+    const n = (KIND_INDICES[key] || []).length;
+    btn.textContent = `${kindLabel(key)} (${n})`;
+    btn.title = (KIND_META.find((k) => k.id === key) || {}).note || kindLabel(key);
+    btn.addEventListener('click', () => {
+      kindFilter[stationAxis()] = key;
+      const indices = KIND_INDICES[key];
+      if (indices && indices.length) selectAxisFinish(indices[0]);
+    });
+    familyList.appendChild(btn);
+  });
+}
+
+function buildFinishList() {
+  finishList.innerHTML = '';
+  const key = currentKindKey();
+  const indices = KIND_INDICES[key] || [];
+  const axis = stationAxis();
+  indices.forEach((i) => {
+    const p = PALETTES[i];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('role', 'option');
+    btn.dataset.index = String(i);
+    let swatch;
+    if (axis === 'desk') {
+      swatch = `linear-gradient(135deg,${p.bgMid},${p.bgEdge})`;
+    } else if (axis === 'case' || axis === 'bezel') {
+      swatch = `linear-gradient(135deg,${p.bezelHi},${p.bezelLo})`;
+    } else {
+      swatch = `radial-gradient(circle at 32% 28%,${p.faceHi},${p.face} 78%)`;
+    }
+    const tag = kindLabel(p.kind);
+    btn.innerHTML = `<span class="swatch" style="background:${swatch}"></span>${p.name}`;
+    btn.title = `${p.name} · ${tag}`;
+    btn.addEventListener('click', () => selectAxisFinish(i));
+    finishList.appendChild(btn);
+  });
+}
+
+function buildStrip() {
+  strip.innerHTML = '';
+  PALETTES.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini';
+    btn.title = `Recipe · ${kindLabel(p.kind)} · ${p.name}`;
+    btn.setAttribute('aria-label', `Apply recipe ${p.name}`);
+    btn.dataset.index = String(i);
+    btn.innerHTML =
+      `<span class="m-bezel" style="background:conic-gradient(from 210deg,${p.bezelLo},${p.bezelHi} 18%,${p.bezelMid} 36%,${p.bezelLo} 52%,${p.bezelHi} 68%,${p.bezelMid} 84%,${p.bezelLo})"></span>` +
+      `<span class="m-face" style="background:radial-gradient(circle at 32% 28%,${p.faceHi},${p.faceMid} 42%,${p.face} 78%)"></span>`;
+    btn.addEventListener('click', () => {
+      if (strip.classList.contains('scrubbing')) return;
+      selectRecipe(i);
+    });
+    strip.appendChild(btn);
+  });
+}
+
+function stopScrub() {
+  if (scrubTimer) {
+    clearInterval(scrubTimer);
+    scrubTimer = null;
+  }
+  strip.classList.remove('scrubbing');
+}
+
+function scrubToNearest(clientX) {
+  const minis = [...strip.querySelectorAll('.mini')];
+  if (!minis.length) return;
+  let best = 0;
+  let bestDist = Infinity;
+  minis.forEach((btn, i) => {
+    const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const d = Math.abs(cx - clientX);
+    if (d < bestDist) {
+      bestDist = d;
+      best = i;
+    }
+  });
+  if (best !== recipeIndex) selectRecipe(best);
+}
+
+function startStripScrub(e) {
+  if (e.button != null && e.button !== 0) return;
+  strip.classList.add('scrubbing');
+  scrubToNearest(e.clientX);
+  const move = (ev) => scrubToNearest(ev.clientX);
+  const up = () => {
+    stopScrub();
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+}
+
+strip.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('.mini') || e.target === strip) {
+    e.preventDefault();
+    startStripScrub(e);
+  }
+});
+
+strip.addEventListener('wheel', (e) => {
+  if (strip.classList.contains('scrubbing')) return;
+  const horiz = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
+  if (horiz) {
+    const dx = e.shiftKey ? (e.deltaY || e.deltaX) : e.deltaX;
+    if (!dx) return;
+    e.preventDefault();
+    strip.scrollLeft += dx;
+    return;
+  }
+  if (!e.deltaY) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now < stripWheelLock) return;
+  stripWheelLock = now + 90;
+  selectRecipe(recipeIndex + (e.deltaY > 0 ? 1 : -1));
+}, { passive: false });
+
+stationRow.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-station]');
+  if (!btn) return;
+  setStation(btn.dataset.station);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === '1') { e.preventDefault(); setStation('desk'); return; }
+  if (e.key === '2') { e.preventDefault(); setStation('case'); return; }
+  if (e.key === '3') { e.preventDefault(); setStation('plate'); return; }
+  if (e.key === '4') { e.preventDefault(); setStation('dress'); return; }
+  if (e.key === 'Tab' && e.altKey) {
+    e.preventDefault();
+    cycleStation(e.shiftKey ? -1 : 1);
+    return;
+  }
+  if (e.key === 't' || e.key === 'T') {
+    e.preventDefault();
+    cycleType(e.shiftKey ? -1 : 1);
+    return;
+  }
+  if (e.key === '[' || e.key === '{') {
+    e.preventDefault();
+    cycleKind(-1);
+    return;
+  }
+  if (e.key === ']' || e.key === '}') {
+    e.preventDefault();
+    cycleKind(1);
+    return;
+  }
+  if (e.key === 'c' || e.key === 'C') {
+    e.preventDefault();
+    cyclePlateType(1);
+    return;
+  }
+  if (e.key === 'p' || e.key === 'P') {
+    e.preventDefault();
+    if (e.shiftKey) cycleKind(1);
+    else cycleFinishWithinKind(1);
+    return;
+  }
+  if (e.key === ' ') {
+    e.preventDefault();
+    if (e.shiftKey) {
+      cycleKind(1);
+      return;
+    }
+    if (e.repeat) return;
+    spaceHeld = false;
+    clearTimeout(spaceHoldTimer);
+    spaceHoldTimer = setTimeout(() => {
+      spaceHeld = true;
+      if (reducedMotion) return;
+      stopScrub();
+      scrubTimer = setInterval(() => cycleFinishWithinKind(1), 90);
+    }, 380);
+  }
+});
+
+document.addEventListener('keyup', (e) => {
+  if (e.key !== ' ') return;
+  clearTimeout(spaceHoldTimer);
+  spaceHoldTimer = null;
+  if (spaceHeld) {
+    spaceHeld = false;
+    stopScrub();
+    return;
+  }
+  cycleFinishWithinKind(1);
+});
+
+document.body.addEventListener('click', (e) => {
+  if (e.target.closest('button, a, .panel, .strip')) return;
+  cycleFinishWithinKind(1);
+});
+
+buildSectorSpokes();
+buildDressTicks();
+buildKindList();
+buildFinishList();
+buildStrip();
+buildTypeList();
+syncDialClasses();
+applyMaterials();
+</script>
+<script data-goatcounter="https://stats.dr.eamer.dev/count" async src="https://stats.dr.eamer.dev/count.js"></script>
+</body>
+</html>

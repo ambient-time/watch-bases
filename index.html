@@ -1,0 +1,170 @@
+<!doctype html>
+<!--
+  Bases: instrument material and construction specimen labs for the clocks
+  gallery — Face Base and future finish/construction references. Not clocks;
+  builder surfaces linked from the Dev hub.
+  A page from Luke Steuber's gallery: https://datapoems.io/clocks/bases/
+  Author: Luke Steuber · lukesteuber.com · @lukesteuber.com (Bluesky)
+  Copyright 2026 Luke Steuber. MIT License. Reuse freely, keep this credit.
+  Libraries loaded from a CDN (if any) keep their own licenses.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bases</title>
+<meta name="description" content="Instrument material specimen labs: finishes, constructions, and copyable CSS tokens harvested from the clocks collection.">
+<link rel="canonical" href="https://datapoems.io/clocks/bases/">
+<meta property="og:title" content="Bases"><meta property="og:description" content="Instrument material specimen labs: finishes, constructions, and copyable CSS tokens.">
+<meta property="og:image" content="https://datapoems.io/clocks/dial/social-card.png"><meta property="og:url" content="https://datapoems.io/clocks/bases/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bases"><meta name="twitter:description" content="Instrument material specimen labs: finishes, constructions, and copyable CSS tokens."><meta name="twitter:image" content="https://datapoems.io/clocks/dial/social-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #040912; --cyan: #5cd9ff; --amber: #f5b441; --brass: #d4a06a;
+    --line: rgba(212, 160, 106, 0.18); --line-strong: rgba(212, 160, 106, 0.5); --scrim: rgba(4, 9, 18, 0.82);
+  }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  @media (max-width: 480px) { html { font-size: 15px; } }
+  body {
+    min-height: 100vh; background: var(--bg); color: #e8dcc8;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--brass); color: #12100c; padding: 10px 16px; z-index: 100; font-weight: 700; text-decoration: none; }
+  .skip:focus { left: 8px; top: 8px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  @media (min-width: 640px) { main { padding: 3.5rem 1.5rem 5rem; } }
+  header.hero { margin-bottom: 2rem; }
+  .back { display: inline-block; margin-bottom: 1.25rem; font-size: 0.74rem; letter-spacing: 0.08em;
+    color: rgba(212,160,106,0.75); text-decoration: none; }
+  .back:hover, .back:focus-visible { color: var(--brass); }
+  h1 { font-family: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; color: var(--brass); }
+  .lede { margin-top: 0.6rem; font-size: 0.82rem; letter-spacing: 0.04em; color: rgba(232,220,200,0.6); max-width: 56ch; }
+  .grid.exp {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    margin-top: 2rem;
+  }
+  @media (min-width: 560px)  { .grid.exp { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 860px)  { .grid.exp { grid-template-columns: repeat(4, 1fr); } }
+  .chip {
+    position: relative; display: block; aspect-ratio: 1 / 1;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    overflow: hidden; text-decoration: none; color: inherit; background: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .poster {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center; display: block; z-index: 0;
+    background: var(--bg); transition: transform 0.6s ease, opacity 0.4s ease;
+  }
+  .chip .embed {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    border: 0; pointer-events: none; background: var(--bg); z-index: 1;
+    opacity: 0; transition: opacity 0.45s ease;
+  }
+  .chip.is-live .embed { opacity: 1; }
+  .chip.is-live .poster { opacity: 0; }
+  .chip .label {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; text-align: center; padding: 18px; background: var(--scrim);
+    opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+  }
+  .chip .num { position: absolute; top: 10px; left: 12px; z-index: 3;
+    font-size: 0.62rem; letter-spacing: 0.18em; color: rgba(212,160,106,0.75);
+    font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.3s ease; }
+  .chip .label .lt { font-size: clamp(0.85rem, 2.2vw, 1rem); font-weight: 700; line-height: 1.15; color: var(--brass); }
+  .chip .label .ld { font-size: clamp(0.62rem, 1.4vw, 0.72rem); line-height: 1.5; color: rgba(232,220,200,0.7); max-width: 30ch; }
+  .chip:hover .poster, .chip:focus-visible .poster, .chip.show .poster { transform: scale(1.04); }
+  .chip:hover .label, .chip:focus-visible .label, .chip.show .label,
+  .chip:hover .num, .chip:focus-visible .num, .chip.show .num { opacity: 1; }
+  .chip:focus-visible { outline: none; }
+  .chip:focus-visible .label { box-shadow: inset 0 0 0 2px var(--brass); }
+  footer.colophon { margin-top: 2.5rem; text-align: center; font-size: 0.72rem; letter-spacing: 0.06em; color: rgba(232,220,200,0.5); }
+  footer.colophon a { color: rgba(232,220,200,0.7); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+  footer.colophon a:hover, footer.colophon a:focus-visible { color: var(--brass); border-color: var(--brass); }
+  footer.colophon .dot { margin: 0 0.55em; color: rgba(212,160,106,0.4); }
+</style>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to the labs</a>
+<main>
+  <header class="hero">
+    <a class="back" href="/clocks/dev/">&larr; Dev hub</a>
+    <h1>Bases</h1>
+    <p class="lede">Instrument material and construction specimen labs — finishes, bezels, plaques, and copyable CSS tokens. Builder surfaces, not clocks.</p>
+  </header>
+  <nav class="grid exp" id="grid" aria-label="Base specimen labs">
+    <a class="chip" href="/clocks/bases/faces.html" aria-label="Face Base">
+      <img class="poster" alt="" loading="lazy" src="/clocks/dial/social-card.png">
+      <iframe class="embed" data-src="/clocks/bases/faces.html" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Live specimen"></iframe>
+      <span class="num">1</span>
+      <span class="label"><span class="lt">Face Base</span><span class="ld">Ninety-nine finishes and three constructions harvested from dials, gears, verniers, vinyl, and wall clocks.</span></span>
+    </a>
+  </nav>
+  <footer class="colophon">
+    <a href="/clocks/dev/">Dev hub</a><span class="dot" aria-hidden="true">·</span>
+    <a href="/clocks/watch/">Face Concepts</a><span class="dot" aria-hidden="true">·</span>
+    <a href="/clocks/">Home</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var MAX_LIVE = 14;
+  var liveOrder = [];
+  function navigateFrame(frame, url) {
+    try { frame.contentWindow.location.replace(url); }
+    catch (err) { frame.src = url; }
+  }
+  function activate(tile) {
+    if (tile.classList.contains('is-live')) return;
+    var frame = tile.querySelector('.embed');
+    if (!frame) return;
+    var src = frame.getAttribute('data-src');
+    if (!src) return;
+    while (liveOrder.length >= MAX_LIVE) deactivate(liveOrder[0]);
+    navigateFrame(frame, src);
+    tile.classList.add('is-live');
+    liveOrder.push(tile);
+  }
+  function deactivate(tile) {
+    if (!tile.classList.contains('is-live')) return;
+    var frame = tile.querySelector('.embed');
+    tile.classList.remove('is-live');
+    if (frame) navigateFrame(frame, 'about:blank');
+    var i = liveOrder.indexOf(tile);
+    if (i !== -1) liveOrder.splice(i, 1);
+  }
+  var tiles = document.querySelectorAll('.chip');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) activate(e.target); else deactivate(e.target); });
+    }, { rootMargin: '250px 0px' });
+    tiles.forEach(function (t) { io.observe(t); });
+  } else { tiles.forEach(activate); }
+  (function () {
+    if (window.matchMedia('(hover: hover)').matches) return;
+    var shown = null;
+    tiles.forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        if (shown === el) return;
+        e.preventDefault();
+        if (shown) shown.classList.remove('show');
+        el.classList.add('show'); shown = el;
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (shown && !shown.contains(e.target)) { shown.classList.remove('show'); shown = null; }
+    });
+  })();
+})();
+</script>
+<script data-goatcounter="https://stats.dr.eamer.dev/count" async src="https://stats.dr.eamer.dev/count.js"></script>
+</body>
+</html>
