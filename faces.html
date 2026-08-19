@@ -4,6 +4,8 @@
   Captures desk atmosphere, turned-metal bezels, face plates, grain, grooves,
   raised plaques, and harvested finish palettes as a reusable reference for
   future faces. Not a timepiece; construction demo only.
+  Landing: large specimen (~52vmin, ~1.3× prior 40vmin) + recipe strip; Customize unlocks
+  the lab (right panel + axis dock). Dock remains the sole axis identity layer.
   A page from: https://datapoems.io/clocks/bases/faces.html
   MIT License. Reuse freely, keep this credit.
   Libraries loaded from a CDN (if any) keep their own licenses.
@@ -30,7 +32,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/clocks/shared/watch-chassis.css">
 
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -71,18 +74,39 @@
     --easing: cubic-bezier(0.3, 0.7, 0.4, 1);
     --panel-w: min(22rem, 34vw);
     --disc-inset: 18%;
+    /* Chrome ink — stable UI contrast; specimen --on/--dim stay on the dial */
+    --ui-ink: #e6e0d4;
+    --ui-muted: rgba(230, 224, 212, 0.64);
+    --ui-faint: rgba(230, 224, 212, 0.44);
+    --ui-line: rgba(230, 224, 212, 0.16);
+    --ui-fill: rgba(255, 255, 255, 0.045);
+    --ui-fill-strong: rgba(255, 255, 255, 0.09);
+    --ui-accent: #d2c4a8;
+    --ui-on-accent: #141210;
+    --ui-font: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    /* Bottom chrome: Case · Rim · Dial · Dress · Watches */
+    --axis-strip-h: calc(clamp(2.05rem, 4.6vw, 2.75rem) + 0.95rem);
+    --strip-h: calc(clamp(2.4rem, 5.5vw, 3.2rem) + 1.9rem);
+    --foot-h: calc(4 * var(--axis-strip-h) + var(--strip-h));
+    --dock-h: 3.35rem;
+  }
+
+  /* Landing: specimen + presets only. Lab opens via Customize. */
+  body:not(.lab-open) {
+    --panel-w: 0px;
+    --dock-h: 0px;
   }
 
   body {
     min-height: 100vh;
     min-height: 100dvh;
     margin: 0;
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-family: var(--ui-font);
     font-weight: 600;
-    color: var(--dim);
+    color: var(--ui-muted);
     overflow: hidden;
     background: var(--bg-edge);
-    transition: color 500ms ease, background 600ms ease;
+    transition: background 600ms ease;
   }
 
   /* ===== Desk atmosphere (from dial-*) ===== */
@@ -123,7 +147,7 @@
     max-height: 100dvh;
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--panel-w);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto auto auto;
     gap: 0;
     overflow: hidden;
   }
@@ -131,64 +155,359 @@
   header.mast {
     grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.6rem 1.2rem;
-    padding: 0.9rem 1.2rem 0.55rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--on) 14%, transparent);
-    background: color-mix(in srgb, var(--bg-edge) 72%, transparent);
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.65rem 0.9rem;
+    padding: 0.4rem 1rem;
+    border-bottom: 1px solid var(--ui-line);
+    background: color-mix(in srgb, #0a0c10 78%, transparent);
     backdrop-filter: blur(8px);
+    min-height: 0;
   }
   header.mast .back {
-    flex: 0 0 100%;
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    flex: 0 0 auto;
+    font-family: var(--ui-font);
     font-size: 0.68rem;
     letter-spacing: 0.08em;
-    color: color-mix(in srgb, var(--on) 62%, var(--dim));
+    color: var(--ui-faint);
     text-decoration: none;
     font-weight: 600;
+    white-space: nowrap;
   }
   header.mast .back:hover,
   header.mast .back:focus-visible {
-    color: var(--on);
+    color: var(--ui-ink);
+  }
+  header.mast .mast-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem 0.75rem;
+    flex: 1 1 auto;
+    min-width: 0;
   }
   header.mast h1 {
-    font-family: "Cormorant Garamond", "Times New Roman", serif;
-    font-size: clamp(1.55rem, 2.4vw, 2rem);
-    letter-spacing: 0.04em;
+    font-family: var(--ui-font);
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    letter-spacing: 0.02em;
     text-transform: none;
     font-weight: 600;
-    font-style: italic;
-    color: var(--on);
+    font-style: normal;
+    color: var(--ui-ink);
+    line-height: 1.1;
+    white-space: nowrap;
   }
-  header.mast p {
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
-    font-size: clamp(0.62rem, 1vw, 0.72rem);
-    letter-spacing: 0.04em;
-    color: color-mix(in srgb, var(--on) 55%, var(--dim));
-    max-width: 62ch;
+  header.mast .mast-tag {
+    font-family: var(--ui-font);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: var(--ui-muted);
+    line-height: 1.2;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header.mast .mast-lab {
+    margin-left: auto;
+    appearance: none;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: var(--ui-faint);
+    font-family: var(--ui-font);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.45rem;
+    border-radius: 1px;
+  }
+  header.mast .mast-lab:hover,
+  header.mast .mast-lab[aria-expanded="true"] {
+    color: var(--ui-ink);
+  }
+  header.mast .mast-lab:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+  header.mast .mast-more {
+    flex: 0 0 auto;
+    position: relative;
+    font-family: var(--ui-font);
+  }
+  header.mast .mast-more > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ui-faint);
+    padding: 0.28rem 0.45rem;
+    border: 1px solid var(--ui-line);
+    border-radius: 3px;
+    background: var(--ui-fill);
+    user-select: none;
+  }
+  header.mast .mast-more > summary::-webkit-details-marker { display: none; }
+  header.mast .mast-more > summary:hover,
+  header.mast .mast-more > summary:focus-visible {
+    color: var(--ui-ink);
+    border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-line));
+  }
+  header.mast .mast-more > summary:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+  header.mast .mast-more[open] > summary {
+    color: var(--ui-ink);
+    background: var(--ui-fill-strong);
+  }
+  header.mast .mast-more > p {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 40;
+    width: min(36rem, calc(100vw - 2rem));
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--ui-line);
+    border-radius: 4px;
+    background: color-mix(in srgb, #0a0c10 94%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--ui-muted);
     line-height: 1.45;
     font-weight: 500;
+  }
+  @media (max-width: 560px) {
+    header.mast .mast-tag { display: none; }
   }
 
   .stage {
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1rem 0.75rem 1.25rem;
+    gap: 0.75rem;
+    /* Side pad leaves room for nordic/skagen rings + watch crown */
+    padding: 1rem 1.15rem calc(var(--dock-h) + 1.1rem);
     min-height: 0;
     min-width: 0;
     overflow: hidden;
     /* Specimen stays in view while the panel scrolls */
     align-self: stretch;
   }
+  body:not(.lab-open) .stage {
+    padding-bottom: 0.85rem;
+    cursor: pointer;
+  }
+  .stage-compose {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  /* ===== Specimen dock — viewport bottom, above customize + recipe strip ===== */
+  .stage-dock {
+    position: fixed;
+    left: 0;
+    right: var(--panel-w);
+    bottom: var(--foot-h);
+    z-index: 6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.55rem;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0.4rem 0.75rem 0.45rem;
+    border-radius: 0;
+    border: 0;
+    border-top: 1px solid var(--ui-line);
+    box-shadow: inset 0 1px 0 rgba(255, 248, 230, 0.05);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 55%),
+      color-mix(in srgb, #0c0e12 88%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .stage-dock .stage-random,
+  .dock-step button {
+    appearance: none;
+    cursor: pointer;
+    font-family: var(--ui-font);
+    line-height: 1;
+    min-height: 2rem;
+  }
+  .stage-dock .stage-random {
+    flex: 0 0 auto;
+    border: 1px solid var(--ui-accent);
+    border-radius: 1px;
+    background: var(--ui-accent);
+    color: var(--ui-on-accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.38rem 0.65rem;
+  }
+  .stage-dock .stage-random:hover {
+    filter: brightness(1.05);
+  }
+  .stage-dock .stage-random:focus-visible,
+  .legend-slot:focus-visible,
+  .dock-step button:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  .dock-legend {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.1rem 0;
+    border: 1px solid color-mix(in srgb, var(--ui-line) 85%, transparent);
+    border-radius: 1px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 11px,
+        rgba(230, 224, 212, 0.015) 11px,
+        rgba(230, 224, 212, 0.015) 12px
+      ),
+      rgba(0, 0, 0, 0.18);
+    scrollbar-width: thin;
+  }
+  .legend-slot {
+    appearance: none;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.1rem;
+    border: 0;
+    border-right: 1px solid color-mix(in srgb, var(--ui-line) 70%, transparent);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    padding: 0.28rem 0.45rem;
+    min-width: 0;
+    flex: 1 1 0;
+    text-align: left;
+  }
+  .legend-slot:last-child { border-right: 0; }
+  .legend-slot:hover {
+    background: var(--ui-fill);
+  }
+  .legend-slot[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--ui-accent) 14%, transparent);
+    box-shadow: inset 0 -2px 0 var(--ui-accent);
+  }
+  .legend-key {
+    font-family: var(--ui-font);
+    font-size: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ui-faint);
+    line-height: 1;
+  }
+  .legend-slot[aria-pressed="true"] .legend-key {
+    color: var(--ui-accent);
+  }
+  .legend-val {
+    font-family: var(--ui-font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.01em;
+    color: var(--ui-ink);
+    line-height: 1.1;
+    max-width: 5.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .legend-sep { display: none; }
+
+  .dock-step {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+  .dock-step button {
+    border: 1px solid var(--ui-line);
+    border-radius: 1px;
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+    font-size: 1.05rem;
+    font-weight: 500;
+    min-width: 2.1rem;
+    padding: 0.32rem 0.45rem;
+  }
+  .dock-step button:hover {
+    background: var(--ui-fill-strong);
+    border-color: color-mix(in srgb, var(--ui-accent) 40%, var(--ui-line));
+  }
+  .dock-step-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.08rem;
+    min-width: 4.2rem;
+    text-align: center;
+  }
+  .dock-step-label {
+    font-family: var(--ui-font);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ui-ink);
+  }
+  .dock-step-hint {
+    font-family: var(--ui-font);
+    font-size: 0.52rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ui-faint);
+  }
+
+  @media (max-width: 560px) {
+    :root { --dock-h: 5.4rem; }
+    .stage-dock {
+      padding: 0.35rem 0.45rem 0.4rem;
+      gap: 0.3rem 0.35rem;
+      justify-content: flex-start;
+    }
+    .legend-val {
+      font-size: 0.78rem;
+      max-width: 3.8rem;
+    }
+    .legend-slot { padding: 0.22rem 0.28rem; }
+    .dock-step-meta { min-width: 3.4rem; }
+  }
 
   /* ===== Instrument shell ===== */
   .dial {
     position: relative;
-    --dial-size: min(72vmin, calc(100vw - var(--panel-w) - 3rem), 560px);
+    --dial-size: min(52vmin, calc(100vw - var(--panel-w) - 12.5rem), 416px);
     width: var(--dial-size);
     height: var(--dial-size);
     min-width: 180px;
@@ -197,6 +516,15 @@
     user-select: none;
     filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.45))
             drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+    transition: width 320ms var(--easing), height 320ms var(--easing);
+  }
+  body:not(.lab-open) .dial {
+    /* Landing hero: ~52% of the shorter viewport axis (~1.3× prior 40vmin).
+       Chrome reserve covers mast + stage pads + exterior case rings/lugs. */
+    --dial-size: min(52vmin, calc(100dvh - var(--foot-h) - 5.25rem), calc(100vw - 2.75rem));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dial { transition: none; }
   }
 
   .dial-shadow {
@@ -266,6 +594,95 @@
     opacity: 0.14;
   }
 
+  /* Construction: chapter-ring — broad minute/chapter band near the rim */
+  .dial.construction-chapter-ring .dial-bezel::after {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 16%, transparent),
+      inset 0 14px 28px var(--groove),
+      inset 0 -8px 18px var(--rim-light);
+  }
+  .dial.construction-chapter-ring .dial-groove.outer {
+    inset: 11.5%;
+    border-width: 7px;
+    border-color: color-mix(in srgb, var(--on) 14%, transparent);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 22%, transparent),
+      0 0 0 1px color-mix(in srgb, #000 35%, transparent);
+    opacity: 0.95;
+  }
+  .dial.construction-chapter-ring .dial-groove.inner {
+    inset: 22%;
+    opacity: 0.55;
+    border-style: solid;
+  }
+  .dial.construction-chapter-ring .dial-bays {
+    inset: 10%;
+    opacity: 0.85;
+    -webkit-mask: radial-gradient(circle, transparent 0 34%, #000 34.5% 48%, transparent 48.5%);
+            mask: radial-gradient(circle, transparent 0 34%, #000 34.5% 48%, transparent 48.5%);
+  }
+
+  /* Construction: railroad — double-track minute railroad */
+  .dial.construction-railroad .dial-groove.outer {
+    inset: 12%;
+    border-width: 1.5px;
+    box-shadow:
+      0 0 0 3.5px color-mix(in srgb, var(--on) 18%, transparent),
+      0 0 0 5px color-mix(in srgb, var(--on) 10%, transparent),
+      inset 0 1px 0 var(--rim-light);
+  }
+  .dial.construction-railroad .dial-groove.inner {
+    inset: 28%;
+    opacity: 0.35;
+    border-style: dotted;
+  }
+  .dial.construction-railroad .dial-bays {
+    inset: 9%;
+    background: repeating-conic-gradient(
+      from -90deg,
+      var(--paper-line) 0deg 0.28deg,
+      transparent 0.28deg 6deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 0 36%, #000 36.4% 46%, transparent 46.4%);
+            mask: radial-gradient(circle, transparent 0 36%, #000 36.4% 46%, transparent 46.4%);
+  }
+
+  /* Construction: open-heart — skeleton well with open center */
+  .dial.construction-open-heart .dial-bezel::after {
+    background:
+      radial-gradient(circle at 50% 50%, transparent 0 26%, var(--face) 27.2% 100%),
+      radial-gradient(circle at 32% 28%, var(--face-hi) 0%, var(--face-mid) 42%, var(--face) 78%);
+    background-blend-mode: normal, soft-light;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 20%, transparent),
+      inset 0 10px 28px var(--groove),
+      inset 0 -8px 18px var(--rim-light);
+  }
+  .dial.construction-open-heart .dial-groove.outer { inset: 13.5%; }
+  .dial.construction-open-heart .dial-groove.inner {
+    inset: 34%;
+    opacity: 0.5;
+    border-style: solid;
+  }
+  .dial.construction-open-heart .dial-bays {
+    -webkit-mask: radial-gradient(circle, transparent 0 30%, #000 30.5% 78%, transparent 78.5%);
+            mask: radial-gradient(circle, transparent 0 30%, #000 30.5% 78%, transparent 78.5%);
+  }
+
+  /* Construction: enamel-flat — glossy flat enamel, minimal grooves */
+  .dial.construction-enamel-flat .dial-bezel::after {
+    background:
+      linear-gradient(155deg, color-mix(in srgb, #fff 22%, transparent) 0%, transparent 38%),
+      radial-gradient(circle at 40% 34%, var(--face-hi) 0%, var(--face-mid) 48%, var(--face) 82%);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--on) 12%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -2px 10px color-mix(in srgb, #000 18%, transparent);
+  }
+  .dial.construction-enamel-flat .dial-groove { display: none; }
+  .dial.construction-enamel-flat .dial-bays { display: none; }
+  .dial.construction-enamel-flat .dial-grain { opacity: 0.05; }
+
   .dial-disc {
     display: none;
     position: absolute;
@@ -306,7 +723,13 @@
   body.theme-graphite .dial.construction-classic .dial-bezel::after,
   body.theme-frost .dial.construction-classic .dial-bezel::after,
   body.theme-graphite .dial.construction-sector .dial-bezel::after,
-  body.theme-frost .dial.construction-sector .dial-bezel::after {
+  body.theme-frost .dial.construction-sector .dial-bezel::after,
+  body.theme-graphite .dial.construction-chapter-ring .dial-bezel::after,
+  body.theme-frost .dial.construction-chapter-ring .dial-bezel::after,
+  body.theme-graphite .dial.construction-railroad .dial-bezel::after,
+  body.theme-frost .dial.construction-railroad .dial-bezel::after,
+  body.theme-graphite .dial.construction-enamel-flat .dial-bezel::after,
+  body.theme-frost .dial.construction-enamel-flat .dial-bezel::after {
     background:
       repeating-linear-gradient(
         90deg,
@@ -332,39 +755,39 @@
   .family-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.28rem;
   }
   .family-list button {
     appearance: none;
     cursor: pointer;
-    border: 1px solid color-mix(in srgb, var(--on) 18%, transparent);
+    border: 1px solid var(--ui-line);
     border-radius: 3px;
-    background: color-mix(in srgb, var(--badge) 70%, transparent);
-    color: color-mix(in srgb, var(--on) 70%, var(--dim));
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+    font-family: var(--ui-font);
     font-size: 0.62rem;
     letter-spacing: 0.05em;
-    padding: 0.32rem 0.48rem;
+    padding: 0.32rem 0.5rem;
     min-height: 32px;
   }
   .family-list button.active {
-    color: var(--on);
-    border-color: color-mix(in srgb, var(--on) 50%, transparent);
-    background: linear-gradient(165deg, color-mix(in srgb, var(--badge-face) 75%, #fff 12%) 0%, var(--badge) 100%);
+    color: var(--ui-on-accent);
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
   }
   .family-list button:focus-visible {
-    outline: 2px solid var(--on);
+    outline: 2px solid var(--ui-accent);
     outline-offset: 2px;
   }
   .finish-list .family-head {
     flex: 0 0 100%;
     margin: 0.35rem 0 0.15rem;
     padding: 0.2rem 0.15rem;
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-family: var(--ui-font);
     font-size: 0.58rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--on) 48%, var(--dim));
+    color: var(--ui-faint);
     border: 0;
     background: transparent;
     pointer-events: none;
@@ -434,102 +857,87 @@
     vector-effect: non-scaling-stroke;
   }
 
-  /* Center badge — raised metal disc */
-  .specimen-badge {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: clamp(5.2rem, 14vmin, 7.2rem);
-    height: clamp(5.2rem, 14vmin, 7.2rem);
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.2rem;
-    z-index: 10;
-    background:
-      radial-gradient(circle at 35% 30%,
-        color-mix(in srgb, var(--badge-face) 70%, #fff 30%) 0%,
-        var(--badge-face) 45%,
-        color-mix(in srgb, var(--badge) 85%, #000 15%) 100%);
-    border: 1.5px solid var(--badge-edge);
-    color: var(--on);
-    text-shadow: 0 1px 0 color-mix(in srgb, #000 40%, transparent);
-    box-shadow:
-      0 10px 22px rgba(0, 0, 0, 0.35),
-      0 2px 0 color-mix(in srgb, var(--on) 25%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      inset 0 -8px 16px rgba(0, 0, 0, 0.35),
-      inset 0 0 0 5px color-mix(in srgb, var(--face) 55%, transparent);
-  }
-  .specimen-badge .name {
-    font-size: clamp(0.72rem, 1.6vmin, 0.95rem);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-align: center;
-    line-height: 1.15;
-    max-width: 90%;
-  }
-
-  /* Sample raised plaque */
-  .specimen-plaque {
-    position: absolute;
-    left: 50%;
-    top: 22%;
-    transform: translateX(-50%);
-    z-index: 5;
-    padding: 0.32rem 0.7rem;
-    border-radius: 0.18rem;
-    font-size: clamp(0.7rem, 1.5vmin, 0.9rem);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--on);
-    background:
-      linear-gradient(165deg,
-        color-mix(in srgb, var(--badge-face) 80%, #fff 20%) 0%,
-        var(--badge-face) 48%,
-        color-mix(in srgb, var(--badge) 90%, #000 10%) 100%);
-    border: 1px solid var(--badge-edge);
-    text-shadow: 0 1px 0 color-mix(in srgb, #000 35%, transparent);
-    box-shadow:
-      0 4px 10px rgba(0, 0, 0, 0.32),
-      0 1px 0 color-mix(in srgb, var(--on) 30%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.28);
-  }
-  .dial.construction-stacked .specimen-plaque { display: none; }
-
-
   /* ===== Side panel ===== */
   .panel {
-    border-left: 1px solid color-mix(in srgb, var(--on) 14%, transparent);
-    background: color-mix(in srgb, var(--bg-edge) 88%, transparent);
-    backdrop-filter: blur(10px);
-    padding: 0.85rem 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-height: 0;
+    min-width: 0;
+    max-height: none;
     overflow-x: hidden;
     overflow-y: auto;
+    padding: 0.85rem 0.9rem 1rem;
+    border-left: 1px solid var(--ui-line);
+    background: color-mix(in srgb, #0a0c10 90%, transparent);
+    backdrop-filter: blur(10px);
+    color: var(--ui-muted);
+  }
+  body:not(.lab-open) .panel {
+    display: none;
+  }
+  .panel > section,
+  .panel > details.panel-fold {
+    flex: 0 0 auto;
+  }
+  /* Type + finish folds share remaining column height; one scroll region. */
+  .panel-lists {
+    flex: 1 1 auto;
     min-height: 0;
-    max-height: none;
+    overflow-x: hidden;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
   }
   .panel h2 {
-    font-family: "Cormorant Garamond", "Times New Roman", serif;
+    font-family: var(--ui-font);
     font-size: 0.95rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--on);
+    color: var(--ui-ink);
     margin-bottom: 0.4rem;
   }
   .panel section {
-    border-top: 1px solid color-mix(in srgb, var(--on) 10%, transparent);
+    border-top: 1px solid var(--ui-line);
     padding-top: 0.65rem;
   }
   .panel section:first-child { border-top: 0; padding-top: 0; }
+  .panel details.panel-fold {
+    border-top: 1px solid var(--ui-line);
+    padding-top: 0.55rem;
+  }
+  .panel details.panel-fold:first-child { border-top: 0; padding-top: 0; }
+  .panel details.panel-fold > summary {
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--ui-font);
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ui-ink);
+    margin-bottom: 0.35rem;
+    user-select: none;
+  }
+  .panel details.panel-fold > summary::-webkit-details-marker { display: none; }
+  .panel details.panel-fold > summary::after {
+    content: " ▾";
+    font-family: var(--ui-font);
+    font-size: 0.7rem;
+    color: var(--ui-faint);
+    letter-spacing: 0;
+  }
+  .panel details.panel-fold:not([open]) > summary::after { content: " ▸"; }
+  .panel details.panel-fold .fold-body { margin-top: 0.35rem; }
+  .panel .station-row { gap: 0.28rem; }
+  .panel .station-row button {
+    min-width: 0;
+    padding: 0.38rem 0.4rem;
+    font-size: 0.62rem;
+    min-height: 32px;
+  }
 
   .finish-list, .construction-list {
     display: flex;
@@ -541,11 +949,11 @@
     appearance: none;
     cursor: pointer;
     text-align: left;
-    border: 1px solid color-mix(in srgb, var(--on) 18%, transparent);
+    border: 1px solid var(--ui-line);
     border-radius: 4px;
-    background: color-mix(in srgb, var(--badge) 70%, transparent);
-    color: color-mix(in srgb, var(--on) 70%, var(--dim));
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+    font-family: var(--ui-font);
     font-size: 0.68rem;
     letter-spacing: 0.06em;
     padding: 0.38rem 0.5rem;
@@ -554,21 +962,18 @@
   }
   .finish-list button.active,
   .construction-list button.active {
-    color: var(--on);
-    border-color: color-mix(in srgb, var(--on) 50%, transparent);
-    background:
-      linear-gradient(165deg,
-        color-mix(in srgb, var(--badge-face) 75%, #fff 12%) 0%,
-        var(--badge) 100%);
+    color: var(--ui-ink);
+    border-color: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-line));
+    background: var(--ui-fill-strong);
     box-shadow:
       0 2px 6px rgba(0, 0, 0, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
   .finish-list button:hover,
-  .construction-list button:hover { color: var(--on); }
+  .construction-list button:hover { color: var(--ui-ink); border-color: color-mix(in srgb, var(--ui-accent) 40%, var(--ui-line)); }
   .finish-list button:focus-visible,
   .construction-list button:focus-visible {
-    outline: 2px solid var(--on);
+    outline: 2px solid var(--ui-accent);
     outline-offset: 2px;
   }
   .finish-list button .swatch {
@@ -584,54 +989,236 @@
   }
 
   .recipe {
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-family: var(--ui-font);
     font-size: 0.62rem;
     line-height: 1.55;
-    color: color-mix(in srgb, var(--on) 58%, var(--dim));
+    color: var(--ui-muted);
     font-weight: 500;
   }
   .recipe strong {
-    color: var(--on);
+    color: var(--ui-ink);
     font-weight: 600;
   }
 
   .tokens {
-    font-family: "Source Sans 3", ui-sans-serif, sans-serif;
+    font-family: var(--ui-font);
     font-size: 0.58rem;
     line-height: 1.5;
-    color: color-mix(in srgb, var(--on) 65%, var(--dim));
+    color: var(--ui-muted);
     white-space: pre-wrap;
     word-break: break-all;
-    background: color-mix(in srgb, #000 28%, transparent);
-    border: 1px solid color-mix(in srgb, var(--on) 12%, transparent);
+    background: color-mix(in srgb, #000 42%, transparent);
+    border: 1px solid var(--ui-line);
     border-radius: 4px;
     padding: 0.55rem 0.6rem;
     max-height: 14rem;
     overflow-y: auto;
   }
 
-  /* ===== Finish strip ===== */
-  .strip {
+  /* ===== Axis strips (Bezel / Material / Dress) + Watches ===== */
+  .strip-axis,
+  .strip-cases {
     grid-column: 1 / -1;
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0.65rem 0.85rem 0.9rem;
-    border-top: 1px solid color-mix(in srgb, var(--on) 12%, transparent);
-    background: color-mix(in srgb, var(--bg-edge) 80%, transparent);
+    min-height: var(--axis-strip-h);
+    padding: 0.35rem 0.85rem;
+    border-top: 1px solid color-mix(in srgb, var(--ui-line) 55%, transparent);
+    background: color-mix(in srgb, #0a0c10 78%, transparent);
     scrollbar-width: thin;
-    min-height: calc(clamp(2.4rem, 5.5vw, 3.2rem) + 1.55rem);
+  }
+  .strip-axis .strip-group-label,
+  .strip-cases .strip-group-label {
+    flex: 0 0 auto;
+    font-family: var(--ui-font);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ui-faint);
+    white-space: nowrap;
+    padding-right: 0.25rem;
+    user-select: none;
+    pointer-events: none;
+  }
+  .mini.mini-rim .m-face { inset: 28%; opacity: 0.35; }
+  .mini.mini-material .m-bezel { inset: 10%; opacity: 0.45; }
+  .mini.mini-material .m-face { inset: 18%; }
+  .mini.mini-dress {
+    border-radius: 1px;
+    width: auto;
+    min-width: clamp(2.6rem, 6vw, 3.6rem);
+    height: clamp(2.2rem, 5vw, 2.9rem);
+    min-height: clamp(2.2rem, 5vw, 2.9rem);
+    aspect-ratio: auto;
+    padding: 0 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ui-font);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+    background: var(--ui-fill);
+  }
+  .mini.mini-dress.active {
+    color: var(--ui-ink);
+  }
+  .mini.mini-dress .m-bezel,
+  .mini.mini-dress .m-face { display: none; }
+  /* Emphasize the bezel ring vs face */
+  .mini.mini-case .m-face {
+    inset: 24%;
+  }
+  .mini.mini-case[data-case="conic"] .m-face { inset: 26%; }
+  .mini.mini-case[data-case="gutters"] .m-face { inset: 28%; }
+  .mini.mini-case[data-case="gutters"] .m-bezel::after {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+  }
+  .mini.mini-case[data-case="slim-wire"] .m-bezel { inset: 10%; }
+  .mini.mini-case[data-case="slim-wire"] .m-face { inset: 16%; }
+  .mini.mini-case[data-case="nordic-rim"] .m-bezel {
+    box-shadow:
+      0 0 0 1px rgba(178, 178, 178, 0.9),
+      0 0 0 3px rgba(234, 234, 234, 0.95),
+      0 0 0 4px rgba(192, 192, 192, 0.85);
+  }
+  .mini.mini-case[data-case="nordic-rim"] .m-face { inset: 22%; }
+  .mini.mini-case[data-case="neumorph"] .m-bezel {
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.25), -2px -2px 5px rgba(255,255,255,0.5);
+  }
+  .mini.mini-case[data-case="neumorph"] .m-face { inset: 22%; }
+  .mini.mini-case[data-case="sculpted"] .m-bezel {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bezel-mid, #a36f27) 80%, #000);
+  }
+  .mini.mini-case[data-case="sculpted"] .m-face { inset: 26%; }
+  .mini.mini-case[data-case="glass-lip"] .m-face { inset: 22%; }
+  .mini.mini-case[data-case="glass-lip"] .m-bezel {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+  }
+  .mini.mini-case[data-case="fluted"] .m-bezel::before,
+  .mini.mini-case[data-case="coin-edge"] .m-bezel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .mini.mini-case[data-case="fluted"] .m-bezel::before {
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.16) 0deg 2deg,
+      transparent 2deg 6deg
+    );
+  }
+  .mini.mini-case[data-case="coin-edge"] .m-bezel::before {
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(0, 0, 0, 0.38) 0deg 4deg,
+      transparent 4deg 10deg
+    );
+  }
+  .mini.mini-case[data-case="stacked-rim"] .m-face { inset: 30%; }
+  .mini.mini-case[data-case="sector-rim"] {
+    clip-path: polygon(
+      50% 2%, 70% 8%, 88% 22%, 96% 42%, 96% 58%, 88% 78%, 70% 92%, 50% 98%,
+      30% 92%, 12% 78%, 4% 58%, 4% 42%, 12% 22%, 30% 8%
+    );
+  }
+  .mini.mini-case[data-case="sector-rim"] .m-bezel,
+  .mini.mini-case[data-case="sector-rim"] .m-face {
+    border-radius: 0;
+  }
+  .mini.mini-case[data-case="watch-squircle"],
+  .mini.mini-case[data-case="watch-squircle"] .m-bezel,
+  .mini.mini-case[data-case="watch-squircle"] .m-face {
+    border-radius: 22%;
+  }
+  .mini.mini-case[data-case="watch-squircle"] .m-face { inset: 14%; }
+  .mini.mini-case[data-case="watch-pixel"],
+  .mini.mini-case[data-case="watch-pixel"] .m-bezel,
+  .mini.mini-case[data-case="watch-pixel"] .m-face,
+  .mini.mini-case[data-case="watch-samsung"],
+  .mini.mini-case[data-case="watch-samsung"] .m-bezel,
+  .mini.mini-case[data-case="watch-samsung"] .m-face {
+    border-radius: 50%;
+  }
+  .mini.mini-case[data-case="watch-pixel"] .m-face,
+  .mini.mini-case[data-case="watch-samsung"] .m-face { inset: 18%; }
+  .mini.mini-case[data-case="watch-samsung"] .m-bezel {
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.28);
+  }
+  .mini.mini-case[data-case="watch-pebble"],
+  .mini.mini-case[data-case="watch-pebble"] .m-bezel,
+  .mini.mini-case[data-case="watch-pebble"] .m-face {
+    border-radius: 12%;
+  }
+  .mini.mini-case[data-case="watch-pebble"] {
+    aspect-ratio: 5 / 4;
+  }
+  .mini.mini-case[data-case="watch-pebble"] .m-face { inset: 14%; }
+
+  /* ===== Finish / watch strip ===== */
+  .strip {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.55rem 0.85rem 0.75rem;
+    border-top: 0;
+    background: color-mix(in srgb, #0a0c10 86%, transparent);
+    scrollbar-width: thin;
+    min-height: var(--strip-h);
+  }
+  .strip-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+    padding-left: 0.55rem;
+    margin-left: 0.1rem;
+    border-left: 1px solid var(--ui-line);
+  }
+  .strip-group:first-child {
+    border-left: none;
+    padding-left: 0;
+    margin-left: 0;
+  }
+  .strip-group-label {
+    flex: 0 0 auto;
+    font-family: var(--ui-font);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ui-faint);
+    white-space: nowrap;
+    padding: 0 0.1rem 0 0;
+    user-select: none;
+    pointer-events: none;
   }
   .mini {
     appearance: none;
     cursor: pointer;
     flex: 0 0 auto;
     flex-shrink: 0;
-    border: 1px solid color-mix(in srgb, var(--on) 20%, transparent);
+    border: 1px solid var(--ui-line);
     border-radius: 50%;
     width: clamp(2.4rem, 5.5vw, 3.2rem);
     height: clamp(2.4rem, 5.5vw, 3.2rem);
@@ -645,18 +1232,19 @@
     transition: border-color 200ms ease, transform 200ms ease;
   }
   .mini.active {
-    border-color: var(--on);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--on) 35%, transparent);
+    border-color: var(--ui-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-accent) 40%, transparent);
   }
   .mini:hover { transform: translateY(-2px); }
   .mini:focus-visible {
-    outline: 2px solid var(--on);
+    outline: 2px solid var(--ui-accent);
     outline-offset: 3px;
   }
   .mini .m-bezel {
     position: absolute;
     inset: 6%;
     border-radius: 50%;
+    overflow: hidden;
   }
   .mini .m-face {
     position: absolute;
@@ -664,7 +1252,7 @@
     border-radius: 50%;
   }
 
-  /* ===== Assembly stations (Case · Plate · Dress) ===== */
+  /* ===== Assembly stations (Case · Plate · Dress · Background) ===== */
   .station-row {
     display: flex;
     gap: 0.4rem;
@@ -675,11 +1263,11 @@
     cursor: pointer;
     flex: 1 1 auto;
     min-width: 4.5rem;
-    border: 1px solid color-mix(in srgb, var(--on) 22%, transparent);
+    border: 1px solid var(--ui-line);
     border-radius: 4px;
-    background: color-mix(in srgb, var(--badge) 75%, transparent);
-    color: color-mix(in srgb, var(--on) 72%, var(--dim));
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+    font-family: var(--ui-font);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -688,21 +1276,21 @@
     min-height: 38px;
   }
   .station-row button.active {
-    color: var(--bg-edge);
-    background: var(--on);
-    border-color: var(--on);
+    color: var(--ui-on-accent);
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
     font-weight: 700;
   }
   .station-row button:focus-visible {
-    outline: 2px solid var(--on);
+    outline: 2px solid var(--ui-accent);
     outline-offset: 2px;
   }
   .station-note {
     margin-top: 0.35rem;
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-family: var(--ui-font);
     font-size: 0.58rem;
     line-height: 1.45;
-    color: color-mix(in srgb, var(--on) 48%, var(--dim));
+    color: var(--ui-faint);
   }
   .type-list {
     display: flex;
@@ -713,27 +1301,27 @@
     appearance: none;
     cursor: pointer;
     text-align: left;
-    border: 1px solid color-mix(in srgb, var(--on) 18%, transparent);
+    border: 1px solid var(--ui-line);
     border-radius: 3px;
-    background: color-mix(in srgb, var(--badge) 70%, transparent);
-    color: color-mix(in srgb, var(--on) 70%, var(--dim));
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+    font-family: var(--ui-font);
     font-size: 0.68rem;
     letter-spacing: 0.06em;
     padding: 0.38rem 0.5rem;
     min-height: 36px;
   }
   .type-list button.active {
-    color: var(--on);
-    border-color: color-mix(in srgb, var(--on) 50%, transparent);
-    background: linear-gradient(165deg, color-mix(in srgb, var(--badge-face) 75%, #fff 12%) 0%, var(--badge) 100%);
+    color: var(--ui-ink);
+    border-color: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-line));
+    background: var(--ui-fill-strong);
   }
   .type-list button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
   .type-list button:focus-visible {
-    outline: 2px solid var(--on);
+    outline: 2px solid var(--ui-accent);
     outline-offset: 2px;
   }
 
@@ -748,6 +1336,13 @@
     border-radius: 50%;
     overflow: hidden;
   }
+  /* Exterior case chrome (rings, lugs, soft shadows, crown) must paint outside the disc */
+  .dial.case-skagen-rim .layer-case,
+  .dial.case-nordic-rim .layer-case,
+  .dial.case-sculpted .layer-case,
+  .dial.case-neumorph .layer-case {
+    overflow: visible;
+  }
   .layer-plate { z-index: 4; }
   .layer-dress { z-index: 12; }
   .dial[data-armed="case"] .layer-plate,
@@ -756,6 +1351,9 @@
   .dial[data-armed="plate"] .layer-dress { opacity: 0.3; }
   .dial[data-armed="dress"] .layer-case { opacity: 0.72; }
   .dial[data-armed="dress"] .layer-plate { opacity: 0.5; }
+  .dial[data-armed="background"] .layer-case,
+  .dial[data-armed="background"] .layer-plate,
+  .dial[data-armed="background"] .layer-dress { opacity: 0.48; }
 
   /* Case types — harvested from dial / dial-gutters / dial-plaques / dial-stacked / skagen / watch */
   .watch-hardware { display: none; }
@@ -895,9 +1493,9 @@
     border-radius: 50%;
     clip-path: none;
     box-shadow:
-      0 0 1px 3px var(--sk-ring, var(--bezel-lo)),
-      0 0 0 5px var(--sk-ring-mid, var(--bezel-hi)),
-      0 0 1px 8px var(--sk-ring-outer, var(--bezel-mid)),
+      0 0 1px max(2px, calc(var(--dial-size) * 0.01)) var(--sk-ring, var(--bezel-lo)),
+      0 0 0 max(4px, calc(var(--dial-size) * 0.016)) var(--sk-ring-mid, var(--bezel-hi)),
+      0 0 1px max(6px, calc(var(--dial-size) * 0.026)) var(--sk-ring-outer, var(--bezel-mid)),
       var(--sk-face-shadow, 0 0 #0000);
   }
   .dial.case-skagen-rim .dial-bezel::before { display: none; }
@@ -906,6 +1504,96 @@
     border-radius: 50%;
     clip-path: none;
   }
+
+  /* Nordic Reflection — silver multi-ring stack on a sparse dark dial */
+  .dial.case-nordic-rim .dial-bezel {
+    inset: 0;
+    background: var(--face-mid, #383838);
+    border-radius: 50%;
+    clip-path: none;
+    box-shadow:
+      0 0 1px max(3px, calc(var(--dial-size) * 0.013)) var(--sk-ring, #b2b2b2),
+      0 0 0 max(7px, calc(var(--dial-size) * 0.029)) var(--sk-ring-mid, #eaeaea),
+      0 0 1px max(11px, calc(var(--dial-size) * 0.045)) var(--sk-ring-outer, #c0c0c0);
+  }
+  .dial.case-nordic-rim .dial-bezel::before { display: none; }
+  .dial.case-nordic-rim .dial-bezel::after {
+    inset: 0;
+    border-radius: 50%;
+    clip-path: none;
+    box-shadow: none;
+    background: var(--face, #383838);
+  }
+  .dial.case-nordic-rim .dial-grain,
+  .dial.case-nordic-rim .dial-groove,
+  .dial.case-nordic-rim .dial-bays { opacity: 0.15; }
+
+  /* Sculpted Watch — gold case with lug ears (harvested from sculpted SVG) */
+  .dial.case-sculpted .layer-case::before,
+  .dial.case-sculpted .layer-case::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 58%;
+    height: 14%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 40% 80% at 22% 50%, var(--bezel-mid) 0 55%, transparent 56%),
+      radial-gradient(ellipse 40% 80% at 78% 50%, var(--bezel-mid) 0 55%, transparent 56%);
+    filter: drop-shadow(0 2px 2px rgba(99, 66, 38, 0.35));
+  }
+  .dial.case-sculpted .layer-case::before { top: -6%; }
+  .dial.case-sculpted .layer-case::after { bottom: -6%; transform: translateX(-50%) scaleY(-1); }
+  .dial.case-sculpted .dial-bezel {
+    inset: 6%;
+    background:
+      radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--bezel-hi) 70%, #fff), var(--bezel-mid) 55%, var(--bezel-lo));
+    border-radius: 50%;
+    clip-path: none;
+    box-shadow:
+      0 0 0 10px var(--bezel-mid),
+      inset 0 0 0 3px var(--bezel-lo),
+      0 18px 28px rgba(99, 66, 38, 0.35);
+  }
+  .dial.case-sculpted .dial-bezel::before { display: none; }
+  .dial.case-sculpted .dial-bezel::after {
+    inset: 8%;
+    border-radius: 50%;
+    clip-path: none;
+    background: var(--face, #f0cc92);
+    box-shadow: inset 0 0 0 2px var(--bezel-lo);
+  }
+
+  /* Neumorph — soft dual-shadow raised shell + inset dial (minimalist/) */
+  .dial.case-neumorph {
+    filter: none;
+  }
+  .dial.case-neumorph .dial-shadow { opacity: 0; }
+  .dial.case-neumorph .dial-bezel {
+    inset: 0;
+    border-radius: 50%;
+    clip-path: none;
+    background: var(--face, #e0e0e0);
+    box-shadow:
+      10px 10px 28px color-mix(in srgb, var(--bezel-lo) 55%, #000),
+      -10px -10px 28px color-mix(in srgb, var(--bezel-hi) 80%, #fff);
+  }
+  .dial.case-neumorph .dial-bezel::before { display: none; }
+  .dial.case-neumorph .dial-bezel::after {
+    inset: 9%;
+    border-radius: 50%;
+    clip-path: none;
+    background: var(--face, #e0e0e0);
+    box-shadow:
+      inset 7px 7px 16px color-mix(in srgb, var(--bezel-lo) 55%, #000),
+      inset -7px -7px 16px color-mix(in srgb, var(--bezel-hi) 80%, #fff);
+  }
+  .dial.case-neumorph .dial-grain,
+  .dial.case-neumorph .dial-groove,
+  .dial.case-neumorph .dial-bays { opacity: 0.08; }
+
 
 
   /* Slim wire — Braun / minimalist thin metal ring, wide face */
@@ -935,20 +1623,22 @@
       inset 0 -4px 10px var(--rim-light);
   }
 
-  /* Glass lip — crystal rim with frost sheen (glass/) */
+  /* Glass lip — frosted glassmorphic rim + translucent face (glass/) */
   .dial.case-glass-lip .dial-bezel {
     inset: 2%;
     background:
-      linear-gradient(135deg, color-mix(in srgb, var(--bezel-hi) 55%, #fff) 0%, transparent 42%),
+      linear-gradient(135deg, rgba(255,255,255,0.28), transparent 45%),
       radial-gradient(circle at 50% 50%,
-        color-mix(in srgb, var(--bezel-mid) 35%, transparent) 58%,
-        color-mix(in srgb, var(--bezel-lo) 55%, #fff) 72%,
-        color-mix(in srgb, var(--bezel-hi) 40%, transparent) 88%);
+        color-mix(in srgb, var(--face-hi) 40%, transparent) 55%,
+        color-mix(in srgb, var(--bezel-mid) 35%, transparent) 72%,
+        color-mix(in srgb, var(--bezel-lo) 50%, transparent) 88%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
     box-shadow:
-      0 20px 40px rgba(0,0,0,0.28),
+      0 24px 48px rgba(0,0,0,0.35),
       inset 0 1px 1px rgba(255,255,255,0.4),
-      inset 0 -14px 28px rgba(0,0,0,0.16),
-      inset 0 0 0 1.5px color-mix(in srgb, #fff 28%, transparent);
+      inset 0 -16px 32px rgba(0,0,0,0.16),
+      inset 0 0 0 1.5px rgba(255,255,255,0.22);
   }
   .dial.case-glass-lip .dial-bezel::before {
     content: "";
@@ -956,29 +1646,40 @@
     inset: 3%;
     border-radius: 50%;
     pointer-events: none;
-    background: linear-gradient(150deg, rgba(255,255,255,0.28), transparent 46%);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 18%, transparent);
+    background: linear-gradient(135deg, rgba(255,255,255,0.32), transparent 46%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
   }
   .dial.case-glass-lip .dial-bezel::after {
     inset: 7%;
+    background: color-mix(in srgb, var(--face) 70%, transparent);
     box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, var(--on) 12%, transparent),
+      inset 0 0 0 1px rgba(255,255,255,0.14),
       inset 0 8px 18px var(--groove),
       inset 0 -5px 12px var(--rim-light);
   }
+  .dial.case-glass-lip .dial-grain,
+  .dial.case-glass-lip .dial-groove { opacity: 0.2; }
 
-  /* Fluted — classic reeded dress bezel */
+  /* Fluted — fine reeded / turned metal (not zebra stripes) */
   .dial.case-fluted .dial-bezel {
     inset: 1.5%;
     background:
+      radial-gradient(
+        circle at 32% 26%,
+        color-mix(in srgb, var(--bezel-hi) 42%, transparent) 0%,
+        transparent 52%
+      ),
       repeating-conic-gradient(
         from 0deg,
-        color-mix(in srgb, var(--bezel-hi) 70%, #fff) 0deg 2.2deg,
-        color-mix(in srgb, var(--bezel-lo) 85%, #000) 2.2deg 4.4deg
+        color-mix(in srgb, var(--bezel-hi) 85%, #fff) 0deg 0.55deg,
+        color-mix(in srgb, var(--bezel-mid) 88%, var(--bezel-hi)) 0.55deg 1.15deg,
+        color-mix(in srgb, var(--bezel-lo) 80%, #000) 1.15deg 1.7deg,
+        color-mix(in srgb, var(--bezel-mid) 90%, var(--bezel-lo)) 1.7deg 2.2deg
       );
     box-shadow:
-      inset 0 2px 0 rgba(255,255,255,0.18),
-      inset 0 -3px 8px rgba(0,0,0,0.55),
+      inset 0 2px 0 color-mix(in srgb, var(--bezel-hi) 38%, transparent),
+      inset 0 -3px 10px color-mix(in srgb, #000 48%, transparent),
+      inset 0 0 22px color-mix(in srgb, #000 22%, transparent),
       inset 0 0 0 1px color-mix(in srgb, var(--bezel-lo) 55%, transparent);
   }
   .dial.case-fluted .dial-bezel::before {
@@ -998,6 +1699,7 @@
       );
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--bezel-hi) 40%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent),
       0 0 0 1px color-mix(in srgb, #000 50%, transparent);
   }
   .dial.case-fluted .dial-bezel::after {
@@ -1008,18 +1710,26 @@
       inset 0 -6px 14px var(--rim-light);
   }
 
-  /* Coin edge — milled tool-watch teeth */
+  /* Coin edge — fewer, deeper milled metal teeth */
   .dial.case-coin-edge .dial-bezel {
     inset: 0.6%;
     background:
+      radial-gradient(
+        circle at 30% 28%,
+        color-mix(in srgb, var(--bezel-hi) 36%, transparent) 0%,
+        transparent 48%
+      ),
       repeating-conic-gradient(
-        from 0.5deg,
-        color-mix(in srgb, var(--bezel-mid) 60%, #fff) 0deg 3.5deg,
-        color-mix(in srgb, var(--bezel-lo) 90%, #000) 3.5deg 7deg
+        from 0.4deg,
+        color-mix(in srgb, var(--bezel-hi) 85%, #fff) 0deg 1.6deg,
+        color-mix(in srgb, var(--bezel-mid) 75%, var(--bezel-hi)) 1.6deg 3.2deg,
+        color-mix(in srgb, var(--bezel-lo) 80%, #000) 3.2deg 5.8deg,
+        color-mix(in srgb, var(--bezel-mid) 82%, #000) 5.8deg 7.5deg
       );
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.14),
-      inset 0 -4px 10px rgba(0,0,0,0.6),
+      inset 0 1px 0 color-mix(in srgb, var(--bezel-hi) 32%, transparent),
+      inset 0 -4px 12px color-mix(in srgb, #000 55%, transparent),
+      inset 0 0 28px color-mix(in srgb, #000 28%, transparent),
       0 0 0 1px color-mix(in srgb, #000 55%, transparent);
   }
   .dial.case-coin-edge .dial-bezel::before {
@@ -1040,7 +1750,8 @@
       );
     box-shadow:
       inset 0 0 0 2px color-mix(in srgb, #000 65%, transparent),
-      inset 0 0 0 3px color-mix(in srgb, var(--bezel-hi) 35%, transparent);
+      inset 0 0 0 3px color-mix(in srgb, var(--bezel-hi) 35%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
   }
   .dial.case-coin-edge .dial-bezel::after {
     inset: 10%;
@@ -1182,22 +1893,405 @@
     pointer-events: none;
     z-index: 12;
   }
-  .dress-ticks, .dress-hands, .dress-brand, .dress-reflect { display: none; }
-  .dial.dress-ticks .dress-ticks,
-  .dial.dress-hands .dress-ticks,
-  .dial.dress-skagen .dress-ticks { display: block; }
-  .dial.dress-hands .dress-hands,
-  .dial.dress-skagen .dress-hands { display: block; }
-  .dial.dress-skagen .dress-brand { display: block; }
-  body.theme-frost .dial.dress-skagen .dress-reflect { display: block; }
+  /* Scope to .layer-dress — type ids ticks/hands/date also land on .dial and
+     must not match these hide rules or the whole specimen disappears. */
+  .layer-dress .dress-ticks,
+  .layer-dress .dress-hands,
+  .layer-dress .dress-brand,
+  .layer-dress .dress-reflect,
+  .layer-dress .dress-indices,
+  .layer-dress .dress-date { display: none; }
+  .dial.dress-ticks .layer-dress .dress-ticks,
+  .dial.dress-hands .layer-dress .dress-ticks,
+  .dial.dress-skagen .layer-dress .dress-ticks,
+  .dial.dress-batons .layer-dress .dress-ticks,
+  .dial.dress-railway .layer-dress .dress-ticks,
+  .dial.dress-station .layer-dress .dress-ticks,
+  .dial.dress-glass .layer-dress .dress-ticks,
+  .dial.dress-braun .layer-dress .dress-ticks,
+  .dial.dress-rim-sweep .layer-dress .dress-ticks,
+  .dial.dress-lume .layer-dress .dress-ticks,
+  .dial.dress-dauphine .layer-dress .dress-ticks,
+  .dial.dress-date .layer-dress .dress-ticks,
+  .dial.dress-nordic .layer-dress .dress-ticks,
+  .dial.dress-chapter .layer-dress .dress-ticks { display: block; }
+  /* Every non-none dress shows hands so curated watches stay legible. */
+  .dial.dress-ticks .layer-dress .dress-hands,
+  .dial.dress-hands .layer-dress .dress-hands,
+  .dial.dress-skagen .layer-dress .dress-hands,
+  .dial.dress-nordic .layer-dress .dress-hands,
+  .dial.dress-batons .layer-dress .dress-hands,
+  .dial.dress-railway .layer-dress .dress-hands,
+  .dial.dress-station .layer-dress .dress-hands,
+  .dial.dress-glass .layer-dress .dress-hands,
+  .dial.dress-braun .layer-dress .dress-hands,
+  .dial.dress-rim-sweep .layer-dress .dress-hands,
+  .dial.dress-lume .layer-dress .dress-hands,
+  .dial.dress-chapter .layer-dress .dress-hands,
+  .dial.dress-dauphine .layer-dress .dress-hands,
+  .dial.dress-date .layer-dress .dress-hands { display: block; }
+  .dial.dress-skagen .layer-dress .dress-brand,
+  .dial.dress-nordic .layer-dress .dress-brand,
+  .dial.dress-date .layer-dress .dress-brand,
+  .dial.dress-ticks .layer-dress .dress-brand,
+  .dial.dress-hands .layer-dress .dress-brand,
+  .dial.dress-batons .layer-dress .dress-brand,
+  .dial.dress-railway .layer-dress .dress-brand,
+  .dial.dress-station .layer-dress .dress-brand,
+  .dial.dress-glass .layer-dress .dress-brand,
+  .dial.dress-braun .layer-dress .dress-brand,
+  .dial.dress-rim-sweep .layer-dress .dress-brand,
+  .dial.dress-lume .layer-dress .dress-brand,
+  .dial.dress-chapter .layer-dress .dress-brand,
+  .dial.dress-dauphine .layer-dress .dress-brand { display: block; }
+  .dial.dress-chapter .layer-dress .dress-indices,
+  .dial.dress-braun .layer-dress .dress-indices,
+  .dial.dress-glass .layer-dress .dress-indices,
+  .dial.dress-rim-sweep .layer-dress .dress-indices { display: block; }
+  .dial.dress-date .layer-dress .dress-date { display: block; }
+  body.theme-frost .dial.dress-skagen .layer-dress .dress-reflect { display: block; }
 
-  /* Skagen geometry: inset:0 + margin:auto centers the mark; rotate then lift in dial units */
-  .dress-ticks {
+  /* Batons — short rectangular indices only */
+  .dial.dress-batons .dress-tick {
+    width: 3.6px;
+    height: calc(var(--dial-size) * 0.052);
+    border-radius: 0.5px;
+  }
+  .dial.dress-batons .dress-tick.cardinal {
+    width: 5px;
+    height: calc(var(--dial-size) * 0.07);
+  }
+
+  /* Railway — finer minute track marks (built as 60 ticks) */
+  .dial.dress-railway .dress-tick,
+  .dial.dress-station .dress-tick {
+    width: 1px;
+    height: calc(var(--dial-size) * 0.035);
+    opacity: 0.7;
+  }
+  .dial.dress-railway .dress-tick.cardinal,
+  .dial.dress-station .dress-tick.cardinal {
+    width: 1.6px;
+    height: calc(var(--dial-size) * 0.07);
+    opacity: 0.95;
+  }
+  .dial.dress-railway .dress-tick.major,
+  .dial.dress-station .dress-tick.major {
+    width: 1.25px;
+    height: calc(var(--dial-size) * 0.05);
+    opacity: 0.85;
+  }
+
+  /* Nordic Reflection — sparse white hour ticks */
+  .dial.dress-nordic .dress-tick {
+    width: 1px;
+    height: calc(var(--dial-size) * 0.09);
+  }
+  .dial.dress-nordic .dress-tick.cardinal {
+    width: 1.25px;
+    height: calc(var(--dial-size) * 0.1);
+  }
+  .dial.dress-nordic .dress-brand {
+    top: 28%;
+    letter-spacing: 0.2em;
+    font-family: Verdana, Helvetica, system-ui, sans-serif;
+  }
+
+  /* Station Master — thick black H/M, red lollipop seconds */
+  .dial.dress-station {
+    --hand: #1a1a1a;
+    --hand-second: #c8281e;
+    --tick: #1a1a1a;
+    --brand: rgba(26, 26, 26, 0.72);
+  }
+  .dial.dress-station .dress-hand.hour {
+    width: 11px;
+    height: calc(var(--dial-size) * 0.26);
+    border-radius: 0;
+    transform: rotate(120deg) translate3d(0, calc(var(--dial-size) * -0.1), 0);
+  }
+  .dial.dress-station .dress-hand.minute {
+    width: 8px;
+    height: calc(var(--dial-size) * 0.36);
+    border-radius: 0;
+    transform: rotate(30deg) translate3d(0, calc(var(--dial-size) * -0.14), 0);
+  }
+  .dial.dress-station .dress-hand.second {
+    width: 3.5px;
+    height: calc(var(--dial-size) * 0.38);
+    background: #c8281e;
+    border-radius: 0;
+    transform: rotate(210deg) translate3d(0, calc(var(--dial-size) * -0.17), 0);
+  }
+  .dial.dress-station .dress-hand.second::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 11px;
+    height: 11px;
+    margin-left: -5.5px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #c8281e;
+  }
+  .dial.dress-station .dress-hub {
+    width: 12px;
+    height: 12px;
+    background: #1a1a1a;
+    box-shadow: none;
+  }
+  .dial.dress-station .dress-brand { top: 30%; }
+
+
+  /* Glass dress — translucent frosted hands, amber second + counterweight, glow hub */
+  .dial.dress-glass {
+    --hand: rgba(255,255,255,0.5);
+    --hand-second: #ffb24d;
+    --tick: rgba(255,255,255,0.75);
+    --brand: rgba(255,255,255,0.7);
+  }
+  .dial.dress-glass .dress-hand.hour,
+  .dial.dress-glass .dress-hand.minute {
+    background: rgba(255,255,255,0.42);
+    border-radius: 99px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .dial.dress-glass .dress-hand.second {
+    background: #ffb24d;
+    box-shadow: 0 0 12px #ffb24d;
+  }
+  .dial.dress-glass .dress-hand.second::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 100%;
+    height: 28%;
+    transform: translateX(-50%);
+    background: #ffb24d;
+    border-radius: 99px;
+  }
+  .dial.dress-glass .dress-hub {
+    background: #ffb24d;
+    box-shadow: 0 0 14px #ffb24d, 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .dial.dress-glass .dress-numeral {
+    color: rgba(255,255,255,0.9);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+  }
+
+  /* Braun — upright Arabic + minute pips, white pill hands, orange second/hub */
+  .dial.dress-braun {
+    --hand: #f6f6f6;
+    --hand-second: #ff5a1f;
+    --tick: rgba(255,255,255,0.3);
+    --brand: rgba(255,255,255,0.55);
+  }
+  .dial.dress-braun .dress-tick {
+    width: 1px;
+    height: calc(var(--dial-size) * 0.022);
+    opacity: 0.35;
+  }
+  .dial.dress-braun .dress-tick.cardinal,
+  .dial.dress-braun .dress-tick.major { display: none; }
+  .dial.dress-braun .dress-numeral {
+    font-family: Inter, Helvetica, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2.6vmin, 1.35rem);
+    color: #fff;
+  }
+  .dial.dress-braun .dress-hand.hour {
+    width: 10px;
+    height: calc(var(--dial-size) * 0.27);
+    border-radius: 999px;
+    background: #f6f6f6;
+  }
+  .dial.dress-braun .dress-hand.minute {
+    width: 6.5px;
+    height: calc(var(--dial-size) * 0.38);
+    border-radius: 999px;
+    background: #f6f6f6;
+  }
+  .dial.dress-braun .dress-hand.second {
+    width: 3px;
+    height: calc(var(--dial-size) * 0.42);
+    background: #ff5a1f;
+  }
+  .dial.dress-braun .dress-hand.second::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 100%;
+    height: 22%;
+    transform: translateX(-50%);
+    background: #ff5a1f;
+    border-radius: 99px;
+  }
+  .dial.dress-braun .dress-hub {
+    width: 14px;
+    height: 14px;
+    background: #ff5a1f;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .dial.dress-braun .dress-brand { top: 32%; opacity: 0.5; }
+
+  /* Rim-sweep — graduated 60 ticks + Arabic + static rim seconds arc */
+  .dial.dress-rim-sweep .dress-tick {
+    width: 1.25px;
+    height: calc(var(--dial-size) * 0.028);
+    opacity: 0.55;
+  }
+  .dial.dress-rim-sweep .dress-tick.major {
+    width: 1.6px;
+    height: calc(var(--dial-size) * 0.045);
+    opacity: 0.75;
+  }
+  .dial.dress-rim-sweep .dress-tick.cardinal {
+    width: 2px;
+    height: calc(var(--dial-size) * 0.065);
+    opacity: 0.95;
+  }
+  .dial.dress-rim-sweep .layer-case .dial-bezel::before,
+  .dial.dress-rim-sweep .rim-sweep-arc {
+    /* arc painted on dress layer */
+  }
+  .layer-dress .rim-sweep-arc {
+    display: none;
+    position: absolute;
+    inset: 2%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+    background: conic-gradient(
+      from 0deg,
+      var(--route-shine, #ff5e5e) 0deg,
+      var(--route-shine, #ff5e5e) 210deg,
+      color-mix(in srgb, var(--on) 8%, transparent) 210deg,
+      color-mix(in srgb, var(--on) 8%, transparent) 360deg
+    );
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - max(5px, var(--dial-size) * 0.017)),
+      #000 calc(100% - max(4px, var(--dial-size) * 0.0145))
+    );
+            mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - max(5px, var(--dial-size) * 0.017)),
+      #000 calc(100% - max(4px, var(--dial-size) * 0.0145))
+    );
+    opacity: 0.9;
+  }
+  .dial.dress-rim-sweep .layer-dress .rim-sweep-arc { display: block; }
+  .dial.dress-rim-sweep .dress-hand.hour,
+  .dial.dress-rim-sweep .dress-hand.minute {
+    border-radius: 999px;
+  }
+  .dial.dress-rim-sweep .dress-brand { top: 34%; }
+
+  /* Lume pips — luminous dots at hours */
+  .dial.dress-lume .dress-tick {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tick, var(--on)) 75%, #fff 25%);
+    box-shadow:
+      0 0 7px color-mix(in srgb, var(--tick, var(--on)) 70%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .dial.dress-lume .dress-tick.cardinal {
+    width: 8px;
+    height: 8px;
+  }
+
+  /* Arabic chapter — printed hour numerals */
+  .dress-indices {
     position: absolute;
     inset: 0;
     border-radius: 50%;
+    z-index: 5;
   }
-  .dress-tick {
+  .dress-numeral {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Verdana, Helvetica, system-ui, sans-serif;
+    font-size: clamp(0.72rem, 2.1vmin, 1.05rem);
+    font-weight: 600;
+    color: var(--tick, var(--on));
+    transform-origin: center center;
+    opacity: 0.92;
+  }
+
+  /* Dauphine hands — faceted leaf blades */
+  .dial.dress-dauphine .dress-hand.hour,
+  .dial.dress-dauphine .dress-hand.minute {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hand, var(--on)) 55%, #000) 0%,
+      var(--hand, var(--on)) 48%,
+      color-mix(in srgb, var(--hand, var(--on)) 70%, #fff) 52%,
+      color-mix(in srgb, var(--hand, var(--on)) 55%, #000) 100%
+    );
+    clip-path: polygon(50% 0%, 100% 100%, 50% 82%, 0% 100%);
+    border-radius: 0;
+  }
+  .dial.dress-dauphine .dress-hand.hour {
+    width: 9px;
+    height: calc(var(--dial-size) * 0.24);
+    transform: rotate(120deg) translate3d(0, calc(var(--dial-size) * -0.1), 0);
+  }
+  .dial.dress-dauphine .dress-hand.minute {
+    width: 7px;
+    height: calc(var(--dial-size) * 0.32);
+    transform: rotate(30deg) translate3d(0, calc(var(--dial-size) * -0.14), 0);
+  }
+  .dial.dress-dauphine .dress-hand.second { opacity: 0.55; }
+
+  /* Brand + date window stub (scoped — .dress-date is also a dial type class) */
+  .layer-dress .dress-date {
+    position: absolute;
+    top: 54%;
+    left: 58%;
+    width: clamp(1.35rem, 4.2vmin, 1.85rem);
+    height: clamp(1rem, 3.2vmin, 1.35rem);
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--on) 35%, transparent);
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--face-hi) 80%, #fff 10%) 0%,
+        var(--face) 100%);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.35),
+      0 0 0 1px color-mix(in srgb, #000 25%, transparent);
+    z-index: 8;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .dial.dress-date .layer-dress .dress-date { display: flex; }
+  .layer-dress .dress-date span {
+    font-family: var(--ui-font);
+    font-size: clamp(0.55rem, 1.5vmin, 0.78rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--on);
+  }
+
+  /* Skagen geometry: inset:0 + margin:auto centers the mark; rotate then lift in dial units */
+  .layer-dress .dress-ticks {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: 4;
+  }
+  .layer-dress .dress-tick {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     width: var(--tick-w, 2px);
@@ -1213,8 +2307,14 @@
     width: var(--tick-cardinal-w, 2.5px);
     height: calc(var(--dial-size) * 0.095);
   }
-  .dress-hands { position: absolute; inset: 0; border-radius: 50%; }
-  .dress-hand {
+  .layer-dress .dress-hands {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: 24;
+    pointer-events: none;
+  }
+  .layer-dress .dress-hand {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     margin: auto;
@@ -1248,7 +2348,7 @@
     border-radius: 50%;
     background: var(--hand, var(--on));
     box-shadow: 0 0 0 2px color-mix(in srgb, #fff 40%, transparent), 0 1px 3px rgba(0,0,0,0.3);
-    z-index: 5;
+    z-index: 26;
   }
   .dress-hub::after {
     content: "";
@@ -1267,12 +2367,53 @@
     top: 27%;
     left: 0; right: 0;
     text-align: center;
-    font-family: Verdana, Helvetica, system-ui, sans-serif;
-    font-size: clamp(8px, 1.6vmin, 11px);
-    letter-spacing: 0.22em;
+    font-family: var(--ui-font);
+    font-size: clamp(7px, 1.45vmin, 10px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--brand, color-mix(in srgb, var(--on) 80%, transparent));
     z-index: 6;
+    pointer-events: none;
+  }
+  /* Face-dependent brand seat — finish name sits where a maison mark would. */
+  .dial.dress-date .dress-brand { top: 24%; }
+  .dial.dress-skagen .dress-brand { top: 26%; }
+  .dial.dress-chapter .dress-brand { top: 33%; letter-spacing: 0.16em; }
+  .dial.dress-railway .dress-brand { top: 29%; }
+  .dial.dress-lume .dress-brand { top: 28%; }
+  .dial.dress-dauphine .dress-brand { top: 27%; }
+  .dial.construction-open-heart .dress-brand { top: 22%; }
+  .dial.construction-stacked .dress-brand { top: 30%; }
+  .dial.case-watch-squircle .dress-brand {
+    top: 22%;
+    letter-spacing: 0.14em;
+    font-size: clamp(7px, 1.3vmin, 9px);
+  }
+  /* Brand typography variants (per curated watch / dress) */
+  .dress-brand.is-display {
+    font-family: "Cormorant Garamond", "Times New Roman", serif;
+    font-size: clamp(12px, 2.6vmin, 18px);
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: none;
+  }
+  .dress-brand.is-bold {
+    font-size: clamp(9px, 2vmin, 13px);
+    font-weight: 700;
+    letter-spacing: 0.28em;
+  }
+  .dress-brand.is-quiet {
+    font-size: clamp(6px, 1.15vmin, 8px);
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    opacity: 0.82;
+  }
+  .dress-brand.is-mark {
+    font-size: clamp(8px, 1.7vmin, 11px);
+    font-weight: 600;
+    letter-spacing: 0.24em;
   }
   .dress-reflect {
     position: absolute;
@@ -1289,18 +2430,39 @@
   }
   body.theme-graphite .dress-reflect { display: none !important; }
 
+  body.theme-glass {
+    --bg: #0a0a18;
+  }
+  body.theme-glass .atmosphere::before {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255,77,157,0.55), transparent 42%),
+      radial-gradient(circle at 82% 78%, rgba(77,208,255,0.5), transparent 45%),
+      radial-gradient(circle at 55% 42%, rgba(157,108,255,0.45), transparent 40%);
+    filter: blur(48px);
+    opacity: 0.85;
+  }
+  body.theme-ocean .dial .dial-plate,
+  body.theme-ocean .dial.case-conic .dial-bezel::after {
+    background: radial-gradient(circle, #1e58aa, #102852 72%, #07152f) !important;
+  }
+
+
   .hint {
     position: fixed;
     right: calc(var(--panel-w) + 0.75rem);
-    /* Sit above the finish strip so shortcuts don't collide with the minis. */
-    bottom: calc(clamp(2.4rem, 5.5vw, 3.2rem) + 1.85rem);
+    /* Sit above dock + customize + finish strip */
+    bottom: calc(var(--foot-h) + var(--dock-h) + 0.45rem);
     z-index: 5;
-    font-family: "Source Sans 3", "IBM Plex Sans", ui-sans-serif, sans-serif;
+    font-family: var(--ui-font);
     font-size: 0.58rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--on) 45%, transparent);
+    color: var(--ui-faint);
     pointer-events: none;
+  }
+  body:not(.lab-open) .stage-dock,
+  body:not(.lab-open) .hint {
+    display: none;
   }
 
   .sr-only {
@@ -1309,25 +2471,42 @@
   }
 
   @media (max-width: 860px) {
-    :root { --panel-w: 100%; }
+    :root { --panel-w: 100%; --dock-h: 4.6rem; }
+    body:not(.lab-open) { --panel-w: 0px; --dock-h: 0px; }
     #app {
       grid-template-columns: 1fr;
-      grid-template-rows: auto minmax(38vh, 46vh) minmax(0, 1fr) auto;
+      grid-template-rows: auto minmax(0, 1fr) auto auto auto auto auto;
       overflow: hidden;
       height: 100dvh;
       max-height: 100dvh;
+    }
+    body.lab-open #app {
+      grid-template-rows: auto minmax(38vh, 46vh) minmax(0, 1fr) auto auto auto auto auto;
     }
     body { overflow: hidden; }
     .stage {
       border-bottom: 1px solid color-mix(in srgb, var(--on) 12%, transparent);
       background: color-mix(in srgb, var(--bg-edge) 35%, transparent);
+      /* Extra room: dock spans full width over stage+panel on mobile */
+      padding-bottom: calc(var(--dock-h) + 1.1rem);
+    }
+    body:not(.lab-open) .stage {
+      padding-bottom: 0.85rem;
+      border-bottom: 0;
+    }
+    .stage-dock {
+      left: 0;
+      right: 0;
     }
     .panel {
       border-left: 0;
       border-top: 0;
       min-height: 0;
     }
-    .dial { --dial-size: min(42vh, 78vw, 380px); }
+    body.lab-open .dial { --dial-size: min(38vh, 55vw, 320px); }
+    body:not(.lab-open) .dial {
+      --dial-size: min(52vmin, calc(100dvh - var(--foot-h) - 5.25rem), calc(100vw - 2.25rem));
+    }
     .hint { display: none; }
   }
 
@@ -1345,84 +2524,144 @@
 <div id="app">
   <header class="mast">
     <a class="back" href="/clocks/bases/">&larr; Bases</a>
-    <h1>Face Base</h1>
-    <p>
-      Desk · Case · Plate · Dress — scene, bezel metal/wood, face material, then complications.
-      Metals and woods swap in their own libraries. Strip applies full recipes.
-    </p>
+    <div class="mast-brand">
+      <h1>Face Base</h1>
+      <p class="mast-tag">Case · Plate · Dress · Scene</p>
+    </div>
+    <button type="button" class="mast-lab" id="btnCustomize" aria-expanded="false" aria-controls="labPanel">Lab</button>
+    <details class="mast-more">
+      <summary>About</summary>
+      <p>
+        Case · Plate · Dress · Scene — bezel, face well, complications, then atmosphere.
+        Click the face to cycle curated watches. Bezel row and watch strip stay below.
+        Lab (or press C) opens stations and the axis dock.
+      </p>
+    </details>
   </header>
 
-  <main class="stage" id="stage" role="img" aria-label="Instrument face material specimen.">
-    <div class="dial construction-classic" id="dial" data-armed="plate">
-      <div class="layer layer-case" data-layer="case">
-        <div class="dial-shadow" aria-hidden="true"></div>
-        <div class="dial-bezel" aria-hidden="true"></div>
-        <div class="watch-hardware" aria-hidden="true">
-          <span class="watch-crown"></span>
-          <span class="watch-sidebtn"></span>
+  <main class="stage" id="stage" aria-label="Instrument face material specimen.">
+    <div class="stage-compose">
+      <div class="dial construction-classic" id="dial" data-armed="plate">
+        <div class="layer layer-case" data-layer="case">
+          <div class="dial-shadow" aria-hidden="true"></div>
+          <div class="dial-bezel" aria-hidden="true"></div>
+          <div class="watch-hardware" aria-hidden="true">
+            <span class="watch-crown"></span>
+            <span class="watch-sidebtn"></span>
+          </div>
+        </div>
+        <div class="layer layer-plate" data-layer="plate">
+          <div class="dial-grain" aria-hidden="true"></div>
+          <div class="dial-bays" aria-hidden="true"></div>
+          <div class="dial-groove outer" aria-hidden="true"></div>
+          <div class="dial-groove inner" aria-hidden="true"></div>
+          <svg class="dial-sector-field" viewBox="0 0 100 100" aria-hidden="true" id="sectorField"></svg>
+          <div class="dial-disc" aria-hidden="true"><div class="dial-plate"></div></div>
+        </div>
+        <div class="layer layer-dress" data-layer="dress" aria-hidden="true">
+          <div class="dress-reflect" id="dressReflect"></div>
+          <div class="rim-sweep-arc" id="rimSweepArc" aria-hidden="true"></div>
+          <div class="dress-ticks" id="dressTicks"></div>
+          <div class="dress-indices" id="dressIndices" aria-hidden="true"></div>
+          <p class="dress-brand" id="dressBrand">Graphite</p>
+          <div class="dress-date" id="dressDate" aria-hidden="true"><span>18</span></div>
+          <div class="dress-hands" id="dressHands">
+            <div class="dress-hand hour" id="dressHour"></div>
+            <div class="dress-hand minute" id="dressMinute"></div>
+            <div class="dress-hand second" id="dressSecond"></div>
+            <div class="dress-hub" id="dressHub"></div>
+          </div>
         </div>
       </div>
-      <div class="layer layer-plate" data-layer="plate">
-        <div class="dial-grain" aria-hidden="true"></div>
-        <div class="dial-bays" aria-hidden="true"></div>
-        <div class="dial-groove outer" aria-hidden="true"></div>
-        <div class="dial-groove inner" aria-hidden="true"></div>
-        <svg class="dial-sector-field" viewBox="0 0 100 100" aria-hidden="true" id="sectorField"></svg>
-        <div class="dial-disc" aria-hidden="true"><div class="dial-plate"></div></div>
-        <div class="specimen-plaque" aria-hidden="true"></div>
-        <div class="specimen-badge" aria-hidden="true">
-          <span class="name" id="badgeName">Brass</span>
+      <div class="stage-dock" role="group" aria-label="Specimen controls">
+        <button type="button" class="stage-random" id="btnRandom" title="Random recipe plus case, plate, and dress types">Random</button>
+        <div class="dock-legend" id="dockLegend" role="toolbar" aria-label="Arrangement legend" tabindex="0" title="Click a key to arm it · scroll or ← → to step · Shift for kind">
+          <button type="button" class="legend-slot" data-dim="case" aria-pressed="false" aria-label="Arm Case">
+            <span class="legend-key" aria-hidden="true">Case</span>
+            <span class="legend-val" id="stageCaseTypeLabel">Conic</span>
+          </button>
+          <button type="button" class="legend-slot" data-dim="plate" aria-pressed="false" aria-label="Arm Plate">
+            <span class="legend-key" aria-hidden="true">Plate</span>
+            <span class="legend-val" id="stagePlateTypeLabel">Classic</span>
+          </button>
+          <button type="button" class="legend-slot" data-dim="dress" aria-pressed="false" aria-label="Arm Dress">
+            <span class="legend-key" aria-hidden="true">Dress</span>
+            <span class="legend-val" id="stageDressTypeLabel">None</span>
+          </button>
+          <button type="button" class="legend-slot" data-dim="scene" aria-pressed="false" aria-label="Arm Scene">
+            <span class="legend-key" aria-hidden="true">Scene</span>
+            <span class="legend-val" id="stageSceneLabel">Desk</span>
+          </button>
+          <button type="button" class="legend-slot" data-dim="finish" aria-pressed="true" aria-label="Arm Finish">
+            <span class="legend-key" aria-hidden="true">Finish</span>
+            <span class="legend-val" id="stageThemeLabel">Finish</span>
+          </button>
+          <button type="button" class="legend-slot" data-dim="kind" aria-pressed="false" aria-label="Arm Kind">
+            <span class="legend-key" aria-hidden="true">Kind</span>
+            <span class="legend-val" id="stageKindLabel">Metals</span>
+          </button>
         </div>
-      </div>
-      <div class="layer layer-dress" data-layer="dress" aria-hidden="true">
-        <div class="dress-reflect" id="dressReflect"></div>
-        <div class="dress-ticks" id="dressTicks"></div>
-        <div class="dress-hands" id="dressHands">
-          <div class="dress-hand hour" id="dressHour"></div>
-          <div class="dress-hand minute" id="dressMinute"></div>
-          <div class="dress-hand second" id="dressSecond"></div>
-          <div class="dress-hub" id="dressHub"></div>
+        <div class="dock-step" id="dockStep">
+          <button type="button" id="btnDimPrev" aria-label="Previous value">‹</button>
+          <div class="dock-step-meta">
+            <span class="dock-step-label" id="dockStepLabel">Finish</span>
+            <span class="dock-step-hint" id="dockStepHint">Shift · kind</span>
+          </div>
+          <button type="button" id="btnDimNext" aria-label="Next value">›</button>
         </div>
-        <p class="dress-brand" id="dressBrand">Graphite</p>
       </div>
     </div>
   </main>
 
-  <aside class="panel" aria-label="Assembly stations and tokens">
+  <aside class="panel" id="labPanel" aria-label="Assembly detail and tokens" hidden>
     <section>
       <h2>Station</h2>
       <div class="station-row" id="stationRow" role="tablist" aria-label="Assembly station">
-        <button type="button" role="tab" data-station="desk" aria-selected="false">1 Desk</button>
-        <button type="button" role="tab" data-station="case" aria-selected="false">2 Case</button>
-        <button type="button" role="tab" data-station="plate" class="active" aria-selected="true">3 Plate</button>
-        <button type="button" role="tab" data-station="dress" aria-selected="false">4 Dress</button>
+        <button type="button" role="tab" data-station="case" aria-selected="false">1 Case</button>
+        <button type="button" role="tab" data-station="plate" class="active" aria-selected="true">2 Plate</button>
+        <button type="button" role="tab" data-station="dress" aria-selected="false">3 Dress</button>
+        <button type="button" role="tab" data-station="background" aria-selected="false">4 Scene</button>
       </div>
       <p class="station-note" id="stationNote">Plate: well type, then face material (metals and woods swap separately).</p>
     </section>
-    <section>
-      <h2 id="typeHeading">Plate type</h2>
-      <div class="type-list" id="typeList" role="listbox" aria-label="Station type"></div>
-    </section>
-    <section>
-      <h2 id="finishHeading">Plate finish</h2>
-      <p class="station-note" id="finishNote">Axis finish — metals and woods are separate swap libraries.</p>
-      <div class="family-list" id="familyList" role="listbox" aria-label="Material kind"></div>
-      <div class="finish-list" id="finishList" role="listbox" aria-label="Axis finish" style="margin-top:0.45rem"></div>
-    </section>
-    <section>
-      <h2>Layer recipe</h2>
-      <p class="recipe" id="recipeText"></p>
-    </section>
-    <section>
-      <h2>CSS tokens</h2>
-      <pre class="tokens" id="tokenDump" tabindex="0"></pre>
-    </section>
+    <div class="panel-lists">
+      <details class="panel-fold" open>
+        <summary id="typeHeading">Plate type</summary>
+        <div class="fold-body">
+          <div class="type-list" id="typeList" role="listbox" aria-label="Station type"></div>
+        </div>
+      </details>
+      <details class="panel-fold" open>
+        <summary id="finishHeading">Plate finish</summary>
+        <div class="fold-body">
+          <p class="station-note" id="finishNote">Axis finish — metals and woods are separate swap libraries.</p>
+          <div class="family-list" id="familyList" role="listbox" aria-label="Material kind"></div>
+          <div class="finish-list" id="finishList" role="listbox" aria-label="Axis finish" style="margin-top:0.45rem"></div>
+        </div>
+      </details>
+    </div>
+    <details class="panel-fold">
+      <summary>Layer recipe</summary>
+      <div class="fold-body">
+        <p class="recipe" id="recipeText"></p>
+      </div>
+    </details>
+    <details class="panel-fold">
+      <summary>CSS tokens</summary>
+      <div class="fold-body">
+        <pre class="tokens" id="tokenDump" tabindex="0"></pre>
+      </div>
+    </details>
   </aside>
 
-  <div class="strip" id="strip" aria-label="All finishes at a glance"></div>
+  <div class="strip-axis" id="bezelStrip" role="toolbar" aria-label="Case geometry"></div>
+  <div class="strip-axis" id="rimStrip" role="toolbar" aria-label="Bezel rim materials"></div>
+  <div class="strip-axis" id="materialStrip" role="toolbar" aria-label="Dial materials"></div>
+  <div class="strip-axis" id="dressStrip" role="toolbar" aria-label="Dress and complications"></div>
+  <div class="strip" id="strip" aria-label="Complete watches"></div>
 </div>
 
-<p class="hint" id="hint">1–4 station · T type · Space/P kind finish · [ ] kind · strip = recipe</p>
+<p class="hint" id="hint">Arm · ‹› / ←→ step · ↑↓ key · Shift kind · 1–4 · T type · Space/P finish · [ ] kind · strip = recipe</p>
 <div id="sr-live" class="sr-only" aria-live="polite">Loading face base materials.</div>
 
 <script>
@@ -1434,7 +2673,7 @@
 */
 const PALETTES = [
   {
-    name: "Brass Instrument",
+    name: "Brass",
     short: "Brass",
     source: "dial.html",
     archetype: "warm-metal",
@@ -1462,7 +2701,7 @@ const PALETTES = [
     routeShine: "#f5e0b8",
   },
   {
-    name: "Ivory Atlas",
+    name: "Ivory",
     short: "Ivory",
     source: "dial.html",
     archetype: "porcelain",
@@ -1490,7 +2729,7 @@ const PALETTES = [
     routeShine: "#c09060",
   },
   {
-    name: "Porcelain Ink",
+    name: "Porcelain",
     short: "Porcelain",
     source: "dial.html",
     archetype: "porcelain",
@@ -1518,7 +2757,7 @@ const PALETTES = [
     routeShine: "#6a8ab8",
   },
   {
-    name: "Slate Observatory",
+    name: "Slate",
     short: "Slate",
     source: "dial.html",
     archetype: "graphite",
@@ -1546,7 +2785,7 @@ const PALETTES = [
     routeShine: "#fff0c0",
   },
   {
-    name: "Verdigris Desk",
+    name: "Verdigris",
     short: "Verdigris",
     source: "dial.html",
     archetype: "patina",
@@ -1574,8 +2813,8 @@ const PALETTES = [
     routeShine: "#c0f0d8",
   },
   {
-    name: "Ivory and walnut",
-    short: "Ivory",
+    name: "Ivory Walnut",
+    short: "Ivory Walnut",
     source: "labyrinth.html",
     archetype: "porcelain",
     material: "Cast metal / cabinet labyrinth materials.",
@@ -1602,8 +2841,8 @@ const PALETTES = [
     routeShine: "#f5ebd7",
   },
   {
-    name: "Patinated bronze",
-    short: "Patinated",
+    name: "Bronze Patina",
+    short: "Bronze Patina",
     source: "labyrinth.html",
     archetype: "walnut",
     material: "Cast metal / cabinet labyrinth materials.",
@@ -1630,8 +2869,8 @@ const PALETTES = [
     routeShine: "#efe7d7",
   },
   {
-    name: "Blued steel",
-    short: "Blued",
+    name: "Blued Steel",
+    short: "Blued Steel",
     source: "gearwall.html",
     archetype: "cool-metal",
     material: "Machined gear train wall finish.",
@@ -1657,8 +2896,42 @@ const PALETTES = [
     routeShadow: "rgba(46,54,61,0.35)",
     routeShine: "#959fa8",
   },
+{
+    name: "Ocean",
+    short: "Ocean",
+    source: "blue-diver/",
+    archetype: "signal",
+    material: "Deep blue diver dial with brushed steel conic bezel — Blue Diver.",
+    body: "theme-ocean",
+    bg: "#292927",
+    bgMid: "#3a3a38",
+    bgEdge: "#afafad",
+    mist: "rgba(175,175,173,0.2)",
+    bloom: "rgba(30,88,170,0.2)",
+    dim: "rgba(238,238,238,0.5)",
+    on: "#eeeeee",
+    badge: "#102852",
+    badgeFace: "#1e58aa",
+    badgeEdge: "#eeeeee",
+    face: "#102852",
+    faceMid: "#1e58aa",
+    faceHi: "#2a6bc4",
+    bezelHi: "#eeeeee",
+    bezelMid: "#666666",
+    bezelLo: "#222222",
+    groove: "rgba(0,0,0,0.45)",
+    rimLight: "rgba(255,255,255,0.2)",
+    routeShadow: "rgba(0,0,0,0.55)",
+    routeShine: "#eeeeee",
+    extras: [
+      "/* Blue Diver ocean radial */",
+      "--face-bg: radial-gradient(circle, #1e58aa, #102852 72%, #07152f);",
+      "--hand: #eeeeee; --hand-second: #eeeeee; --tick: #eeeeee;",
+    ],
+  },
+
   {
-    name: "Blueprint shop",
+    name: "Blueprint",
     short: "Blueprint",
     source: "gearwall.html",
     archetype: "cool-metal",
@@ -1686,8 +2959,8 @@ const PALETTES = [
     routeShine: "#afbac3",
   },
   {
-    name: "Brass on walnut",
-    short: "Brass",
+    name: "Brass Walnut",
+    short: "Brass Walnut",
     source: "gearwall.html",
     archetype: "warm-metal",
     material: "Machined gear train wall finish.",
@@ -1714,8 +2987,8 @@ const PALETTES = [
     routeShine: "#b8a47e",
   },
   {
-    name: "Copper verdigris",
-    short: "Copper",
+    name: "Copper Patina",
+    short: "Copper Patina",
     source: "gearwall.html",
     archetype: "patina",
     material: "Machined gear train wall finish.",
@@ -1742,7 +3015,7 @@ const PALETTES = [
     routeShine: "#a97d63",
   },
   {
-    name: "Noir deco",
+    name: "Noir",
     short: "Noir",
     source: "gearwall.html",
     archetype: "warm-metal",
@@ -1807,6 +3080,35 @@ const PALETTES = [
       "--face-shadow: 0 20px 44px rgba(40, 50, 70, 0.18);",
     ],
   },
+{
+    name: "Paper",
+    short: "Paper",
+    source: "minimalist/",
+    archetype: "porcelain",
+    material: "Warm paper neumorphism (#f3ecda) with soft dual-shadow relief.",
+    body: "theme-paper",
+    bg: "#f3ecda",
+    bgMid: "#ebe2c8",
+    bgEdge: "#cfc4a6",
+    mist: "rgba(255,254,246,0.55)",
+    bloom: "rgba(90,70,48,0.08)",
+    dim: "rgba(70,53,31,0.42)",
+    on: "#46351f",
+    badge: "#f3ecda",
+    badgeFace: "#fffef6",
+    badgeEdge: "#c83c28",
+    face: "#f3ecda",
+    faceMid: "#ebe2c8",
+    faceHi: "#fffef6",
+    bezelHi: "#fffef6",
+    bezelMid: "#ebe2c8",
+    bezelLo: "#cfc4a6",
+    groove: "rgba(90,70,48,0.16)",
+    rimLight: "rgba(255,254,246,0.7)",
+    routeShadow: "rgba(90,70,48,0.22)",
+    routeShine: "#c83c28",
+  },
+
   {
     name: "Graphite",
     short: "Graphite",
@@ -1845,9 +3147,101 @@ const PALETTES = [
       "/* Graphite: no ground drop shadow / reflection. */",
     ],
   },
+{
+    name: "Braun",
+    short: "Braun",
+    source: "braun/",
+    archetype: "graphite",
+    material: "Functionalist black dial, light page, #ff5a1f accent — Braun.",
+    body: "theme-braun",
+    bg: "#ededed",
+    bgMid: "#e2e2e2",
+    bgEdge: "#cfcfcf",
+    mist: "rgba(255,255,255,0.5)",
+    bloom: "rgba(0,0,0,0.06)",
+    dim: "rgba(12,12,12,0.45)",
+    on: "#ffffff",
+    badge: "#141414",
+    badgeFace: "#0c0c0c",
+    badgeEdge: "#ff5a1f",
+    face: "#0c0c0c",
+    faceMid: "#141414",
+    faceHi: "#1a1a1a",
+    bezelHi: "#3a3a3a",
+    bezelMid: "#1a1a1a",
+    bezelLo: "#050505",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(255,255,255,0.08)",
+    routeShadow: "rgba(0,0,0,0.5)",
+    routeShine: "#ff5a1f",
+  },
+
   {
-    name: "Carnival Depth",
-    short: "Carnival",
+    name: "Nordic",
+    short: "Nordic",
+    source: "Nordic Reflection harvest",
+    archetype: "graphite",
+    material: "Sparse dark dial with silver multi-ring rim — Nordic Reflection.",
+    body: "theme-graphite",
+    bg: "#151515",
+    bgMid: "#121212",
+    bgEdge: "#0a0a0a",
+    mist: "rgba(255,255,255,0.04)",
+    bloom: "rgba(0,0,0,0.45)",
+    dim: "rgba(255,255,255,0.38)",
+    on: "#ffffff",
+    badge: "#222222",
+    badgeFace: "#2e2e2e",
+    badgeEdge: "#eaeaea",
+    face: "#383838",
+    faceMid: "#2e2e2e",
+    faceHi: "#3a3a3a",
+    bezelHi: "#eaeaea",
+    bezelMid: "#c0c0c0",
+    bezelLo: "#b2b2b2",
+    groove: "rgba(0,0,0,0.55)",
+    rimLight: "rgba(255,255,255,0.18)",
+    routeShadow: "rgba(0,0,0,0.75)",
+    routeShine: "#ffffff",
+    extras: [
+      "/* Harvested Nordic Reflection */",
+      "--face-bg: #383838;",
+      "--ring: #b2b2b2; --ring-mid: #eaeaea; --ring-outer: #c0c0c0;",
+      "--hand: #ffffff; --hand-second: #ffffff; --tick: #ffffff;",
+    ],
+  },
+{
+    name: "Glass",
+    short: "Glass",
+    source: "glass/",
+    archetype: "signal",
+    material: "Frosted glassmorphic dial over magenta/cyan/violet light blobs.",
+    body: "theme-glass",
+    bg: "#1b1135",
+    bgMid: "#120c24",
+    bgEdge: "#0a0a18",
+    mist: "rgba(157,108,255,0.12)",
+    bloom: "rgba(255,77,157,0.18)",
+    dim: "rgba(255,255,255,0.55)",
+    on: "rgba(255,255,255,0.9)",
+    badge: "rgba(255,255,255,0.12)",
+    badgeFace: "rgba(255,255,255,0.18)",
+    badgeEdge: "#ffb24d",
+    face: "rgba(255,255,255,0.1)",
+    faceMid: "rgba(255,255,255,0.14)",
+    faceHi: "rgba(255,255,255,0.22)",
+    bezelHi: "rgba(255,255,255,0.45)",
+    bezelMid: "rgba(255,255,255,0.22)",
+    bezelLo: "rgba(255,255,255,0.12)",
+    groove: "rgba(0,0,0,0.18)",
+    rimLight: "rgba(255,255,255,0.35)",
+    routeShadow: "rgba(0,0,0,0.45)",
+    routeShine: "#ffb24d",
+  },
+
+  {
+    name: "Carnival Dark",
+    short: "Carnival Dark",
     source: "magnifier.html",
     archetype: "signal",
     material: "Number-well loupe face materials.",
@@ -1874,8 +3268,8 @@ const PALETTES = [
     routeShine: "#fff7ff",
   },
   {
-    name: "Graphite Pit",
-    short: "Graphite",
+    name: "Graphite Dark",
+    short: "Graphite Dark",
     source: "magnifier.html",
     archetype: "graphite",
     material: "Number-well loupe face materials.",
@@ -1902,7 +3296,7 @@ const PALETTES = [
     routeShine: "#f6f6f7",
   },
   {
-    name: "Moss Archive",
+    name: "Moss",
     short: "Moss",
     source: "magnifier.html",
     archetype: "patina",
@@ -1930,8 +3324,8 @@ const PALETTES = [
     routeShine: "#edf9f2",
   },
   {
-    name: "Pop Terrace",
-    short: "Pop",
+    name: "Coral",
+    short: "Coral",
     source: "magnifier.html",
     archetype: "porcelain",
     material: "Number-well loupe face materials.",
@@ -1958,8 +3352,8 @@ const PALETTES = [
     routeShine: "#6a5f68",
   },
   {
-    name: "Porcelain Stack",
-    short: "Porcelain",
+    name: "Porcelain Cool",
+    short: "Porcelain Cool",
     source: "magnifier.html",
     archetype: "cool-metal",
     material: "Number-well loupe face materials.",
@@ -1986,8 +3380,8 @@ const PALETTES = [
     routeShine: "#636874",
   },
   {
-    name: "Brass Safe",
-    short: "Brass",
+    name: "Brass Dark",
+    short: "Brass Dark",
     source: "vernier-almanac.html",
     archetype: "warm-metal",
     material: "Machined vernier safe dial.",
@@ -2014,8 +3408,8 @@ const PALETTES = [
     routeShine: "#ff5a2e",
   },
   {
-    name: "Moss Dial",
-    short: "Moss",
+    name: "Moss Green",
+    short: "Moss Green",
     source: "vernier-almanac.html",
     archetype: "patina",
     material: "Machined vernier safe dial.",
@@ -2042,8 +3436,8 @@ const PALETTES = [
     routeShine: "#54f0a8",
   },
   {
-    name: "Night Ink",
-    short: "Night",
+    name: "Ink",
+    short: "Ink",
     source: "vernier-almanac.html",
     archetype: "signal",
     material: "Machined vernier safe dial.",
@@ -2070,7 +3464,7 @@ const PALETTES = [
     routeShine: "#5cd9ff",
   },
   {
-    name: "Pastel Prism",
+    name: "Pastel",
     short: "Pastel",
     source: "vernier-almanac.html",
     archetype: "porcelain",
@@ -2098,7 +3492,7 @@ const PALETTES = [
     routeShine: "#ed328d",
   },
   {
-    name: "Violet Vault",
+    name: "Violet",
     short: "Violet",
     source: "vernier-almanac.html",
     archetype: "signal",
@@ -2126,8 +3520,8 @@ const PALETTES = [
     routeShine: "#ff66cc",
   },
   {
-    name: "Blood & Iron",
-    short: "Blood",
+    name: "Iron Red",
+    short: "Iron Red",
     source: "maze-triptych.html",
     archetype: "warm-metal",
     material: "Gear metal train (blood-iron).",
@@ -2154,7 +3548,7 @@ const PALETTES = [
     routeShine: "#cfab7b",
   },
   {
-    name: "Emerald Engine",
+    name: "Emerald",
     short: "Emerald",
     source: "maze-triptych.html",
     archetype: "patina",
@@ -2182,8 +3576,8 @@ const PALETTES = [
     routeShine: "#dec387",
   },
   {
-    name: "Gilded Vault",
-    short: "Gilded",
+    name: "Gilt",
+    short: "Gilt",
     source: "maze-triptych.html",
     archetype: "warm-metal",
     material: "Gear metal train (gilded-vault).",
@@ -2210,7 +3604,7 @@ const PALETTES = [
     routeShine: "#edcf7b",
   },
   {
-    name: "Night Watch",
+    name: "Night",
     short: "Night",
     source: "maze-triptych.html",
     archetype: "graphite",
@@ -2238,8 +3632,8 @@ const PALETTES = [
     routeShine: "#bddeff",
   },
   {
-    name: "Porcelain",
-    short: "Porcelain",
+    name: "Porcelain Soft",
+    short: "Porcelain Soft",
     source: "maze-triptych.html",
     archetype: "porcelain",
     material: "Gear metal train (porcelain).",
@@ -2266,8 +3660,8 @@ const PALETTES = [
     routeShine: "#b27878",
   },
   {
-    name: "Workshop",
-    short: "Workshop",
+    name: "Brass Shop",
+    short: "Brass Shop",
     source: "maze-triptych.html",
     archetype: "warm-metal",
     material: "Gear metal train (workshop).",
@@ -2294,8 +3688,8 @@ const PALETTES = [
     routeShine: "#d1b581",
   },
   {
-    name: "Autumn Copper",
-    short: "Autumn",
+    name: "Warm Copper",
+    short: "Warm Copper",
     source: "ginkgo-garland.html",
     archetype: "warm-metal",
     material: "Wreath dial material recipe.",
@@ -2322,8 +3716,8 @@ const PALETTES = [
     routeShine: "#f5d6b6",
   },
   {
-    name: "Gallery Gold",
-    short: "Gallery",
+    name: "Gold",
+    short: "Gold",
     source: "ginkgo-garland.html",
     archetype: "warm-metal",
     material: "Wreath dial material recipe.",
@@ -2349,9 +3743,38 @@ const PALETTES = [
     routeShadow: "rgba(121,115,101,0.35)",
     routeShine: "#f7efdd",
   },
+{
+    name: "Sculpted",
+    short: "Sculpted",
+    source: "Sculpted Watch harvest",
+    archetype: "warm-metal",
+    material: "Sculptural gold case with champagne face — Sculpted Watch.",
+    body: "theme-gallery-gold",
+    bg: "#d48824",
+    bgMid: "#c47a1e",
+    bgEdge: "#a36f27",
+    mist: "rgba(255,255,255,0.28)",
+    bloom: "rgba(99,66,38,0.18)",
+    dim: "rgba(163,111,39,0.4)",
+    on: "#a36f27",
+    badge: "#f0cc92",
+    badgeFace: "#f5d9a8",
+    badgeEdge: "#a36f27",
+    face: "#f0cc92",
+    faceMid: "#e8c07e",
+    faceHi: "#f7dfb0",
+    bezelHi: "#d4a04a",
+    bezelMid: "#a36f27",
+    bezelLo: "#634226",
+    groove: "rgba(99,66,38,0.28)",
+    rimLight: "rgba(255,240,200,0.45)",
+    routeShadow: "rgba(99,66,38,0.4)",
+    routeShine: "#f0cc92",
+  },
+
   {
-    name: "Midnight Brass",
-    short: "Midnight",
+    name: "Brass Night",
+    short: "Brass Night",
     source: "ginkgo-garland.html",
     archetype: "warm-metal",
     material: "Wreath dial material recipe.",
@@ -2378,8 +3801,8 @@ const PALETTES = [
     routeShine: "#edd58f",
   },
   {
-    name: "Spring Jade",
-    short: "Spring",
+    name: "Jade",
+    short: "Jade",
     source: "ginkgo-garland.html",
     archetype: "porcelain",
     material: "Wreath dial material recipe.",
@@ -2406,8 +3829,8 @@ const PALETTES = [
     routeShine: "#f0f7f1",
   },
   {
-    name: "Blueprint",
-    short: "Blueprint",
+    name: "Cyan Paper",
+    short: "Cyan Paper",
     source: "office-wall.html",
     archetype: "porcelain",
     material: "Wall-clock instrument material (office salon).",
@@ -2434,8 +3857,8 @@ const PALETTES = [
     routeShine: "#ffffff",
   },
   {
-    name: "Dune",
-    short: "Dune",
+    name: "Sand",
+    short: "Sand",
     source: "office-wall.html",
     archetype: "porcelain",
     material: "Wall-clock instrument material (office salon).",
@@ -2462,8 +3885,8 @@ const PALETTES = [
     routeShine: "#fdf9f2",
   },
   {
-    name: "Glow",
-    short: "Glow",
+    name: "Lume",
+    short: "Lume",
     source: "office-wall.html",
     archetype: "signal",
     material: "Wall-clock instrument material (office salon).",
@@ -2490,8 +3913,8 @@ const PALETTES = [
     routeShine: "#9cedff",
   },
   {
-    name: "Light relief",
-    short: "Light",
+    name: "Cream",
+    short: "Cream",
     source: "office-wall.html",
     archetype: "porcelain",
     material: "Wall-clock instrument material (office salon).",
@@ -2517,6 +3940,35 @@ const PALETTES = [
     routeShadow: "rgba(127,127,127,0.35)",
     routeShine: "#ffffff",
   },
+{
+    name: "Station",
+    short: "Station",
+    source: "Station Master harvest",
+    archetype: "porcelain",
+    material: "Swiss railway cream dial — Station Master.",
+    body: "theme-light-relief",
+    bg: "#e9e6df",
+    bgMid: "#ddd9d0",
+    bgEdge: "#c8c3b8",
+    mist: "rgba(255,255,255,0.4)",
+    bloom: "rgba(0,0,0,0.06)",
+    dim: "rgba(26,26,26,0.42)",
+    on: "#1a1a1a",
+    badge: "#f7f5f0",
+    badgeFace: "#faf8f4",
+    badgeEdge: "#c8281e",
+    face: "#f7f5f0",
+    faceMid: "#efece5",
+    faceHi: "#fffcf7",
+    bezelHi: "#ffffff",
+    bezelMid: "#c8c3b8",
+    bezelLo: "#1a1a1a",
+    groove: "rgba(0,0,0,0.14)",
+    rimLight: "rgba(255,255,255,0.6)",
+    routeShadow: "rgba(0,0,0,0.22)",
+    routeShine: "#c8281e",
+  },
+
   {
     name: "Mint",
     short: "Mint",
@@ -2546,8 +3998,8 @@ const PALETTES = [
     routeShine: "#fcfffd",
   },
   {
-    name: "Office",
-    short: "Office",
+    name: "Ash",
+    short: "Ash",
     source: "office-wall.html",
     archetype: "porcelain",
     material: "Wall-clock instrument material (office salon).",
@@ -2630,8 +4082,8 @@ const PALETTES = [
     routeShine: "#fffbfd",
   },
   {
-    name: "Slate relief",
-    short: "Slate",
+    name: "Slate Grey",
+    short: "Slate Grey",
     source: "office-wall.html",
     archetype: "graphite",
     material: "Wall-clock instrument material (office salon).",
@@ -2659,7 +4111,7 @@ const PALETTES = [
   },
   {
     name: "Cyan Steel",
-    short: "Cyan",
+    short: "Cyan Steel",
     source: "etch.html",
     archetype: "cool-metal",
     material: "Etched enamel plate finish.",
@@ -2686,8 +4138,8 @@ const PALETTES = [
     routeShine: "#454b4f",
   },
   {
-    name: "Ember Brass",
-    short: "Ember",
+    name: "Brass Ember",
+    short: "Brass Ember",
     source: "etch.html",
     archetype: "warm-metal",
     material: "Etched enamel plate finish.",
@@ -2714,8 +4166,8 @@ const PALETTES = [
     routeShine: "#504544",
   },
   {
-    name: "Oxidized Copper",
-    short: "Oxidized",
+    name: "Copper Oxide",
+    short: "Copper Oxide",
     source: "etch.html",
     archetype: "warm-metal",
     material: "Etched enamel plate finish.",
@@ -2742,7 +4194,7 @@ const PALETTES = [
     routeShine: "#4d4845",
   },
   {
-    name: "Phosphor Glass",
+    name: "Phosphor",
     short: "Phosphor",
     source: "etch.html",
     archetype: "patina",
@@ -2770,8 +4222,8 @@ const PALETTES = [
     routeShine: "#424c49",
   },
   {
-    name: "Violet Titanium",
-    short: "Violet",
+    name: "Titanium",
+    short: "Titanium",
     source: "etch.html",
     archetype: "cool-metal",
     material: "Etched enamel plate finish.",
@@ -2826,8 +4278,8 @@ const PALETTES = [
     routeShine: "#b48387",
   },
   {
-    name: "Iron gall",
-    short: "Iron",
+    name: "Iron Gall",
+    short: "Iron Gall",
     source: "inkwell.html",
     archetype: "cool-metal",
     material: "Ink and paper ledger finish.",
@@ -2910,8 +4362,8 @@ const PALETTES = [
     routeShine: "#a7937d",
   },
   {
-    name: "Dawn Enamel",
-    short: "Dawn",
+    name: "Pink Enamel",
+    short: "Pink Enamel",
     source: "mandala.html",
     archetype: "pigment",
     material: "Cloisonn\u00e9 enamel finish.",
@@ -2938,8 +4390,8 @@ const PALETTES = [
     routeShine: "#606486",
   },
   {
-    name: "Ember Bloom",
-    short: "Ember",
+    name: "Ember Coral",
+    short: "Ember Coral",
     source: "mandala.html",
     archetype: "pigment",
     material: "Cloisonn\u00e9 enamel finish.",
@@ -2966,8 +4418,8 @@ const PALETTES = [
     routeShine: "#574551",
   },
   {
-    name: "Jewel Night",
-    short: "Jewel",
+    name: "Amethyst",
+    short: "Amethyst",
     source: "mandala.html",
     archetype: "pigment",
     material: "Cloisonn\u00e9 enamel finish.",
@@ -2994,8 +4446,8 @@ const PALETTES = [
     routeShine: "#46485a",
   },
   {
-    name: "Tropical Glass",
-    short: "Tropical",
+    name: "Teal",
+    short: "Teal",
     source: "mandala.html",
     archetype: "patina",
     material: "Cloisonn\u00e9 enamel finish.",
@@ -3022,8 +4474,8 @@ const PALETTES = [
     routeShine: "#445c63",
   },
   {
-    name: "Blue moon",
-    short: "Blue",
+    name: "Deep Blue",
+    short: "Deep Blue",
     source: "spotlight.html",
     archetype: "signal",
     material: "Pixel prison searchlight palette.",
@@ -3050,7 +4502,7 @@ const PALETTES = [
     routeShine: "#9ed5ff",
   },
   {
-    name: "Fog yard",
+    name: "Fog",
     short: "Fog",
     source: "spotlight.html",
     archetype: "cool-metal",
@@ -3078,8 +4530,8 @@ const PALETTES = [
     routeShine: "#dbdee1",
   },
   {
-    name: "Lights out",
-    short: "Lights",
+    name: "Black",
+    short: "Black",
     source: "spotlight.html",
     archetype: "signal",
     material: "Pixel prison searchlight palette.",
@@ -3106,8 +4558,8 @@ const PALETTES = [
     routeShine: "#f3cf6f",
   },
   {
-    name: "Matinee",
-    short: "Matinee",
+    name: "Amber",
+    short: "Amber",
     source: "spotlight.html",
     archetype: "warm-metal",
     material: "Pixel prison searchlight palette.",
@@ -3134,8 +4586,8 @@ const PALETTES = [
     routeShine: "#ce8f75",
   },
   {
-    name: "Riot red",
-    short: "Riot",
+    name: "Signal Red",
+    short: "Signal Red",
     source: "spotlight.html",
     archetype: "signal",
     material: "Pixel prison searchlight palette.",
@@ -3162,8 +4614,8 @@ const PALETTES = [
     routeShine: "#ff87ab",
   },
   {
-    name: "Archive Cream",
-    short: "Archive",
+    name: "Bone",
+    short: "Bone",
     source: "vinyl-catalog.html",
     archetype: "porcelain",
     material: "Turntable plinth / wood / metal finish.",
@@ -3190,8 +4642,8 @@ const PALETTES = [
     routeShine: "#ded2a7",
   },
   {
-    name: "Brass Case",
-    short: "Brass",
+    name: "Brass Warm",
+    short: "Brass Warm",
     source: "vinyl-catalog.html",
     archetype: "warm-metal",
     material: "Turntable plinth / wood / metal finish.",
@@ -3218,8 +4670,8 @@ const PALETTES = [
     routeShine: "#edcf87",
   },
   {
-    name: "File Rose",
-    short: "File",
+    name: "Dusty Rose",
+    short: "Dusty Rose",
     source: "vinyl-catalog.html",
     archetype: "walnut",
     material: "Turntable plinth / wood / metal finish.",
@@ -3246,8 +4698,8 @@ const PALETTES = [
     routeShine: "#e7bdb1",
   },
   {
-    name: "Library Blue",
-    short: "Library",
+    name: "Navy",
+    short: "Navy",
     source: "vinyl-catalog.html",
     archetype: "cool-metal",
     material: "Turntable plinth / wood / metal finish.",
@@ -3274,8 +4726,8 @@ const PALETTES = [
     routeShine: "#aacfe7",
   },
   {
-    name: "Stack Sage",
-    short: "Stack",
+    name: "Sage",
+    short: "Sage",
     source: "vinyl-catalog.html",
     archetype: "patina",
     material: "Turntable plinth / wood / metal finish.",
@@ -3302,8 +4754,8 @@ const PALETTES = [
     routeShine: "#bdd5b1",
   },
   {
-    name: "Brass Deck",
-    short: "Brass",
+    name: "Brass Gold",
+    short: "Brass Gold",
     source: "vinyl-eras.html",
     archetype: "warm-metal",
     material: "Turntable plinth / wood / metal finish.",
@@ -3330,7 +4782,7 @@ const PALETTES = [
     routeShine: "#edcf87",
   },
   {
-    name: "Chrome Studio",
+    name: "Chrome",
     short: "Chrome",
     source: "vinyl-eras.html",
     archetype: "cool-metal",
@@ -3359,7 +4811,7 @@ const PALETTES = [
   },
   {
     name: "Ebony Lacquer",
-    short: "Ebony",
+    short: "Ebony Lacquer",
     source: "vinyl-eras.html",
     archetype: "graphite",
     material: "Turntable plinth / wood / metal finish.",
@@ -3386,8 +4838,8 @@ const PALETTES = [
     routeShine: "#d5d5db",
   },
   {
-    name: "Neon Arcade",
-    short: "Neon",
+    name: "Neon Magenta",
+    short: "Neon Magenta",
     source: "vinyl-eras.html",
     archetype: "signal",
     material: "Turntable plinth / wood / metal finish.",
@@ -3414,7 +4866,7 @@ const PALETTES = [
     routeShine: "#6ff3ff",
   },
   {
-    name: "Purple Lounge",
+    name: "Purple",
     short: "Purple",
     source: "vinyl-eras.html",
     archetype: "patina",
@@ -3470,7 +4922,7 @@ const PALETTES = [
     routeShine: "#e7abbd",
   },
   {
-    name: "Teak Console",
+    name: "Teak",
     short: "Teak",
     source: "vinyl-eras.html",
     archetype: "warm-metal",
@@ -3498,8 +4950,8 @@ const PALETTES = [
     routeShine: "#e7c393",
   },
   {
-    name: "Brass",
-    short: "Brass",
+    name: "Brass Pale",
+    short: "Brass Pale",
     source: "vinyl-single.html",
     archetype: "warm-metal",
     material: "Turntable plinth / wood / metal finish.",
@@ -3554,8 +5006,8 @@ const PALETTES = [
     routeShine: "#d5ec77",
   },
   {
-    name: "Chrome",
-    short: "Chrome",
+    name: "Cool Chrome",
+    short: "Cool Chrome",
     source: "vinyl-single.html",
     archetype: "cool-metal",
     material: "Turntable plinth / wood / metal finish.",
@@ -3582,8 +5034,8 @@ const PALETTES = [
     routeShine: "#cfdbe7",
   },
   {
-    name: "Club Pink",
-    short: "Club",
+    name: "Pink",
+    short: "Pink",
     source: "vinyl-single.html",
     archetype: "signal",
     material: "Turntable plinth / wood / metal finish.",
@@ -3639,7 +5091,7 @@ const PALETTES = [
   },
   {
     name: "Ice Blue",
-    short: "Ice",
+    short: "Ice Blue",
     source: "vinyl-single.html",
     archetype: "cool-metal",
     material: "Turntable plinth / wood / metal finish.",
@@ -3694,8 +5146,8 @@ const PALETTES = [
     routeShine: "#debd8f",
   },
   {
-    name: "Bioluminescent",
-    short: "Bioluminescent",
+    name: "Biolume",
+    short: "Biolume",
     source: "wordclock.html",
     archetype: "signal",
     material: "Word matrix graphic finish.",
@@ -3806,8 +5258,8 @@ const PALETTES = [
     routeShine: "#595959",
   },
   {
-    name: "Monochrome",
-    short: "Monochrome",
+    name: "Grey",
+    short: "Grey",
     source: "wordclock.html",
     archetype: "graphite",
     material: "Word matrix graphic finish.",
@@ -3918,8 +5370,8 @@ const PALETTES = [
     routeShine: "#f7c670",
   },
   {
-    name: "Ink Machine",
-    short: "Ink",
+    name: "Ink Black",
+    short: "Ink Black",
     source: "orbits-arrival.html",
     archetype: "void",
     material: "Arrival ink-field spectrum.",
@@ -3946,8 +5398,8 @@ const PALETTES = [
     routeShine: "#454442",
   },
   {
-    name: "Heptapod Veil",
-    short: "Heptapod",
+    name: "Void",
+    short: "Void",
     source: "orbits-arrival.html",
     archetype: "void",
     material: "Arrival ink-field spectrum.",
@@ -3974,7 +5426,7 @@ const PALETTES = [
     routeShine: "#434648",
   },
   {
-    name: "Blackboard Trace",
+    name: "Blackboard",
     short: "Blackboard",
     source: "orbits-arrival.html",
     archetype: "graphite",
@@ -4002,8 +5454,8 @@ const PALETTES = [
     routeShine: "#454544",
   },
   {
-    name: "Abyssal Script",
-    short: "Abyssal",
+    name: "Abyss",
+    short: "Abyss",
     source: "orbits-arrival.html",
     archetype: "void",
     material: "Arrival ink-field spectrum.",
@@ -4030,8 +5482,8 @@ const PALETTES = [
     routeShine: "#42454a",
   },
   {
-    name: "Sepia Logogram",
-    short: "Sepia",
+    name: "Sepia Ink",
+    short: "Sepia Ink",
     source: "orbits-arrival.html",
     archetype: "walnut",
     material: "Arrival ink-field spectrum.",
@@ -4058,7 +5510,7 @@ const PALETTES = [
     routeShine: "#484543",
   },
   {
-    name: "Spectrum Veil",
+    name: "Spectrum",
     short: "Spectrum",
     source: "orbits-arrival.html",
     archetype: "void",
@@ -4086,8 +5538,8 @@ const PALETTES = [
     routeShine: "#45424a",
   },
   {
-    name: "Dust Bowl",
-    short: "Dust",
+    name: "Ochre",
+    short: "Ochre",
     source: "high-noon.html",
     archetype: "warm-metal",
     material: "Western mesa poster dial atmosphere.",
@@ -4114,8 +5566,8 @@ const PALETTES = [
     routeShine: "#6b5648",
   },
   {
-    name: "Midnight Saloon",
-    short: "Midnight",
+    name: "Espresso",
+    short: "Espresso",
     source: "high-noon.html",
     archetype: "warm-metal",
     material: "Western mesa poster dial atmosphere.",
@@ -4142,8 +5594,8 @@ const PALETTES = [
     routeShine: "#f3e4c6",
   },
   {
-    name: "Red Canyon",
-    short: "Red",
+    name: "Terracotta",
+    short: "Terracotta",
     source: "high-noon.html",
     archetype: "warm-metal",
     material: "Western mesa poster dial atmosphere.",
@@ -4170,8 +5622,8 @@ const PALETTES = [
     routeShine: "#6f4e45",
   },
   {
-    name: "Blue Mesa",
-    short: "Blue",
+    name: "Steel Blue",
+    short: "Steel Blue",
     source: "high-noon.html",
     archetype: "cool-metal",
     material: "Western mesa poster dial atmosphere.",
@@ -4199,7 +5651,7 @@ const PALETTES = [
   },
   {
     name: "Sepia Print",
-    short: "Sepia",
+    short: "Sepia Print",
     source: "high-noon.html",
     archetype: "warm-metal",
     material: "Western mesa poster dial atmosphere.",
@@ -4258,6 +5710,38 @@ const CONSTRUCTIONS = [
       'Hide groove rings; add a padded inner disc plate with its own radial fill.\n' +
       'Grain clipped to the disc. Words live as a raised constellation on the plate.',
   },
+  {
+    id: 'chapter-ring',
+    name: 'Chapter ring',
+    source: 'classic dress watches',
+    recipe:
+      'Broad chapter band at the rim (thick outer groove + masked bay ticks).\n' +
+      'Inner solid groove closes the ring; face well stays shallow.',
+  },
+  {
+    id: 'railroad',
+    name: 'Railroad track',
+    source: 'classic railroad dials',
+    recipe:
+      'Double-track outer railroad (ring + outer glow tracks).\n' +
+      'Fine 60-division bay marks; dotted inner register.',
+  },
+  {
+    id: 'open-heart',
+    name: 'Open heart',
+    source: 'skeleton / open-heart wells',
+    recipe:
+      'Transparent center well; badge and plaque hidden.\n' +
+      'Plate reads as a ring around an open heart aperture.',
+  },
+  {
+    id: 'enamel-flat',
+    name: 'Enamel flat',
+    source: 'grand feu enamel',
+    recipe:
+      'Glossy flat enamel fill with a soft specular wash.\n' +
+      'No groove rings or bay marks; grain nearly silent.',
+  },
 ];
 
 const STORAGE = {
@@ -4273,7 +5757,13 @@ const STORAGE = {
   palette: 'face-base.palette',
 };
 
-const STATIONS = ['desk', 'case', 'plate', 'dress'];
+const STATIONS = ['case', 'plate', 'dress', 'background'];
+const STATION_LABELS = {
+  case: 'Case',
+  plate: 'Plate',
+  dress: 'Dress',
+  background: 'Scene',
+};
 
 const CASE_TYPES = [
   {
@@ -4307,6 +5797,18 @@ const CASE_TYPES = [
     source: 'skagen.html',
   },
   {
+    id: 'nordic-rim',
+    name: 'Nordic rim',
+    note: 'Silver multi-ring stack on a sparse dark dial — Nordic Reflection.',
+    source: 'Nordic Reflection harvest',
+  },
+  {
+    id: 'sculpted',
+    name: 'Sculpted case',
+    note: 'Gold case with lug ears and warm champagne face — Sculpted Watch.',
+    source: 'Sculpted Watch harvest',
+  },
+  {
     id: 'slim-wire',
     name: 'Slim wire',
     note: 'Thin metal ring, wide face — Braun / minimalist.',
@@ -4321,20 +5823,44 @@ const CASE_TYPES = [
   {
     id: 'fluted',
     name: 'Fluted',
-    note: 'Classic reeded dress-watch bezel teeth.',
+    note: 'Fine reeded metal dress bezel — soft-biases Kind to Metals.',
     source: 'classic instrument',
   },
   {
     id: 'coin-edge',
     name: 'Coin edge',
-    note: 'Milled tool-watch teeth on the outer rim.',
+    note: 'Deeper milled metal teeth — soft-biases Kind to Metals.',
     source: 'classic tool watch',
+  },
+  {
+    id: 'neumorph',
+    name: 'Neumorph',
+    note: 'Soft dual-shadow raised shell with inset dial well — minimalist/ emboss relief.',
+    source: 'minimalist/ + emboss/',
   },
   {
     id: 'watch-squircle',
     name: 'Apple Watch',
-    note: 'One Face Concepts chassis (198∶244): thin OLED rim, crown + side button. Host shell for an existing face — not a size picker.',
+    note: 'Face Concepts chassis host (198∶244): OLED rim, crown + side button. Future home for abstract/digital/modular Face Concepts studies — not only round analog.',
     source: 'watch/',
+  },
+  {
+    id: 'watch-pixel',
+    name: 'Pixel Watch',
+    note: 'Circular Wear OS host: thin rim, dual crown stack. Shared shell with Face Concepts Pixel chassis.',
+    source: 'watch/ + shared/watch-chassis.css',
+  },
+  {
+    id: 'watch-samsung',
+    name: 'Samsung Gear',
+    note: 'Circular Galaxy/Gear host: rotating bezel ring + side key. Shared shell with Face Concepts Samsung chassis.',
+    source: 'watch/ + shared/watch-chassis.css',
+  },
+  {
+    id: 'watch-pebble',
+    name: 'Pebble',
+    note: 'Soft-rectangle Pebble-style host (~5∶4). Stub polish; Face Concepts Pebble chassis.',
+    source: 'watch/ + shared/watch-chassis.css',
   },
 ];
 
@@ -4347,7 +5873,7 @@ const DRESS_TYPES = [
   {
     id: 'ticks',
     name: 'Hour ticks',
-    note: 'Twelve hour marks (cardinals slightly heavier).',
+    note: 'Twelve hour marks with hands (cardinals slightly heavier).',
   },
   {
     id: 'hands',
@@ -4359,26 +5885,277 @@ const DRESS_TYPES = [
     name: 'Full dress',
     note: 'Ticks, hands, hub, brand, and floor reflect on pale packs.',
   },
+  {
+    id: 'nordic',
+    name: 'Nordic sparse',
+    note: 'Sparse hour ticks, slim white hands, maison mark — Nordic Reflection.',
+  },
+  {
+    id: 'batons',
+    name: 'Baton indices',
+    note: 'Short rectangular baton indices with hands.',
+  },
+  {
+    id: 'railway',
+    name: 'Railway ticks',
+    note: 'Sixty-division railway minute track with heavier hours and hands.',
+  },
+  {
+    id: 'station',
+    name: 'Station Master',
+    note: 'Railway track, thick black H/M, red lollipop seconds — Station Master harvest.',
+  },
+  {
+    id: 'glass',
+    name: 'Glass frost',
+    note: 'Frosted translucent hands, amber second with counterweight, glow hub — glass/.',
+  },
+  {
+    id: 'braun',
+    name: 'Braun',
+    note: 'Upright Arabic, minute pips, white pill hands, orange second/hub — braun/.',
+  },
+  {
+    id: 'rim-sweep',
+    name: 'Rim sweep',
+    note: 'Graduated 60 ticks, Arabic chapter, static rim seconds-progress arc — minimalist/.',
+  },
+  {
+    id: 'lume',
+    name: 'Lume pips',
+    note: 'Luminous hour pips with hands — soft glow dots at the chapter.',
+  },
+  {
+    id: 'chapter',
+    name: 'Arabic chapter',
+    note: 'Printed 1–12 Arabic numerals with hands.',
+  },
+  {
+    id: 'dauphine',
+    name: 'Dauphine hands',
+    note: 'Faceted dauphine blades with hour ticks.',
+  },
+  {
+    id: 'date',
+    name: 'Brand + date',
+    note: 'Hour ticks, hands, brand wordmark, and a date-window stub.',
+  },
 ];
 
+/*
+  Complete watches — case / plate / dress plus independent bezel vs dial materials.
+  suggestBezel / suggestFace / suggestDesk are palette names (may differ from the key).
+  brandStyle: mark | display | bold | quiet — dial wordmark treatment.
+
+  Face Concepts future: /clocks/watch/ studies (digital, modular, abstract, complications)
+  are intended consumers of watch-squircle / watch-pixel / watch-samsung / watch-pebble
+  chassis hosts. Plate/Dress axes will grow beyond classic round analog — keep harvests
+  from painting Face Base as analog-only.
+*/
+const RECIPE_GEOMETRY = {
+  Brass: {
+    suggestCase: 'conic', suggestPlate: 'classic', suggestDress: 'hands',
+    suggestBezel: 'Brass', suggestFace: 'Ivory', suggestDesk: 'Brass', brandStyle: 'mark',
+  },
+  Verdigris: {
+    suggestCase: 'gutters', suggestPlate: 'classic', suggestDress: 'hands',
+    suggestBezel: 'Verdigris', suggestFace: 'Parchment', suggestDesk: 'Verdigris', brandStyle: 'quiet',
+  },
+  'Carnival Dark': {
+    suggestCase: 'sector-rim', suggestPlate: 'sector', suggestDress: 'batons',
+    suggestBezel: 'Carnival Dark', suggestFace: 'Noir', suggestDesk: 'Carnival Dark', brandStyle: 'bold',
+  },
+  'Porcelain Cool': {
+    suggestCase: 'stacked-rim', suggestPlate: 'stacked', suggestDress: 'skagen',
+    suggestBezel: 'Chrome', suggestFace: 'Porcelain Cool', suggestDesk: 'Frost', brandStyle: 'mark',
+  },
+  Frost: {
+    suggestCase: 'skagen-rim', suggestPlate: 'classic', suggestDress: 'skagen',
+    suggestBezel: 'Cool Chrome', suggestFace: 'Frost', suggestDesk: 'Frost', brandStyle: 'mark',
+  },
+  'Blued Steel': {
+    suggestCase: 'slim-wire', suggestPlate: 'enamel-flat', suggestDress: 'hands',
+    suggestBezel: 'Blued Steel', suggestFace: 'Ivory', suggestDesk: 'Slate', brandStyle: 'quiet',
+  },
+  Phosphor: {
+    suggestCase: 'glass-lip', suggestPlate: 'enamel-flat', suggestDress: 'lume',
+    suggestBezel: 'Titanium', suggestFace: 'Phosphor', suggestDesk: 'Night', brandStyle: 'bold',
+  },
+  Gilt: {
+    suggestCase: 'fluted', suggestPlate: 'chapter-ring', suggestDress: 'dauphine',
+    suggestBezel: 'Gilt', suggestFace: 'Ivory', suggestDesk: 'Brass', brandStyle: 'display',
+  },
+  'Iron Red': {
+    suggestCase: 'coin-edge', suggestPlate: 'railroad', suggestDress: 'lume',
+    suggestBezel: 'Iron Red', suggestFace: 'Noir', suggestDesk: 'Iron Red', brandStyle: 'bold',
+  },
+  'Neon Magenta': {
+    suggestCase: 'watch-samsung', suggestPlate: 'classic', suggestDress: 'date',
+    suggestBezel: 'Graphite', suggestFace: 'Neon Magenta', suggestDesk: 'Void', brandStyle: 'mark',
+  },
+  Ivory: {
+    suggestCase: 'fluted', suggestPlate: 'chapter-ring', suggestDress: 'chapter',
+    suggestBezel: 'Brass', suggestFace: 'Ivory', suggestDesk: 'Parchment', brandStyle: 'display',
+  },
+  Blueprint: {
+    suggestCase: 'slim-wire', suggestPlate: 'railroad', suggestDress: 'railway',
+    suggestBezel: 'Chrome', suggestFace: 'Blueprint', suggestDesk: 'Blueprint', brandStyle: 'quiet',
+  },
+  'Pink Enamel': {
+    suggestCase: 'glass-lip', suggestPlate: 'enamel-flat', suggestDress: 'chapter',
+    suggestBezel: 'Gold', suggestFace: 'Pink Enamel', suggestDesk: 'Rose', brandStyle: 'display',
+  },
+  'Ink Black': {
+    suggestCase: 'stacked-rim', suggestPlate: 'open-heart', suggestDress: 'hands',
+    suggestBezel: 'Ink Black', suggestFace: 'Ebony', suggestDesk: 'Noir', brandStyle: 'quiet',
+  },
+  Chrome: {
+    suggestCase: 'slim-wire', suggestPlate: 'enamel-flat', suggestDress: 'hands',
+    suggestBezel: 'Chrome', suggestFace: 'Porcelain Soft', suggestDesk: 'Slate Grey', brandStyle: 'mark',
+  },
+  Graphite: {
+    suggestCase: 'skagen-rim', suggestPlate: 'classic', suggestDress: 'date',
+    suggestBezel: 'Titanium', suggestFace: 'Graphite', suggestDesk: 'Graphite', brandStyle: 'mark',
+  },
+  'Bronze Patina': {
+    suggestCase: 'conic', suggestPlate: 'classic', suggestDress: 'dauphine',
+    suggestBezel: 'Bronze Patina', suggestFace: 'Cream', suggestDesk: 'Bronze Patina', brandStyle: 'display',
+  },
+  Walnut: {
+    suggestCase: 'gutters', suggestPlate: 'classic', suggestDress: 'hands',
+    suggestBezel: 'Brass Warm', suggestFace: 'Walnut', suggestDesk: 'Walnut', brandStyle: 'mark',
+  },
+  Noir: {
+    suggestCase: 'coin-edge', suggestPlate: 'open-heart', suggestDress: 'hands',
+    suggestBezel: 'Noir', suggestFace: 'Ink Black', suggestDesk: 'Noir', brandStyle: 'quiet',
+  },
+  Lume: {
+    suggestCase: 'coin-edge', suggestPlate: 'railroad', suggestDress: 'lume',
+    suggestBezel: 'Titanium', suggestFace: 'Lume', suggestDesk: 'Night', brandStyle: 'bold',
+  },
+  Titanium: {
+    suggestCase: 'skagen-rim', suggestPlate: 'enamel-flat', suggestDress: 'skagen',
+    suggestBezel: 'Titanium', suggestFace: 'Frost', suggestDesk: 'Ash', brandStyle: 'mark',
+  },
+  Emerald: {
+    suggestCase: 'fluted', suggestPlate: 'chapter-ring', suggestDress: 'chapter',
+    suggestBezel: 'Gilt', suggestFace: 'Emerald', suggestDesk: 'Moss', brandStyle: 'display',
+  },
+  'Warm Copper': {
+    suggestCase: 'conic', suggestPlate: 'sector', suggestDress: 'batons',
+    suggestBezel: 'Warm Copper', suggestFace: 'Sand', suggestDesk: 'Warm Copper', brandStyle: 'bold',
+  },
+  Teak: {
+    suggestCase: 'stacked-rim', suggestPlate: 'stacked', suggestDress: 'dauphine',
+    suggestBezel: 'Brass', suggestFace: 'Teak', suggestDesk: 'Teak', brandStyle: 'display',
+  },
+  Midnight: {
+    suggestCase: 'slim-wire', suggestPlate: 'enamel-flat', suggestDress: 'hands',
+    suggestBezel: 'Cool Chrome', suggestFace: 'Midnight', suggestDesk: 'Midnight', brandStyle: 'quiet',
+  },
+  Biolume: {
+    suggestCase: 'glass-lip', suggestPlate: 'enamel-flat', suggestDress: 'lume',
+    suggestBezel: 'Titanium', suggestFace: 'Biolume', suggestDesk: 'Abyss', brandStyle: 'bold',
+  },
+  Rosewood: {
+    suggestCase: 'gutters', suggestPlate: 'classic', suggestDress: 'hands',
+    suggestBezel: 'Gold', suggestFace: 'Rosewood', suggestDesk: 'Rosewood', brandStyle: 'mark',
+  },
+  'Cool Chrome': {
+    suggestCase: 'skagen-rim', suggestPlate: 'classic', suggestDress: 'date',
+    suggestBezel: 'Cool Chrome', suggestFace: 'Porcelain', suggestDesk: 'Fog', brandStyle: 'mark',
+  },
+  Ochre: {
+    suggestCase: 'sector-rim', suggestPlate: 'sector', suggestDress: 'railway',
+    suggestBezel: 'Brass Ember', suggestFace: 'Ochre', suggestDesk: 'Ochre', brandStyle: 'bold',
+  },
+  Void: {
+    suggestCase: 'watch-pixel', suggestPlate: 'classic', suggestDress: 'date',
+    suggestBezel: 'Graphite', suggestFace: 'Void', suggestDesk: 'Void', brandStyle: 'quiet',
+  },
+  Nordic: {
+    suggestCase: 'nordic-rim', suggestPlate: 'enamel-flat', suggestDress: 'nordic',
+    suggestBezel: 'Graphite', suggestFace: 'Nordic', suggestDesk: 'Graphite', brandStyle: 'mark',
+  },
+  Sculpted: {
+    suggestCase: 'sculpted', suggestPlate: 'enamel-flat', suggestDress: 'lume',
+    suggestBezel: 'Sculpted', suggestFace: 'Sculpted', suggestDesk: 'Gold', brandStyle: 'display',
+  },
+  Station: {
+    suggestCase: 'slim-wire', suggestPlate: 'railroad', suggestDress: 'station',
+    suggestBezel: 'Chrome', suggestFace: 'Station', suggestDesk: 'Station', brandStyle: 'quiet',
+  },
+  Glass: {
+    suggestCase: 'glass-lip', suggestPlate: 'enamel-flat', suggestDress: 'glass',
+    suggestBezel: 'Glass', suggestFace: 'Glass', suggestDesk: 'Glass', brandStyle: 'quiet',
+  },
+  Braun: {
+    suggestCase: 'slim-wire', suggestPlate: 'enamel-flat', suggestDress: 'braun',
+    suggestBezel: 'Braun', suggestFace: 'Braun', suggestDesk: 'Braun', brandStyle: 'quiet',
+  },
+  Paper: {
+    suggestCase: 'neumorph', suggestPlate: 'enamel-flat', suggestDress: 'rim-sweep',
+    suggestBezel: 'Paper', suggestFace: 'Paper', suggestDesk: 'Paper', brandStyle: 'quiet',
+  },
+  Ocean: {
+    suggestCase: 'conic', suggestPlate: 'enamel-flat', suggestDress: 'date',
+    suggestBezel: 'Chrome', suggestFace: 'Ocean', suggestDesk: 'Ocean', brandStyle: 'bold',
+  },
+};
+
+/** Representative finish for each bezel-type mini (circle row). */
+const CASE_PREVIEW_FINISH = {
+  conic: 'Brass',
+  gutters: 'Verdigris',
+  'sector-rim': 'Carnival Dark',
+  'stacked-rim': 'Porcelain Cool',
+  'skagen-rim': 'Frost',
+  'nordic-rim': 'Nordic',
+  sculpted: 'Sculpted',
+  neumorph: 'Paper',
+  'slim-wire': 'Blued Steel',
+  'glass-lip': 'Phosphor',
+  fluted: 'Gilt',
+  'coin-edge': 'Iron Red',
+  'watch-squircle': 'Neon Magenta',
+  'watch-pixel': 'Void',
+  'watch-samsung': 'Graphite',
+  'watch-pebble': 'Titanium',
+};
+
+Object.entries(RECIPE_GEOMETRY).forEach(([name, geo]) => {
+  const p = PALETTES.find((x) => x.name === name);
+  if (!p) return;
+  if (geo.suggestCase) p.suggestCase = geo.suggestCase;
+  if (geo.suggestPlate) p.suggestPlate = geo.suggestPlate;
+  if (geo.suggestDress) p.suggestDress = geo.suggestDress;
+  if (geo.suggestBezel) p.suggestBezel = geo.suggestBezel;
+  if (geo.suggestFace) p.suggestFace = geo.suggestFace;
+  if (geo.suggestDesk) p.suggestDesk = geo.suggestDesk;
+  if (geo.brandStyle) p.brandStyle = geo.brandStyle;
+});
+
+const LANDING_WATCHES = Object.keys(RECIPE_GEOMETRY);
+const BRAND_STYLE_CLASSES = ['is-mark', 'is-display', 'is-bold', 'is-quiet'];
+
 const STATION_COPY = {
-  desk: {
+  background: {
     typeHeading: 'Scene',
-    finishHeading: 'Desk / atmosphere',
-    finishNote: 'Background only — metals and woods swap in their own libraries. Does not touch bezel or plate.',
-    note: 'Desk: room light and atmosphere behind the instrument.',
+    finishHeading: 'Scene / atmosphere',
+    finishNote: 'Desk atmosphere only — metals and woods swap in their own libraries. Does not touch bezel or plate.',
+    note: 'Scene: room light and atmosphere behind the instrument.',
   },
   case: {
     typeHeading: 'Bezel type',
     finishHeading: 'Bezel finish',
     finishNote: 'Case metal or wood only. Metals and woods are separate swap-throughs.',
-    note: 'Case: bezel geometry, then bezel material (independent of desk and plate).',
+    note: 'Case: bezel geometry, then bezel material (independent of scene and plate).',
   },
   plate: {
     typeHeading: 'Plate type',
     finishHeading: 'Plate material',
     finishNote: 'Inner face metal or wood. Metals and woods swap separately from the bezel.',
-    note: 'Plate: well type, then face material (independent of desk and bezel).',
+    note: 'Plate: well type, then face material (independent of scene and bezel).',
   },
   dress: {
     typeHeading: 'Dress type',
@@ -4410,7 +6187,7 @@ const ARCHETYPE_TO_KIND = {
   'pigment': 'enamel',
 };
 
-const WOOD_NAME_RE = /teak|walnut|rosewood|oak|mahogany|bamboo|\bwood\b|sepia logogram|file rose/i;
+const WOOD_NAME_RE = /teak|walnut|rosewood|oak|mahogany|bamboo|\bwood\b|sepia ink|dusty rose/i;
 
 /* Finish groups are material archetypes — not source clock filenames. */
 const ARCHETYPE_META = [
@@ -4501,7 +6278,9 @@ if (localStorage.getItem(STORAGE.face) == null) faceIndex = recipeIndex;
 
 let plateIndex = clampIndex(localStorage.getItem(STORAGE.plate), CONSTRUCTIONS.length);
 let station = localStorage.getItem(STORAGE.station) || 'plate';
+if (station === 'desk') station = 'background';
 if (!STATIONS.includes(station)) station = 'plate';
+if (station === 'background') localStorage.setItem(STORAGE.station, 'background');
 let caseTypeIndex = clampIndex(localStorage.getItem(STORAGE.caseType), CASE_TYPES.length);
 let dressTypeIndex = clampIndex(localStorage.getItem(STORAGE.dressType), DRESS_TYPES.length);
 
@@ -4514,7 +6293,6 @@ let kindFilter = {
 };
 
 const dialEl = document.getElementById('dial');
-const badgeName = document.getElementById('badgeName');
 const stationRow = document.getElementById('stationRow');
 const stationNote = document.getElementById('stationNote');
 const typeHeading = document.getElementById('typeHeading');
@@ -4526,13 +6304,121 @@ const finishList = document.getElementById('finishList');
 const recipeText = document.getElementById('recipeText');
 const tokenDump = document.getElementById('tokenDump');
 const strip = document.getElementById('strip');
+const bezelStrip = document.getElementById('bezelStrip');
+const rimStrip = document.getElementById('rimStrip');
+const materialStrip = document.getElementById('materialStrip');
+const dressStrip = document.getElementById('dressStrip');
+const caseStrip = bezelStrip; /* legacy alias */
 const srLive = document.getElementById('sr-live');
 const stage = document.getElementById('stage');
 const sectorField = document.getElementById('sectorField');
-const hintEl = document.getElementById('hint');
 const dressTicks = document.getElementById('dressTicks');
+const dressIndices = document.getElementById('dressIndices');
 const dressBrand = document.getElementById('dressBrand');
+const stageThemeLabel = document.getElementById('stageThemeLabel');
+const stageCaseTypeLabel = document.getElementById('stageCaseTypeLabel');
+const stagePlateTypeLabel = document.getElementById('stagePlateTypeLabel');
+const stageDressTypeLabel = document.getElementById('stageDressTypeLabel');
+const stageSceneLabel = document.getElementById('stageSceneLabel');
+const stageKindLabel = document.getElementById('stageKindLabel');
+const dockLegend = document.getElementById('dockLegend');
+const dockStepLabel = document.getElementById('dockStepLabel');
+const dockStepHint = document.getElementById('dockStepHint');
+const btnRandom = document.getElementById('btnRandom');
+const btnDimPrev = document.getElementById('btnDimPrev');
+const btnDimNext = document.getElementById('btnDimNext');
+const btnCustomize = document.getElementById('btnCustomize');
+const labPanel = document.getElementById('labPanel');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const LAB_MODE_KEY = 'facebase.labOpen';
+function isLabOpen() {
+  return document.body.classList.contains('lab-open');
+}
+function setLabOpen(open, { persist = true } = {}) {
+  document.body.classList.toggle('lab-open', open);
+  if (labPanel) {
+    if (open) labPanel.removeAttribute('hidden');
+    else labPanel.setAttribute('hidden', '');
+  }
+  if (btnCustomize) {
+    btnCustomize.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btnCustomize.textContent = open ? 'Close' : 'Lab';
+  }
+  if (persist) {
+    try {
+      sessionStorage.setItem(LAB_MODE_KEY, open ? '1' : '0');
+    } catch (_) { /* ignore */ }
+  }
+}
+function restoreLabMode() {
+  let open = false;
+  try {
+    open = sessionStorage.getItem(LAB_MODE_KEY) === '1';
+  } catch (_) { /* ignore */ }
+  setLabOpen(open, { persist: false });
+}
+
+/** Armed legend dimension for the single stepper / ←→ / wheel. */
+const DIM_LABELS = {
+  case: 'Case',
+  plate: 'Plate',
+  dress: 'Dress',
+  scene: 'Scene',
+  finish: 'Finish',
+  kind: 'Kind',
+};
+let armedDim = 'finish';
+const DIM_ORDER = ['case', 'plate', 'dress', 'scene', 'finish', 'kind'];
+
+/** Compact dock label for type / construction names. */
+function dockShortName(item) {
+  if (!item) return '—';
+  if (item.short) return item.short;
+  const byId = {
+    conic: 'Conic',
+    gutters: 'Annular',
+    'sector-rim': 'Sector',
+    'stacked-rim': 'Stacked',
+    'skagen-rim': 'Flat',
+    'nordic-rim': 'Nordic',
+    sculpted: 'Sculpted',
+    neumorph: 'Neo',
+    'slim-wire': 'Slim',
+    'glass-lip': 'Glass',
+    fluted: 'Fluted',
+    'coin-edge': 'Coin',
+    'watch-squircle': 'Watch',
+    'watch-pixel': 'Pixel',
+    'watch-samsung': 'Samsung',
+    'watch-pebble': 'Pebble',
+    classic: 'Classic',
+    sector: 'Sector',
+    stacked: 'Stacked',
+    'chapter-ring': 'Chapter',
+    railroad: 'Railroad',
+    'open-heart': 'Open',
+    'enamel-flat': 'Enamel',
+    none: 'None',
+    ticks: 'Ticks',
+    hands: 'Hands',
+    skagen: 'Full',
+    nordic: 'Nordic',
+    batons: 'Batons',
+    railway: 'Railway',
+    station: 'Station',
+    glass: 'Glass',
+    braun: 'Braun',
+    'rim-sweep': 'Rim',
+    lume: 'Lume',
+    chapter: 'Arabic',
+    dauphine: 'Dauphine',
+    date: 'Date',
+  };
+  if (item.id && byId[item.id]) return byId[item.id];
+  const n = String(item.name || '');
+  return n.split(/[\s+/]+/)[0] || n || '—';
+}
 
 let scrubTimer = null;
 let spaceHoldTimer = null;
@@ -4554,7 +6440,7 @@ function setAxisIndex(axis, i) {
 }
 
 function stationAxis() {
-  if (station === 'desk') return 'desk';
+  if (station === 'background') return 'desk';
   if (station === 'case') return 'bezel';
   if (station === 'dress') return 'dress';
   return 'face';
@@ -4597,12 +6483,57 @@ function buildSectorSpokes() {
 }
 
 function buildDressTicks() {
+  const dressId = DRESS_TYPES[dressTypeIndex].id;
   dressTicks.innerHTML = '';
+  if (dressIndices) dressIndices.innerHTML = '';
+
+  if (dressId === 'chapter' || dressId === 'braun' || dressId === 'glass' || dressId === 'rim-sweep') {
+    for (let i = 1; i <= 12; i++) {
+      const num = document.createElement('span');
+      num.className = 'dress-numeral';
+      num.textContent = String(i);
+      const lift = dressId === 'braun' ? 0.40 : (i % 3 === 0 ? 0.34 : 0.355);
+      num.style.transform =
+        `rotateZ(${i * 30}deg) translate3d(0, calc(var(--dial-size) * -${lift}), 0) rotateZ(${-i * 30}deg)`;
+      dressIndices.appendChild(num);
+    }
+    if (dressId === 'chapter') return;
+    if (dressId === 'glass') return;
+  }
+
+  if (dressId === 'railway' || dressId === 'station' || dressId === 'rim-sweep' || dressId === 'braun') {
+    for (let i = 0; i < 60; i++) {
+      const tick = document.createElement('div');
+      let cls = 'dress-tick';
+      if (i % 5 === 0) cls += i % 15 === 0 ? ' cardinal' : ' major';
+      tick.className = cls;
+      const lift = i % 5 === 0 ? (i % 15 === 0 ? 0.375 : 0.385) : 0.392;
+      tick.style.transform =
+        `rotateZ(${i * 6}deg) translate3d(0, calc(var(--dial-size) * -${lift}), 0)`;
+      dressTicks.appendChild(tick);
+    }
+    return;
+  }
+
+  if (dressId === 'lume') {
+    for (let i = 1; i <= 12; i++) {
+      const tick = document.createElement('div');
+      tick.className = 'dress-tick' + (i % 3 === 0 ? ' cardinal' : '');
+      tick.style.transform =
+        `rotateZ(${i * 30}deg) translate3d(0, calc(var(--dial-size) * -0.37), 0)`;
+      dressTicks.appendChild(tick);
+    }
+    return;
+  }
+
+  if (dressId === 'none') return;
+
   for (let i = 1; i <= 12; i++) {
     const tick = document.createElement('div');
     tick.className = 'dress-tick' + (i % 3 === 0 ? ' cardinal' : '');
+    const lift = dressId === 'batons' ? 0.365 : 0.38;
     tick.style.transform =
-      `rotateZ(${i * 30}deg) translate3d(0, calc(var(--dial-size) * -0.38), 0)`;
+      `rotateZ(${i * 30}deg) translate3d(0, calc(var(--dial-size) * -${lift}), 0)`;
     dressTicks.appendChild(tick);
   }
 }
@@ -4658,7 +6589,13 @@ function syncDialClasses() {
     'case-' + caseType.id,
     'dress-' + dressType.id,
   ].join(' ');
-  dialEl.dataset.armed = station === 'desk' ? 'case' : station;
+  dialEl.dataset.armed = station;
+  buildDressTicks();
+  const dressDateEl = document.getElementById('dressDate');
+  if (dressDateEl) {
+    const span = dressDateEl.querySelector('span');
+    if (span) span.textContent = String(new Date().getDate());
+  }
 }
 
 function persistAxes() {
@@ -4673,10 +6610,13 @@ function applyMaterials() {
   const desk = PALETTES[deskIndex];
   const bezel = PALETTES[bezelIndex];
   const face = PALETTES[faceIndex];
-  document.body.className = face.body;
+  /* Preserve lab-open — assigning className wholesale was closing the sidebar. */
+  const keepLab = document.body.classList.contains('lab-open');
+  document.body.className = face.body || '';
+  if (keepLab) document.body.classList.add('lab-open');
   const root = document.documentElement.style;
 
-  /* Desk / atmosphere */
+  /* Background / atmosphere */
   root.setProperty('--bg', desk.bg);
   root.setProperty('--bg-mid', desk.bgMid);
   root.setProperty('--bg-edge', desk.bgEdge);
@@ -4707,8 +6647,12 @@ function applyMaterials() {
   root.setProperty('--paper-line', `color-mix(in srgb, ${face.on} 10%, transparent)`);
 
   applySkagenVars(bezel, face);
-  badgeName.textContent = face.short;
-  dressBrand.textContent = face.short;
+  if (dressBrand) {
+    dressBrand.textContent = face.short || face.name;
+    BRAND_STYLE_CLASSES.forEach((c) => dressBrand.classList.remove(c));
+    const style = (PALETTES[recipeIndex] && PALETTES[recipeIndex].brandStyle) || 'mark';
+    dressBrand.classList.add(`is-${style}`);
+  }
   persistAxes();
   buildFinishList();
   syncDialClasses();
@@ -4723,8 +6667,29 @@ function applyPlate() {
   announce();
 }
 
+/**
+ * Fluted / coin-edge are metal grammars in watch practice.
+ * Soft-bias the bezel Kind filter to Metals (keep current metal finish;
+ * otherwise pick the first metal). Does not hard-forbid wood.
+ * @returns {boolean} true if bezelIndex changed (caller should applyMaterials)
+ */
+function preferMetalBezelForCaseType() {
+  const id = CASE_TYPES[caseTypeIndex] && CASE_TYPES[caseTypeIndex].id;
+  if (id !== 'fluted' && id !== 'coin-edge') return false;
+  kindFilter.bezel = 'metal';
+  if (PALETTES[bezelIndex].kind === 'metal') return false;
+  const metals = KIND_INDICES.metal;
+  if (!metals || !metals.length) return false;
+  bezelIndex = metals[0];
+  return true;
+}
+
 function applyCaseType() {
   localStorage.setItem(STORAGE.caseType, String(caseTypeIndex));
+  if (preferMetalBezelForCaseType()) {
+    applyMaterials();
+    return;
+  }
   syncDialClasses();
   updateChrome();
   announce();
@@ -4764,7 +6729,7 @@ function tokenBlock() {
   const lines = [
     `/* Face Base axes — recipe: ${recipe.name}${customized ? ' (customized)' : ''} */`,
     '',
-    `/* desk — ${desk.name} (${kindLabel(desk.kind)}) */`,
+    `/* scene — ${desk.name} (${kindLabel(desk.kind)}) */`,
     `--bg: ${desk.bg};`,
     `--bg-mid: ${desk.bgMid};`,
     `--bg-edge: ${desk.bgEdge};`,
@@ -4800,8 +6765,8 @@ function tokenBlock() {
 }
 
 function currentTypeMeta() {
-  if (station === 'desk') {
-    return { list: [{ id: 'scene', name: 'Atmosphere', note: 'No geometry — desk is scene only.' }], index: 0, label: 'Atmosphere' };
+  if (station === 'background') {
+    return { list: [{ id: 'scene', name: 'Atmosphere', note: 'No geometry — background is scene only.' }], index: 0, label: 'Atmosphere' };
   }
   if (station === 'case') {
     return { list: CASE_TYPES, index: caseTypeIndex, label: CASE_TYPES[caseTypeIndex].name };
@@ -4822,12 +6787,12 @@ function buildTypeList() {
     btn.dataset.index = String(i);
     btn.textContent = item.name;
     btn.title = item.note || item.recipe || '';
-    if (station === 'desk') {
+    if (station === 'background') {
       btn.disabled = true;
       btn.setAttribute('aria-disabled', 'true');
     }
     btn.addEventListener('click', () => {
-      if (station === 'desk') return;
+      if (station === 'background') return;
       if (station === 'case') {
         caseTypeIndex = i;
         applyCaseType();
@@ -4862,8 +6827,8 @@ function updateChrome() {
   stationNote.textContent = copy.note;
 
   recipeText.innerHTML =
-    `<strong>Station ${station}</strong><br>` +
-    `<strong>Desk</strong> ${desk.name} <span style="opacity:.7">← ${kindLabel(desk.kind)}</span><br>` +
+    `<strong>Station ${STATION_LABELS[station] || station}</strong><br>` +
+    `<strong>Scene</strong> ${desk.name} <span style="opacity:.7">← ${kindLabel(desk.kind)}</span><br>` +
     `<strong>Bezel</strong> ${bezel.name} <span style="opacity:.7">← ${kindLabel(bezel.kind)} · ${caseType.name}</span><br>` +
     `<strong>Plate</strong> ${face.name} <span style="opacity:.7">← ${kindLabel(face.kind)} · ${plate.name}</span><br>` +
     plate.recipe.replace(/\n/g, '<br>') + '<br><br>' +
@@ -4902,18 +6867,110 @@ function updateChrome() {
     btn.setAttribute('aria-selected', on ? 'true' : 'false');
   });
 
-  strip.querySelectorAll('.mini').forEach((btn, i) => {
-    btn.classList.toggle('active', i === recipeIndex);
+  strip.querySelectorAll('.mini').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.index) === recipeIndex);
   });
+  if (bezelStrip) {
+    bezelStrip.querySelectorAll('.mini.mini-case').forEach((btn) => {
+      const on = Number(btn.dataset.index) === caseTypeIndex;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if (rimStrip) {
+    rimStrip.querySelectorAll('.mini.mini-rim').forEach((btn) => {
+      const on = Number(btn.dataset.index) === bezelIndex;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if (materialStrip) {
+    materialStrip.querySelectorAll('.mini.mini-material').forEach((btn) => {
+      const on = Number(btn.dataset.index) === faceIndex;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if (dressStrip) {
+    dressStrip.querySelectorAll('.mini.mini-dress').forEach((btn) => {
+      const on = Number(btn.dataset.index) === dressTypeIndex;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
 
-  if (hintEl) {
-    hintEl.textContent =
-      `1–4 ${station} · T type · Space/P ${km.label} ${km.finishPos}/${km.finishCount} · [ ] kind · strip = recipe`;
+  const stationName = STATION_LABELS[station] || station;
+  const caseShort = dockShortName(caseType);
+  const plateShort = dockShortName(plate);
+  const dressShort = dockShortName(dress);
+  const sceneShort = desk.short || desk.name;
+  const finishName = PALETTES[activeFinish].short || PALETTES[activeFinish].name;
+  const kindName = km.label;
+  const dimLabel = DIM_LABELS[armedDim] || 'Finish';
+
+  if (stageCaseTypeLabel) {
+    stageCaseTypeLabel.textContent = caseShort;
+    stageCaseTypeLabel.parentElement.title = `Case type: ${caseType.name}`;
+  }
+  if (stagePlateTypeLabel) {
+    stagePlateTypeLabel.textContent = plateShort;
+    stagePlateTypeLabel.parentElement.title = `Plate type: ${plate.name}`;
+  }
+  if (stageDressTypeLabel) {
+    stageDressTypeLabel.textContent = dressShort;
+    stageDressTypeLabel.parentElement.title = `Dress type: ${dress.name}`;
+  }
+  if (stageSceneLabel) {
+    stageSceneLabel.textContent = sceneShort;
+    stageSceneLabel.parentElement.title = `Scene: ${desk.name}`;
+  }
+  if (stageThemeLabel) {
+    stageThemeLabel.textContent = finishName;
+    stageThemeLabel.parentElement.title = `${stationName} finish: ${PALETTES[activeFinish].name}`;
+  }
+  if (stageKindLabel) {
+    stageKindLabel.textContent = kindName;
+    stageKindLabel.parentElement.title = `${kindName} · ${km.finishPos}/${km.finishCount}`;
+  }
+
+  if (dockLegend) {
+    const legendNames = {
+      case: `Case ${caseShort}`,
+      plate: `Plate ${plateShort}`,
+      dress: `Dress ${dressShort}`,
+      scene: `Scene ${sceneShort}`,
+      finish: `Finish ${finishName}`,
+      kind: `Kind ${kindName}`,
+    };
+    dockLegend.querySelectorAll('.legend-slot[data-dim]').forEach((slot) => {
+      const dim = slot.dataset.dim;
+      const on = dim === armedDim;
+      slot.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const name = legendNames[dim] || dim;
+      slot.setAttribute('aria-label', on ? `Armed ${name}` : `Arm ${name}`);
+    });
+  }
+
+  if (dockStepLabel) dockStepLabel.textContent = dimLabel;
+  if (dockStepHint) {
+    dockStepHint.textContent =
+      armedDim === 'kind'
+        ? `${km.kindPos}/${km.kindCount}`
+        : armedDim === 'finish' || armedDim === 'scene'
+          ? `${km.finishPos}/${km.finishCount} · Shift kind`
+          : 'Shift · kind';
+  }
+
+  if (btnDimPrev) {
+    btnDimPrev.setAttribute('aria-label', `Previous ${dimLabel.toLowerCase()}`);
+  }
+  if (btnDimNext) {
+    btnDimNext.setAttribute('aria-label', `Next ${dimLabel.toLowerCase()}`);
   }
 
   stage.setAttribute(
     'aria-label',
-    `Face base. Station ${station}. Desk ${desk.name}. Bezel ${bezel.name}. Plate ${face.name}. Case ${caseType.name}.`
+    `Face base. Station ${STATION_LABELS[station] || station}. Scene ${desk.name}. Bezel ${bezel.name}. Plate ${face.name}. Case ${caseType.name}.`
   );
 
   const activeMini = strip.querySelector('.mini.active');
@@ -4930,21 +6987,113 @@ function announce() {
   const desk = PALETTES[deskIndex];
   const bezel = PALETTES[bezelIndex];
   const face = PALETTES[faceIndex];
+  const plate = CONSTRUCTIONS[plateIndex];
+  const caseType = CASE_TYPES[caseTypeIndex];
+  const dress = DRESS_TYPES[dressTypeIndex];
   const km = kindMetaForAxis();
+  const axis = stationAxis() === 'dress' ? 'face' : stationAxis();
+  const finishName = PALETTES[axisIndex(axis)].short || PALETTES[axisIndex(axis)].name;
   srLive.textContent =
-    `Station ${station}. Desk ${desk.name}. Bezel ${bezel.name}. Plate ${face.name}. ` +
-    `Kind ${km.label}, ${km.finishPos} of ${km.finishCount}.`;
+    `Case ${dockShortName(caseType)}. Plate ${dockShortName(plate)}. Dress ${dockShortName(dress)}. ` +
+    `Finish ${finishName}. Kind ${km.label}. Scene ${desk.short || desk.name}. ` +
+    `Station ${STATION_LABELS[station] || station}. Bezel ${bezel.name}. Plate finish ${face.name}.`;
+}
+
+function landingWatchIndices() {
+  return LANDING_WATCHES
+    .map((name) => PALETTES.findIndex((p) => p.name === name))
+    .filter((i) => i >= 0);
+}
+
+function pickLandingWatch({ avoidCurrent = false } = {}) {
+  const idxs = landingWatchIndices();
+  if (!idxs.length) {
+    applyMaterials();
+    return;
+  }
+  let i = idxs[Math.floor(Math.random() * idxs.length)];
+  if (avoidCurrent && idxs.length > 1) {
+    let guard = 0;
+    while (i === recipeIndex && guard++ < 12) {
+      i = idxs[Math.floor(Math.random() * idxs.length)];
+    }
+  }
+  selectRecipe(i);
+}
+
+function randomArrangement() {
+  pickLandingWatch({ avoidCurrent: true });
+}
+
+function findTypeIndex(list, id) {
+  if (!id) return -1;
+  return list.findIndex((item) => item.id === id);
+}
+
+/** Apply optional suggestCase / suggestPlate / suggestDress from a recipe pack. */
+function applyRecipeGeometry(p) {
+  if (!p) return;
+  const caseAt = findTypeIndex(CASE_TYPES, p.suggestCase);
+  if (caseAt >= 0) {
+    caseTypeIndex = caseAt;
+    localStorage.setItem(STORAGE.caseType, String(caseTypeIndex));
+  }
+  const plateAt = findTypeIndex(CONSTRUCTIONS, p.suggestPlate);
+  if (plateAt >= 0) {
+    plateIndex = plateAt;
+    localStorage.setItem(STORAGE.plate, String(plateIndex));
+  }
+  const dressAt = findTypeIndex(DRESS_TYPES, p.suggestDress);
+  if (dressAt >= 0) {
+    dressTypeIndex = dressAt;
+    localStorage.setItem(STORAGE.dressType, String(dressTypeIndex));
+  }
+  /* Soft metal bias only when the recipe did not pin a bezel material. */
+  if (!p.suggestBezel) preferMetalBezelForCaseType();
+}
+
+function paletteIndexByName(name) {
+  if (!name) return -1;
+  return PALETTES.findIndex((p) => p.name === name);
+}
+
+function resolvePaletteIndex(name, fallback) {
+  const i = paletteIndexByName(name);
+  return i >= 0 ? i : fallback;
+}
+
+function recipeStripTitle(p) {
+  const bits = [`Watch · ${kindLabel(p.kind)} · ${p.name}`];
+  const hints = [];
+  if (p.suggestCase) {
+    const c = CASE_TYPES.find((x) => x.id === p.suggestCase);
+    if (c) hints.push(`${dockShortName(c)} case`);
+  }
+  if (p.suggestBezel) hints.push(`${p.suggestBezel} bezel`);
+  if (p.suggestFace) hints.push(`${p.suggestFace} dial`);
+  if (p.suggestPlate) {
+    const pl = CONSTRUCTIONS.find((x) => x.id === p.suggestPlate);
+    if (pl) hints.push(`${dockShortName(pl)} plate`);
+  }
+  if (p.suggestDress) {
+    const d = DRESS_TYPES.find((x) => x.id === p.suggestDress);
+    if (d) hints.push(`${dockShortName(d)} dress`);
+  }
+  if (hints.length) bits.push(hints.join(' · '));
+  return bits.join(' — ');
 }
 
 function selectRecipe(i) {
   recipeIndex = ((i % PALETTES.length) + PALETTES.length) % PALETTES.length;
-  deskIndex = recipeIndex;
-  bezelIndex = recipeIndex;
-  faceIndex = recipeIndex;
+  const p = PALETTES[recipeIndex];
+  deskIndex = resolvePaletteIndex(p.suggestDesk, recipeIndex);
+  bezelIndex = resolvePaletteIndex(p.suggestBezel, recipeIndex);
+  faceIndex = resolvePaletteIndex(p.suggestFace, recipeIndex);
   kindFilter.desk = PALETTES[deskIndex].kind;
   kindFilter.bezel = PALETTES[bezelIndex].kind;
   kindFilter.face = PALETTES[faceIndex].kind;
   kindFilter.dress = PALETTES[faceIndex].kind;
+  applyRecipeGeometry(p);
   applyMaterials();
 }
 
@@ -4990,7 +7139,7 @@ function cycleStation(dir) {
 }
 
 function cycleType(dir) {
-  if (station === 'desk') return;
+  if (station === 'background') return;
   if (station === 'case') {
     caseTypeIndex = (caseTypeIndex + dir + CASE_TYPES.length) % CASE_TYPES.length;
     applyCaseType();
@@ -5006,6 +7155,45 @@ function cycleType(dir) {
 function cyclePlateType(dir) {
   plateIndex = (plateIndex + dir + CONSTRUCTIONS.length) % CONSTRUCTIONS.length;
   applyPlate();
+}
+
+function cycleCaseType(dir) {
+  caseTypeIndex = (caseTypeIndex + dir + CASE_TYPES.length) % CASE_TYPES.length;
+  applyCaseType();
+}
+
+function cycleDressType(dir) {
+  dressTypeIndex = (dressTypeIndex + dir + DRESS_TYPES.length) % DRESS_TYPES.length;
+  applyDressType();
+}
+
+function setArmedDim(dim) {
+  if (!DIM_LABELS[dim]) return;
+  armedDim = dim;
+  /* Arming a layer key also focuses that station so finish/kind match the axis. */
+  if (dim === 'case' || dim === 'plate' || dim === 'dress') {
+    if (station !== dim) setStation(dim);
+    else updateChrome();
+  } else if (dim === 'scene') {
+    if (station !== 'background') setStation('background');
+    else updateChrome();
+  } else {
+    updateChrome();
+  }
+}
+
+function cycleArmedDimension(dir, shiftKind) {
+  if (shiftKind || armedDim === 'kind') {
+    cycleKind(dir);
+    return;
+  }
+  if (armedDim === 'case') cycleCaseType(dir);
+  else if (armedDim === 'plate') cyclePlateType(dir);
+  else if (armedDim === 'dress') cycleDressType(dir);
+  else if (armedDim === 'scene') {
+    if (station !== 'background') setStation('background');
+    cycleFinishWithinKind(dir);
+  } else cycleFinishWithinKind(dir);
 }
 
 function buildKindList() {
@@ -5039,7 +7227,7 @@ function buildFinishList() {
     btn.setAttribute('role', 'option');
     btn.dataset.index = String(i);
     let swatch;
-    if (axis === 'desk') {
+    if (axis === 'desk' || station === 'background') {
       swatch = `linear-gradient(135deg,${p.bgMid},${p.bgEdge})`;
     } else if (axis === 'case' || axis === 'bezel') {
       swatch = `linear-gradient(135deg,${p.bezelHi},${p.bezelLo})`;
@@ -5054,24 +7242,293 @@ function buildFinishList() {
   });
 }
 
+function stripRecipeOrder() {
+  return [...strip.querySelectorAll('.mini')].map((btn) => Number(btn.dataset.index));
+}
+
+function stepStripRecipe(delta) {
+  const order = stripRecipeOrder();
+  if (!order.length) return;
+  let pos = order.indexOf(recipeIndex);
+  if (pos < 0) pos = 0;
+  const next = order[(pos + delta + order.length) % order.length];
+  selectRecipe(next);
+}
+
+function miniBezelHtml(bezelP, faceP) {
+  const b = bezelP || PALETTES[0];
+  const f = faceP || b;
+  return (
+    `<span class="m-bezel" style="background:conic-gradient(from 210deg,${b.bezelLo},${b.bezelHi} 18%,${b.bezelMid} 36%,${b.bezelLo} 52%,${b.bezelHi} 68%,${b.bezelMid} 84%,${b.bezelLo})"></span>` +
+    `<span class="m-face" style="background:radial-gradient(circle at 32% 28%,${f.faceHi},${f.faceMid} 42%,${f.face} 78%)"></span>`
+  );
+}
+
+function watchMaterialPair(p) {
+  const bezelP = PALETTES[resolvePaletteIndex(p.suggestBezel, PALETTES.indexOf(p))] || p;
+  const faceP = PALETTES[resolvePaletteIndex(p.suggestFace, PALETTES.indexOf(p))] || p;
+  return { bezelP, faceP };
+}
+
+function materialIndices() {
+  const names = [];
+  const seen = new Set();
+  LANDING_WATCHES.forEach((watchName) => {
+    const p = PALETTES.find((x) => x.name === watchName);
+    if (!p) return;
+    const faceName = p.suggestFace || p.name;
+    if (seen.has(faceName)) return;
+    const i = paletteIndexByName(faceName);
+    if (i < 0) return;
+    seen.add(faceName);
+    names.push(i);
+  });
+  return names;
+}
+
+function rimIndices() {
+  const names = [];
+  const seen = new Set();
+  LANDING_WATCHES.forEach((watchName) => {
+    const p = PALETTES.find((x) => x.name === watchName);
+    if (!p) return;
+    const rimName = p.suggestBezel || p.name;
+    if (seen.has(rimName)) return;
+    const i = paletteIndexByName(rimName);
+    if (i < 0) return;
+    seen.add(rimName);
+    names.push(i);
+  });
+  return names;
+}
+
+/** Keep bottom watch highlight aligned with current case + rim + dial + dress. */
+function syncNearestWatch({ applyFull = false } = {}) {
+  const idxs = landingWatchIndices();
+  if (!idxs.length) return;
+  const caseId = CASE_TYPES[caseTypeIndex] && CASE_TYPES[caseTypeIndex].id;
+  const faceName = PALETTES[faceIndex] && PALETTES[faceIndex].name;
+  const rimName = PALETTES[bezelIndex] && PALETTES[bezelIndex].name;
+  const dressId = DRESS_TYPES[dressTypeIndex] && DRESS_TYPES[dressTypeIndex].id;
+  let best = idxs[0];
+  let bestScore = -1;
+  idxs.forEach((i) => {
+    const p = PALETTES[i];
+    let score = 0;
+    if (p.suggestCase === caseId) score += 3;
+    if ((p.suggestFace || p.name) === faceName) score += 3;
+    if ((p.suggestBezel || p.name) === rimName) score += 3;
+    if (p.suggestDress === dressId) score += 2;
+    if (score > bestScore) {
+      bestScore = score;
+      best = i;
+    }
+  });
+  if (applyFull) {
+    selectRecipe(best);
+    return;
+  }
+  if (best === recipeIndex) {
+    updateChrome();
+    return;
+  }
+  recipeIndex = best;
+  localStorage.setItem(STORAGE.recipe, String(recipeIndex));
+  updateChrome();
+}
+
+function selectMaterial(i) {
+  faceIndex = ((i % PALETTES.length) + PALETTES.length) % PALETTES.length;
+  kindFilter.face = PALETTES[faceIndex].kind;
+  kindFilter.dress = PALETTES[faceIndex].kind;
+  applyMaterials();
+  syncNearestWatch();
+}
+
+function selectRim(i) {
+  bezelIndex = ((i % PALETTES.length) + PALETTES.length) % PALETTES.length;
+  kindFilter.bezel = PALETTES[bezelIndex].kind;
+  applyMaterials();
+  syncNearestWatch();
+}
+
+function cycleMaterial(dir) {
+  const order = materialIndices();
+  if (!order.length) return;
+  let pos = order.indexOf(faceIndex);
+  if (pos < 0) pos = 0;
+  selectMaterial(order[(pos + dir + order.length) % order.length]);
+}
+
+function selectDress(i) {
+  dressTypeIndex = ((i % DRESS_TYPES.length) + DRESS_TYPES.length) % DRESS_TYPES.length;
+  applyDressType();
+  syncNearestWatch();
+}
+
+function buildBezelStrip() {
+  if (!bezelStrip) return;
+  bezelStrip.innerHTML = '';
+  const label = document.createElement('span');
+  label.className = 'strip-group-label';
+  label.textContent = 'Case';
+  label.setAttribute('aria-hidden', 'true');
+  bezelStrip.appendChild(label);
+
+  CASE_TYPES.forEach((item, i) => {
+    const finishName = CASE_PREVIEW_FINISH[item.id];
+    const p = (finishName && PALETTES.find((x) => x.name === finishName)) || PALETTES[0];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini mini-case';
+    btn.dataset.index = String(i);
+    btn.dataset.case = item.id;
+    btn.title = `${dockShortName(item)} — ${item.note || item.name}`;
+    btn.setAttribute('aria-label', `Case ${item.name}`);
+    btn.setAttribute('aria-pressed', i === caseTypeIndex ? 'true' : 'false');
+    if (i === caseTypeIndex) btn.classList.add('active');
+    btn.innerHTML = miniBezelHtml(p, p);
+    btn.addEventListener('click', () => {
+      caseTypeIndex = i;
+      applyCaseType();
+      syncNearestWatch();
+    });
+    bezelStrip.appendChild(btn);
+  });
+}
+
+function buildRimStrip() {
+  if (!rimStrip) return;
+  rimStrip.innerHTML = '';
+  const label = document.createElement('span');
+  label.className = 'strip-group-label';
+  label.textContent = 'Rim';
+  label.setAttribute('aria-hidden', 'true');
+  rimStrip.appendChild(label);
+
+  rimIndices().forEach((i) => {
+    const p = PALETTES[i];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini mini-rim';
+    btn.dataset.index = String(i);
+    btn.title = `Bezel rim · ${p.name}`;
+    btn.setAttribute('aria-label', `Rim ${p.name}`);
+    btn.setAttribute('aria-pressed', i === bezelIndex ? 'true' : 'false');
+    if (i === bezelIndex) btn.classList.add('active');
+    btn.innerHTML = miniBezelHtml(p, p);
+    btn.addEventListener('click', () => selectRim(i));
+    rimStrip.appendChild(btn);
+  });
+}
+
+function buildMaterialStrip() {
+  if (!materialStrip) return;
+  materialStrip.innerHTML = '';
+  const label = document.createElement('span');
+  label.className = 'strip-group-label';
+  label.textContent = 'Dial';
+  label.setAttribute('aria-hidden', 'true');
+  materialStrip.appendChild(label);
+
+  materialIndices().forEach((i) => {
+    const p = PALETTES[i];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini mini-material';
+    btn.dataset.index = String(i);
+    btn.title = `Dial material · ${p.name}`;
+    btn.setAttribute('aria-label', `Dial ${p.name}`);
+    btn.setAttribute('aria-pressed', i === faceIndex ? 'true' : 'false');
+    if (i === faceIndex) btn.classList.add('active');
+    btn.innerHTML = miniBezelHtml(p, p);
+    btn.addEventListener('click', () => selectMaterial(i));
+    materialStrip.appendChild(btn);
+  });
+}
+
+function buildDressStrip() {
+  if (!dressStrip) return;
+  dressStrip.innerHTML = '';
+  const label = document.createElement('span');
+  label.className = 'strip-group-label';
+  label.textContent = 'Dress';
+  label.setAttribute('aria-hidden', 'true');
+  dressStrip.appendChild(label);
+
+  DRESS_TYPES.forEach((item, i) => {
+    if (item.id === 'none') return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini mini-dress';
+    btn.dataset.index = String(i);
+    btn.textContent = dockShortName(item);
+    btn.title = item.note || item.name;
+    btn.setAttribute('aria-label', `Dress ${item.name}`);
+    btn.setAttribute('aria-pressed', i === dressTypeIndex ? 'true' : 'false');
+    if (i === dressTypeIndex) btn.classList.add('active');
+    btn.addEventListener('click', () => selectDress(i));
+    dressStrip.appendChild(btn);
+  });
+}
+
+function buildAxisStrip() {
+  buildBezelStrip();
+  buildRimStrip();
+  buildMaterialStrip();
+  buildDressStrip();
+}
+
+function buildCaseStrip() {
+  buildAxisStrip();
+}
+
+function bindStripWheelScroll(el) {
+  if (!el) return;
+  el.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!dx) return;
+    el.scrollLeft += dx;
+  }, { passive: false });
+}
+
 function buildStrip() {
   strip.innerHTML = '';
-  PALETTES.forEach((p, i) => {
+  const idxs = landingWatchIndices();
+  const group = document.createElement('div');
+  group.className = 'strip-group';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'Complete watches');
+
+  const label = document.createElement('span');
+  label.className = 'strip-group-label';
+  label.textContent = 'Watches';
+  label.setAttribute('aria-hidden', 'true');
+  group.appendChild(label);
+
+  idxs.forEach((i) => {
+    const p = PALETTES[i];
+    const { bezelP, faceP } = watchMaterialPair(p);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mini';
-    btn.title = `Recipe · ${kindLabel(p.kind)} · ${p.name}`;
-    btn.setAttribute('aria-label', `Apply recipe ${p.name}`);
+    btn.title = recipeStripTitle(p);
+    const geoHint = p.suggestCase
+      ? ` (${dockShortName(CASE_TYPES.find((c) => c.id === p.suggestCase) || { name: p.suggestCase })} case)`
+      : '';
+    btn.setAttribute('aria-label', `Apply watch ${p.name}${geoHint}`);
     btn.dataset.index = String(i);
-    btn.innerHTML =
-      `<span class="m-bezel" style="background:conic-gradient(from 210deg,${p.bezelLo},${p.bezelHi} 18%,${p.bezelMid} 36%,${p.bezelLo} 52%,${p.bezelHi} 68%,${p.bezelMid} 84%,${p.bezelLo})"></span>` +
-      `<span class="m-face" style="background:radial-gradient(circle at 32% 28%,${p.faceHi},${p.faceMid} 42%,${p.face} 78%)"></span>`;
+    btn.innerHTML = miniBezelHtml(bezelP, faceP);
     btn.addEventListener('click', () => {
       if (strip.classList.contains('scrubbing')) return;
       selectRecipe(i);
     });
-    strip.appendChild(btn);
+    group.appendChild(btn);
   });
+
+  strip.appendChild(group);
 }
 
 function stopScrub() {
@@ -5085,18 +7542,19 @@ function stopScrub() {
 function scrubToNearest(clientX) {
   const minis = [...strip.querySelectorAll('.mini')];
   if (!minis.length) return;
-  let best = 0;
+  let bestBtn = minis[0];
   let bestDist = Infinity;
-  minis.forEach((btn, i) => {
+  minis.forEach((btn) => {
     const r = btn.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const d = Math.abs(cx - clientX);
     if (d < bestDist) {
       bestDist = d;
-      best = i;
+      bestBtn = btn;
     }
   });
-  if (best !== recipeIndex) selectRecipe(best);
+  const idx = Number(bestBtn.dataset.index);
+  if (idx !== recipeIndex) selectRecipe(idx);
 }
 
 function startStripScrub(e) {
@@ -5116,29 +7574,17 @@ function startStripScrub(e) {
 }
 
 strip.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.mini') || e.target === strip) {
+  if (e.target.closest('.mini') || e.target.closest('.strip-group') || e.target === strip) {
     e.preventDefault();
     startStripScrub(e);
   }
 });
 
-strip.addEventListener('wheel', (e) => {
-  if (strip.classList.contains('scrubbing')) return;
-  const horiz = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
-  if (horiz) {
-    const dx = e.shiftKey ? (e.deltaY || e.deltaX) : e.deltaX;
-    if (!dx) return;
-    e.preventDefault();
-    strip.scrollLeft += dx;
-    return;
-  }
-  if (!e.deltaY) return;
-  e.preventDefault();
-  const now = performance.now();
-  if (now < stripWheelLock) return;
-  stripWheelLock = now + 90;
-  selectRecipe(recipeIndex + (e.deltaY > 0 ? 1 : -1));
-}, { passive: false });
+bindStripWheelScroll(strip);
+bindStripWheelScroll(bezelStrip);
+bindStripWheelScroll(rimStrip);
+bindStripWheelScroll(materialStrip);
+bindStripWheelScroll(dressStrip);
 
 stationRow.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-station]');
@@ -5146,15 +7592,82 @@ stationRow.addEventListener('click', (e) => {
   setStation(btn.dataset.station);
 });
 
+if (btnRandom) btnRandom.addEventListener('click', () => randomArrangement());
+if (btnCustomize) {
+  btnCustomize.addEventListener('click', () => {
+    const next = !isLabOpen();
+    setLabOpen(next);
+    if (next && dockLegend) dockLegend.focus();
+    else if (!next && btnCustomize) btnCustomize.focus();
+  });
+}
+if (btnDimPrev) {
+  btnDimPrev.addEventListener('click', (e) => cycleArmedDimension(-1, e.shiftKey));
+}
+if (btnDimNext) {
+  btnDimNext.addEventListener('click', (e) => cycleArmedDimension(1, e.shiftKey));
+}
+if (dockLegend) {
+  dockLegend.addEventListener('click', (e) => {
+    const slot = e.target.closest('.legend-slot[data-dim]');
+    if (!slot) return;
+    setArmedDim(slot.dataset.dim);
+  });
+  let legendWheelLock = 0;
+  dockLegend.addEventListener('wheel', (e) => {
+    if (e.target.closest('.panel, .strip')) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now < legendWheelLock) return;
+    legendWheelLock = now + (reducedMotion ? 160 : 90);
+    cycleArmedDimension(e.deltaY > 0 ? 1 : -1, e.shiftKey);
+  }, { passive: false });
+}
+
 document.addEventListener('keydown', (e) => {
   if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-  if (e.key === '1') { e.preventDefault(); setStation('desk'); return; }
-  if (e.key === '2') { e.preventDefault(); setStation('case'); return; }
-  if (e.key === '3') { e.preventDefault(); setStation('plate'); return; }
-  if (e.key === '4') { e.preventDefault(); setStation('dress'); return; }
+  if (e.key === 'Escape' && isLabOpen()) {
+    e.preventDefault();
+    setLabOpen(false);
+    if (btnCustomize) btnCustomize.focus();
+    return;
+  }
+  if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    setLabOpen(!isLabOpen());
+    return;
+  }
+  if (!isLabOpen()) return;
+  if (e.key === '1') { e.preventDefault(); setArmedDim('case'); return; }
+  if (e.key === '2') { e.preventDefault(); setArmedDim('plate'); return; }
+  if (e.key === '3') { e.preventDefault(); setArmedDim('dress'); return; }
+  if (e.key === '4') { e.preventDefault(); setArmedDim('scene'); return; }
+  if (e.key === 'r' || e.key === 'R') {
+    if (!e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      randomArrangement();
+      return;
+    }
+  }
   if (e.key === 'Tab' && e.altKey) {
     e.preventDefault();
     cycleStation(e.shiftKey ? -1 : 1);
+    return;
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault();
+    cycleArmedDimension(e.key === 'ArrowRight' ? 1 : -1, e.shiftKey);
+    return;
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    /* Up/Down arm neighboring legend keys for keyboard discovery. */
+    const at = DIM_ORDER.indexOf(armedDim);
+    if (at < 0) return;
+    e.preventDefault();
+    const next = DIM_ORDER[(at + (e.key === 'ArrowDown' ? 1 : -1) + DIM_ORDER.length) % DIM_ORDER.length];
+    setArmedDim(next);
     return;
   }
   if (e.key === 't' || e.key === 'T') {
@@ -5203,6 +7716,7 @@ document.addEventListener('keydown', (e) => {
 
 document.addEventListener('keyup', (e) => {
   if (e.key !== ' ') return;
+  if (!isLabOpen()) return;
   clearTimeout(spaceHoldTimer);
   spaceHoldTimer = null;
   if (spaceHeld) {
@@ -5214,18 +7728,23 @@ document.addEventListener('keyup', (e) => {
 });
 
 document.body.addEventListener('click', (e) => {
-  if (e.target.closest('button, a, .panel, .strip')) return;
-  cycleFinishWithinKind(1);
+  if (e.target.closest('button, a, .panel, .strip, .strip-axis, .strip-cases, .stage-dock, .mast, summary')) return;
+  if (isLabOpen()) {
+    cycleFinishWithinKind(1);
+    return;
+  }
+  pickLandingWatch({ avoidCurrent: true });
 });
 
+restoreLabMode();
+buildCaseStrip();
 buildSectorSpokes();
-buildDressTicks();
 buildKindList();
 buildFinishList();
 buildStrip();
 buildTypeList();
 syncDialClasses();
-applyMaterials();
+pickLandingWatch();
 </script>
 <script data-goatcounter="https://stats.dr.eamer.dev/count" async src="https://stats.dr.eamer.dev/count.js"></script>
 </body>

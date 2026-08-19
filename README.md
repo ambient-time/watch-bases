@@ -7,6 +7,12 @@ dropped into a chassis.
 Currently ships **Face Base** (`faces.html`), also published live under
 [`datapoems.io/clocks/bases/`](https://datapoems.io/clocks/bases/).
 
+## Scope
+
+Face / Material + Watch / Chassis only. Tarot decks and gear mechanisms are
+separate kit families in the clocks repo (`shared/kits.json`) — not here.
+Finish tokens: clocks `shared/materials/`.
+
 ## Preview
 
 Internal links in the clocks gallery are root-relative under `/clocks/`. For a
