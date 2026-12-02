@@ -1,11 +1,10 @@
 <!doctype html>
 <!--
   Bases: instrument material and construction specimen labs for the clocks
-  gallery — Face Base and future finish/construction references. Not clocks;
+  gallery: Face Base and future finish/construction references. Not clocks;
   builder surfaces linked from the Dev hub.
-  A page from Luke Steuber's gallery: https://datapoems.io/clocks/bases/
-  Author: Luke Steuber · lukesteuber.com · @lukesteuber.com (Bluesky)
-  Copyright 2026 Luke Steuber. MIT License. Reuse freely, keep this credit.
+  Gallery: https://datapoems.io/clocks/bases/
+  Copyright (c) 2026 Luke Steuber. MIT License. See LICENSE.
   Libraries loaded from a CDN (if any) keep their own licenses.
 -->
 <html lang="en">
@@ -60,8 +59,9 @@
   }
   .poster {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center; display: block; z-index: 0;
-    background: var(--bg); transition: transform 0.6s ease, opacity 0.4s ease;
+    display: flex; align-items: center; justify-content: center; z-index: 0;
+    background: radial-gradient(circle, #342c22, var(--bg));
+    color: var(--brass); transition: transform 0.6s ease, opacity 0.4s ease;
   }
   .chip .embed {
     position: absolute; inset: 0; width: 100%; height: 100%;
@@ -96,22 +96,22 @@
 <a class="skip" href="#grid">Skip to the labs</a>
 <main>
   <header class="hero">
-    <a class="back" href="/clocks/dev/">&larr; Dev hub</a>
+    <a class="back" href="https://datapoems.io/clocks/dev/">&larr; Dev hub</a>
     <h1>Bases</h1>
-    <p class="lede">Instrument material and construction specimen labs — finishes, bezels, plaques, and copyable CSS tokens. Builder surfaces, not clocks.</p>
+    <p class="lede">Instrument material and construction specimen labs: finishes, bezels, plaques, and copyable CSS tokens.</p>
   </header>
   <nav class="grid exp" id="grid" aria-label="Base specimen labs">
-    <a class="chip" href="/clocks/bases/faces.html" aria-label="Face Base">
-      <img class="poster" alt="" loading="lazy" src="/clocks/dial/social-card.png">
-      <iframe class="embed" data-src="/clocks/bases/faces.html" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Live specimen"></iframe>
+    <a class="chip" href="faces.html" aria-label="Face Base">
+      <span class="poster" aria-hidden="true">Face Base</span>
+      <iframe class="embed" data-src="faces.html" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Live specimen"></iframe>
       <span class="num">1</span>
-      <span class="label"><span class="lt">Face Base</span><span class="ld">Ninety-nine finishes and three constructions harvested from dials, gears, verniers, vinyl, and wall clocks.</span></span>
+      <span class="label"><span class="lt">Face Base</span><span class="ld">Finishes and constructions harvested from dials, gears, verniers, vinyl, and wall clocks.</span></span>
     </a>
   </nav>
   <footer class="colophon">
-    <a href="/clocks/dev/">Dev hub</a><span class="dot" aria-hidden="true">·</span>
-    <a href="/clocks/watch/">Face Concepts</a><span class="dot" aria-hidden="true">·</span>
-    <a href="/clocks/">Home</a>
+    <a href="https://datapoems.io/clocks/dev/">Dev hub</a><span class="dot" aria-hidden="true">·</span>
+    <a href="https://datapoems.io/clocks/watch/">Face Concepts</a><span class="dot" aria-hidden="true">·</span>
+    <a href="https://datapoems.io/clocks/">Home</a>
   </footer>
 </main>
 <script>

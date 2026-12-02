@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+._*
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+*.log
+.preview/

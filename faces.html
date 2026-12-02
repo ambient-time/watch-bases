@@ -1,15 +1,14 @@
 <!doctype html>
 <!--
-  Face Base — instrument material specimen lab for the Bases board.
+  Face Base: instrument material specimen lab for the Bases board.
   Captures desk atmosphere, turned-metal bezels, face plates, grain, grooves,
   raised plaques, and harvested finish palettes as a reusable reference for
   future faces. Not a timepiece; construction demo only.
   Landing: large specimen (~52vmin, ~1.3× prior 40vmin) + recipe strip; Customize unlocks
   the lab (right panel + axis dock). Dock remains the sole axis identity layer.
   A page from: https://datapoems.io/clocks/bases/faces.html
-  MIT License. Reuse freely, keep this credit.
+  Copyright (c) 2026 Luke Steuber. MIT License. See LICENSE.
   Libraries loaded from a CDN (if any) keep their own licenses.
-  Author: Luke Steuber — https://lukesteuber.com
 -->
 <html lang="en">
 <head>
@@ -33,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/clocks/shared/watch-chassis.css">
+<link rel="stylesheet" href="shared/watch-chassis.css">
 
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -2523,7 +2522,7 @@
 
 <div id="app">
   <header class="mast">
-    <a class="back" href="/clocks/bases/">&larr; Bases</a>
+    <a class="back" href="index.html">&larr; Bases</a>
     <div class="mast-brand">
       <h1>Face Base</h1>
       <p class="mast-tag">Case · Plate · Dress · Scene</p>
@@ -6202,16 +6201,6 @@ const ARCHETYPE_META = [
   { id: 'void', label: 'Void', note: 'Deep etch, near-black script plates.' },
 ];
 
-function familyKey(p) {
-  if (p && typeof p === 'object') return p.archetype || 'warm-metal';
-  return String(p || 'warm-metal');
-}
-
-function familyLabel(key) {
-  const hit = ARCHETYPE_META.find((a) => a.id === key);
-  return hit ? hit.label : key.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
 function kindLabel(key) {
   const hit = KIND_META.find((k) => k.id === key);
   return hit ? hit.label : key;
@@ -7352,14 +7341,6 @@ function selectRim(i) {
   syncNearestWatch();
 }
 
-function cycleMaterial(dir) {
-  const order = materialIndices();
-  if (!order.length) return;
-  let pos = order.indexOf(faceIndex);
-  if (pos < 0) pos = 0;
-  selectMaterial(order[(pos + dir + order.length) % order.length]);
-}
-
 function selectDress(i) {
   dressTypeIndex = ((i % DRESS_TYPES.length) + DRESS_TYPES.length) % DRESS_TYPES.length;
   applyDressType();
@@ -7683,11 +7664,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ']' || e.key === '}') {
     e.preventDefault();
     cycleKind(1);
-    return;
-  }
-  if (e.key === 'c' || e.key === 'C') {
-    e.preventDefault();
-    cyclePlateType(1);
     return;
   }
   if (e.key === 'p' || e.key === 'P') {
