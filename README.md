@@ -48,8 +48,8 @@ the lab uses system font fallbacks and analytics is unavailable.
 clocks gallery's Face Concepts board. I included a local copy from
 [`lukeslp/clocks`, revision `98156ea8bf6c63f89b93b1196282d1b346e205aa`](https://github.com/lukeslp/clocks/blob/98156ea8bf6c63f89b93b1196282d1b346e205aa/shared/watch-chassis.css),
 whose root license is MIT, copyright 2026 Luke Steuber. The original rules
-and comments are preserved with a copyright notice added. The copy is not
-automatically synchronized with the gallery.
+are preserved with a copyright notice added and comment punctuation normalized.
+The copy is not automatically synchronized with the gallery.
 
 This is a construction and material reference, not an installable watch face
 or a functioning clock. The clocks gallery's other kits and
@@ -68,6 +68,11 @@ syntax, local resource paths, and shortcut behavior offline. This repository
 has no test or build configuration; visual browser behavior and the live
 gallery remain unchecked. To undo this cleanup, revert its commit; the gallery
 source is independent of this copy.
+
+I replaced em dashes in four bundled stylesheet comments and checked that the
+CSS outside comments is unchanged. This follow-up is local to this checkout;
+I can undo it by restoring the comment punctuation and this README note from
+the preceding commit.
 
 ## License
 

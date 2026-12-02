@@ -47,7 +47,7 @@
   display: none;
 }
 
-/* Pixel Watch — true circle, centered crown */
+/* Pixel Watch: true circle, centered crown */
 [data-chassis="pixel"] .case {
   --chassis-case-r: 50%;
   --chassis-screen-r: 50%;
@@ -79,7 +79,7 @@
   right: -5px;
 }
 
-/* Board mockups use a single crown control — a second knurled stack read as a
+/* Board mockups use a single crown control. A second knurled stack read as a
    duplicate side knob next to the interactive crown. */
 [data-chassis="pixel"] .sidebtn {
   display: none;
@@ -89,7 +89,7 @@
   display: none;
 }
 
-/* Samsung Gear / Galaxy Watch — circle + rotating bezel ring + side key */
+/* Samsung Gear / Galaxy Watch: circle + rotating bezel ring + side key */
 [data-chassis="samsung"] .case {
   --chassis-case-r: 50%;
   --chassis-screen-r: 50%;
@@ -162,7 +162,7 @@
   display: none;
 }
 
-/* Pebble — soft rectangle, flat chrome, top-right button.
+/* Pebble: soft rectangle, flat chrome, top-right button.
    Portrait 6∶7: every Pebble screen is taller than wide (144×168 classic /
    Pebble 2 SE, 200×228 Time 2). */
 [data-chassis="pebble"] .case {
